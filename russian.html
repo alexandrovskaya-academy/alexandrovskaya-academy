@@ -14,10 +14,6 @@
             --accent: #2196F3;
             --accent-dark: #1976D2;
             --accent-light: #e3f2fd;
-            --badge-bg: #fde4e4;
-            --badge-text: #c53030;
-            --status-bg: #f3f4f6;
-            --status-text: #4b5563;
             --border-color: #e5e7eb;
         }
 
@@ -99,7 +95,7 @@
             transition: all 0.2s;
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
+            align-items: center;
             gap: 15px;
         }
         .article-card:hover {
@@ -109,44 +105,8 @@
         }
         .article-card:last-child { margin-bottom: 0; }
 
-        .article-info { flex: 1; }
-
-        .article-badges {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 10px;
-            flex-wrap: wrap;
-        }
-
-        .badge-article {
-            background: var(--badge-bg);
-            color: var(--badge-text);
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 0.85em;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .badge-article::before { content: '📄'; }
-
-        .badge-status {
-            background: var(--status-bg);
-            color: var(--status-text);
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 0.85em;
-        }
-
-        .article-section {
-            color: var(--text-muted);
-            font-size: 0.9em;
-            margin-bottom: 8px;
-        }
-
         .article-title {
-            font-size: 1.1em;
+            font-size: 1.05em;
             font-weight: 500;
             color: var(--text-color);
             margin: 0;
@@ -158,18 +118,13 @@
             font-weight: 600;
             font-size: 0.95em;
             white-space: nowrap;
-            display: flex;
-            align-items: center;
-            gap: 5px;
             transition: color 0.2s;
         }
         .article-link:hover { color: var(--accent-dark); }
-        .article-link::before { content: '↗'; }
 
         @media (max-width: 768px) {
             .rus-hero h1 { font-size: 1.8em; }
-            .article-card { flex-direction: column; }
-            .article-link { align-self: flex-start; }
+            .article-card { flex-direction: column; align-items: flex-start; }
         }
     </style>
 </head>
@@ -199,103 +154,47 @@
         <!-- БЛОК 1: РАБОТА С ТЕКСТОМ -->
         <details class="block-accordion" open>
             <summary class="block-header">
-                <span>Работа с текстом (линии 1-3, 22-26) <span class="block-count">8</span></span>
+                <span>Работа с текстом (задания 1-3, 22-26) <span class="block-count">8</span></span>
             </summary>
             <div class="articles-list">
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Работа с текстом (линии 1-3, 22-26)</div>
-                        <h3 class="article-title">Задание 1. Средства связи предложений в тексте</h3>
-                    </div>
-                    <a href="russian-zadanie-1.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 1. Средства связи предложений в тексте</h3>
+                    <a href="russian-zadanie-1.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Работа с текстом (линии 1-3, 22-26)</div>
-                        <h3 class="article-title">Задание 2. Определение лексического значения</h3>
-                    </div>
-                    <a href="russian-zadanie-2.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 2. Определение лексического значения</h3>
+                    <a href="russian-zadanie-2.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Работа с текстом (линии 1-3, 22-26)</div>
-                        <h3 class="article-title">Задание 3. Стилистический анализ микротекста</h3>
-                    </div>
-                    <a href="russian-zadanie-3.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 3. Стилистический анализ микротекста</h3>
+                    <a href="russian-zadanie-3.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Работа с текстом (линии 1-3, 22-26)</div>
-                        <h3 class="article-title">Задание 22. Смысловая и композиционная целостность текста</h3>
-                    </div>
-                    <a href="russian-zadanie-22.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 22. Смысловая и композиционная целостность текста</h3>
+                    <a href="russian-zadanie-22.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Работа с текстом (линии 1-3, 22-26)</div>
-                        <h3 class="article-title">Задание 23. Лексические средства выразительности</h3>
-                    </div>
-                    <a href="russian-zadanie-23.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 23. Лексические средства выразительности</h3>
+                    <a href="russian-zadanie-23.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Работа с текстом (линии 1-3, 22-26)</div>
-                        <h3 class="article-title">Задание 24. Синтаксические средства выразительности</h3>
-                    </div>
-                    <a href="russian-zadanie-24.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 24. Синтаксические средства выразительности</h3>
+                    <a href="russian-zadanie-24.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Работа с текстом (линии 1-3, 22-26)</div>
-                        <h3 class="article-title">Задание 25. Сочинение: структура и аргументация</h3>
-                    </div>
-                    <a href="russian-zadanie-25.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 25. Сочинение: структура и аргументация</h3>
+                    <a href="russian-zadanie-25.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Работа с текстом (линии 1-3, 22-26)</div>
-                        <h3 class="article-title">Задание 26. Сочинение: речевые клише и примеры</h3>
-                    </div>
-                    <a href="russian-zadanie-26.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 26. Сочинение: речевые клише и примеры</h3>
+                    <a href="russian-zadanie-26.html" class="article-link">Читать →</a>
                 </div>
             </div>
         </details>
@@ -303,67 +202,32 @@
         <!-- БЛОК 2: ПОИСК ОШИБОК -->
         <details class="block-accordion">
             <summary class="block-header">
-                <span>Поиск ошибок (линии 4-8) <span class="block-count">5</span></span>
+                <span>Поиск ошибок (задания 4-8) <span class="block-count">5</span></span>
             </summary>
             <div class="articles-list">
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Поиск ошибок (линии 4-8)</div>
-                        <h3 class="article-title">Задание 4. Орфоэпические нормы (ударения)</h3>
-                    </div>
-                    <a href="russian-zadanie-4.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 4. Орфоэпические нормы (ударения)</h3>
+                    <a href="russian-zadanie-4.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Поиск ошибок (линии 4-8)</div>
-                        <h3 class="article-title">Задание 5. Паронимы</h3>
-                    </div>
-                    <a href="russian-zadanie-5.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 5. Паронимы</h3>
+                    <a href="russian-zadanie-5.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Поиск ошибок (линии 4-8)</div>
-                        <h3 class="article-title">Задание 6. Лексические нормы</h3>
-                    </div>
-                    <a href="russian-zadanie-6.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 6. Лексические нормы</h3>
+                    <a href="russian-zadanie-6.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Поиск ошибок (линии 4-8)</div>
-                        <h3 class="article-title">Задание 7. Морфологические нормы</h3>
-                    </div>
-                    <a href="russian-zadanie-7.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 7. Морфологические нормы</h3>
+                    <a href="russian-zadanie-7.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Поиск ошибок (линии 4-8)</div>
-                        <h3 class="article-title">Задание 8. Синтаксические нормы</h3>
-                    </div>
-                    <a href="russian-zadanie-8.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 8. Синтаксические нормы</h3>
+                    <a href="russian-zadanie-8.html" class="article-link">Читать →</a>
                 </div>
             </div>
         </details>
@@ -371,91 +235,42 @@
         <!-- БЛОК 3: ОРФОГРАФИЯ -->
         <details class="block-accordion">
             <summary class="block-header">
-                <span>Орфография (линии 9-15) <span class="block-count">7</span></span>
+                <span>Орфография (задания 9-15) <span class="block-count">7</span></span>
             </summary>
             <div class="articles-list">
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Орфография (линии 9-15)</div>
-                        <h3 class="article-title">Задание 9. Правописание корней</h3>
-                    </div>
-                    <a href="russian-zadanie-9.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 9. Правописание корней</h3>
+                    <a href="russian-zadanie-9.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Орфография (линии 9-15)</div>
-                        <h3 class="article-title">Задание 10. Правописание приставок</h3>
-                    </div>
-                    <a href="russian-zadanie-10.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 10. Правописание приставок</h3>
+                    <a href="russian-zadanie-10.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Орфография (линии 9-15)</div>
-                        <h3 class="article-title">Задание 11. Правописание суффиксов</h3>
-                    </div>
-                    <a href="russian-zadanie-11.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 11. Правописание суффиксов</h3>
+                    <a href="russian-zadanie-11.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Орфография (линии 9-15)</div>
-                        <h3 class="article-title">Задание 12. Правописание личных окончаний глаголов и суффиксов причастий</h3>
-                    </div>
-                    <a href="russian-zadanie-12.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 12. Правописание личных окончаний глаголов и суффиксов причастий</h3>
+                    <a href="russian-zadanie-12.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Орфография (линии 9-15)</div>
-                        <h3 class="article-title">Задание 13. Правописание НЕ и НИ</h3>
-                    </div>
-                    <a href="russian-zadanie-13.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 13. Правописание НЕ и НИ</h3>
+                    <a href="russian-zadanie-13.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Орфография (линии 9-15)</div>
-                        <h3 class="article-title">Задание 14. Слитное, дефисное, раздельное написание слов</h3>
-                    </div>
-                    <a href="russian-zadanie-14.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 14. Слитное, дефисное, раздельное написание слов</h3>
+                    <a href="russian-zadanie-14.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Орфография (линии 9-15)</div>
-                        <h3 class="article-title">Задание 15. Правописание Н и НН</h3>
-                    </div>
-                    <a href="russian-zadanie-15.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 15. Правописание Н и НН</h3>
+                    <a href="russian-zadanie-15.html" class="article-link">Читать →</a>
                 </div>
             </div>
         </details>
@@ -463,79 +278,37 @@
         <!-- БЛОК 4: ПУНКТУАЦИЯ -->
         <details class="block-accordion">
             <summary class="block-header">
-                <span>Пунктуация (линии 16-21) <span class="block-count">6</span></span>
+                <span>Пунктуация (задания 16-21) <span class="block-count">6</span></span>
             </summary>
             <div class="articles-list">
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Пунктуация (линии 16-21)</div>
-                        <h3 class="article-title">Задание 16. Знаки препинания в простом предложении</h3>
-                    </div>
-                    <a href="russian-zadanie-16.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 16. Знаки препинания в простом предложении</h3>
+                    <a href="russian-zadanie-16.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Пунктуация (линии 16-21)</div>
-                        <h3 class="article-title">Задание 17. Знаки препинания в сложном предложении</h3>
-                    </div>
-                    <a href="russian-zadanie-17.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 17. Знаки препинания в сложном предложении</h3>
+                    <a href="russian-zadanie-17.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Пунктуация (линии 16-21)</div>
-                        <h3 class="article-title">Задание 18. Знаки препинания в предложениях с обособленными членами</h3>
-                    </div>
-                    <a href="russian-zadanie-18.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 18. Знаки препинания в предложениях с обособленными членами</h3>
+                    <a href="russian-zadanie-18.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Пунктуация (линии 16-21)</div>
-                        <h3 class="article-title">Задание 19. Знаки препинания в сложносочинённом предложении</h3>
-                    </div>
-                    <a href="russian-zadanie-19.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 19. Знаки препинания в сложносочинённом предложении</h3>
+                    <a href="russian-zadanie-19.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Пунктуация (линии 16-21)</div>
-                        <h3 class="article-title">Задание 20. Знаки препинания в сложноподчинённом предложении</h3>
-                    </div>
-                    <a href="russian-zadanie-20.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 20. Знаки препинания в сложноподчинённом предложении</h3>
+                    <a href="russian-zadanie-20.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Пунктуация (линии 16-21)</div>
-                        <h3 class="article-title">Задание 21. Знаки препинания в предложениях с вводными словами и обращениями</h3>
-                    </div>
-                    <a href="russian-zadanie-21.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Задание 21. Знаки препинания в предложениях с вводными словами и обращениями</h3>
+                    <a href="russian-zadanie-21.html" class="article-link">Читать →</a>
                 </div>
             </div>
         </details>
@@ -547,63 +320,28 @@
             </summary>
             <div class="articles-list">
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Сочинение</div>
-                        <h3 class="article-title">Структура сочинения ЕГЭ</h3>
-                    </div>
-                    <a href="russian-sochinenie-struktura.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Структура сочинения ЕГЭ</h3>
+                    <a href="russian-sochinenie-struktura.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Сочинение</div>
-                        <h3 class="article-title">Комментарий к проблеме текста</h3>
-                    </div>
-                    <a href="russian-sochinenie-kommentariy.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Комментарий к проблеме текста</h3>
+                    <a href="russian-sochinenie-kommentariy.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Сочинение</div>
-                        <h3 class="article-title">Собственная позиция и аргументация</h3>
-                    </div>
-                    <a href="russian-sochinenie-argumenty.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Собственная позиция и аргументация</h3>
+                    <a href="russian-sochinenie-argumenty.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Сочинение</div>
-                        <h3 class="article-title">Речевые клише для сочинения</h3>
-                    </div>
-                    <a href="russian-sochinenie-klishe.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Речевые клише для сочинения</h3>
+                    <a href="russian-sochinenie-klishe.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Сочинение</div>
-                        <h3 class="article-title">Типичные ошибки и критерии оценки</h3>
-                    </div>
-                    <a href="russian-sochinenie-oshibki.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Типичные ошибки и критерии оценки</h3>
+                    <a href="russian-sochinenie-oshibki.html" class="article-link">Читать →</a>
                 </div>
             </div>
         </details>
@@ -615,51 +353,23 @@
             </summary>
             <div class="articles-list">
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Итоговое сочинение</div>
-                        <h3 class="article-title">Структура ИС</h3>
-                    </div>
-                    <a href="russian-itogovoe-struktura.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Структура ИС</h3>
+                    <a href="russian-itogovoe-struktura.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Итоговое сочинение</div>
-                        <h3 class="article-title">Направление 1. "Духовно-нравственные ориентиры в жизни человека"</h3>
-                    </div>
-                    <a href="russian-itogovoe-napravlenie-1.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Направление 1. "Духовно-нравственные ориентиры в жизни человека"</h3>
+                    <a href="russian-itogovoe-napravlenie-1.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Итоговое сочинение</div>
-                        <h3 class="article-title">Направление 2. "Семья, общество, Отечество в жизни человека"</h3>
-                    </div>
-                    <a href="russian-itogovoe-napravlenie-2.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Направление 2. "Семья, общество, Отечество в жизни человека"</h3>
+                    <a href="russian-itogovoe-napravlenie-2.html" class="article-link">Читать →</a>
                 </div>
 
                 <div class="article-card">
-                    <div class="article-info">
-                        <div class="article-badges">
-                            <span class="badge-article">Статья</span>
-                            <span class="badge-status">Не изучено</span>
-                        </div>
-                        <div class="article-section">Раздел: Итоговое сочинение</div>
-                        <h3 class="article-title">Направление 3. "Природа и культура в жизни человека"</h3>
-                    </div>
-                    <a href="russian-itogovoe-napravlenie-3.html" class="article-link">К статье!</a>
+                    <h3 class="article-title">Направление 3. "Природа и культура в жизни человека"</h3>
+                    <a href="russian-itogovoe-napravlenie-3.html" class="article-link">Читать →</a>
                 </div>
             </div>
         </details>
