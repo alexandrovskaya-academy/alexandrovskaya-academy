@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>История PRO | Александровская Академия</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --text-muted: #666;
+            --accent: #667eea;
+            --accent-dark: #764ba2;
+            --accent-light: #f0edff;
+            --gold: #d4af37;
+            --gold-light: #fef3c7;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .pro-hero {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .pro-hero::after {
+            content: '★';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2em;
+            color: var(--gold);
+        }
+        .pro-hero h1 { margin: 0; font-size: 2.5em; }
+        .pro-hero .subtitle { margin-top: 10px; opacity: 0.95; font-size: 1.15em; max-width: 800px; margin-left: auto; margin-right: auto; }
+        .pro-hero .badge-pro {
+            display: inline-block;
+            background: var(--gold);
+            color: #1a1a1a;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 700;
+            margin-top: 15px;
+            letter-spacing: 1px;
+        }
+
+        .stats-banner {
+            max-width: 1000px;
+            margin: -30px auto 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        .stats-info { flex: 1; }
+        .stats-info h2 { margin: 0 0 5px 0; font-size: 1.5em; color: var(--text-color); }
+        .stats-info p { margin: 0; color: var(--text-muted); font-size: 0.95em; }
+        .stats-progress { flex: 2; min-width: 300px; }
+        .progress-bar-bg {
+            background: #e5e7eb;
+            border-radius: 10px;
+            height: 20px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            background: linear-gradient(90deg, var(--gold) 0%, #f59e0b 100%);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85em;
+            min-width: 40px;
+        }
+        .stats-reset {
+            background: #fee2e2;
+            color: #991b1b;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background 0.2s;
+        }
+        .stats-reset:hover { background: #fecaca; }
+
+        .content-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        .block-accordion {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .block-header {
+            padding: 20px 25px;
+            font-size: 1.15em;
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+            background: #fafafa;
+        }
+        .block-header::-webkit-details-marker { display: none; }
+        .block-header:hover { background: var(--accent-light); }
+        .block-header::after {
+            content: '▼';
+            font-size: 0.9em;
+            color: var(--text-muted);
+            transition: transform 0.3s;
+        }
+        details[open] .block-header::after { transform: rotate(180deg); }
+
+        .block-title { flex: 1; }
+        .block-count {
+            color: var(--text-muted);
+            font-weight: normal;
+            margin-left: 8px;
+            font-size: 0.9em;
+        }
+        .block-progress {
+            background: var(--gold-light);
+            color: #92400e;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 15px;
+        }
+
+        .articles-list {
+            padding: 15px;
+        }
+
+        .article-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            position: relative;
+        }
+        .article-card:hover {
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+        .article-card:last-child { margin-bottom: 0; }
+        .article-card.completed {
+            background: var(--success-light);
+            border-color: var(--success);
+        }
+        .article-card.completed .article-title {
+            color: var(--success);
+        }
+        .article-card.ready {
+            border-left: 4px solid var(--gold);
+        }
+
+        .article-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+            pointer-events: none;
+        }
+
+        .custom-checkbox {
+            position: relative;
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            pointer-events: auto;
+        }
+        .custom-checkbox input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+        .checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .custom-checkbox:hover input ~ .checkmark {
+            border-color: var(--accent);
+        }
+        .custom-checkbox input:checked ~ .checkmark {
+            background: var(--success);
+            border-color: var(--success);
+        }
+        .checkmark:after {
+            content: '';
+            position: absolute;
+            display: none;
+            left: 7px;
+            top: 3px;
+            width: 6px;
+            height: 11px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        .custom-checkbox input:checked ~ .checkmark:after {
+            display: block;
+        }
+
+        .article-title {
+            font-size: 1.05em;
+            font-weight: 500;
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        .article-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95em;
+            white-space: nowrap;
+            transition: color 0.2s;
+            pointer-events: auto;
+        }
+        .article-link:hover { color: var(--accent-dark); }
+
+        .back-link {
+            display: inline-block;
+            margin: 20px auto;
+            text-align: center;
+        }
+        .back-link a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .back-link a:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .pro-hero h1 { font-size: 1.8em; }
+            .article-card { flex-direction: column; align-items: flex-start; }
+            .article-link { align-self: flex-end; }
+            .stats-banner { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Александровская Академия</h1>
+            <p class="subtitle">Подготовка к ОГЭ и ЕГЭ</p>
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="history.html">История (база)</a>
+                <a href="history-pro.html" style="text-decoration: underline;">История PRO</a>
+                <a href="social-studies.html">Обществознание</a>
+                <a href="russian.html">Русский язык</a>
+                <a href="tests.html">Тесты</a>
+                <a href="index.html#contact">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="pro-hero">
+        <h1>📚 История PRO</h1>
+        <p class="subtitle">Углублённый курс истории России на основе академических учебников. Для подготовки к олимпиадам, поступлению в топ-вузы и глубокого понимания исторических процессов</p>
+        <span class="badge-pro">★ УГЛУБЛЁННЫЙ УРОВЕНЬ</span>
+    </section>
+
+    <div class="stats-banner">
+        <div class="stats-info">
+            <h2>📊 Твой прогресс</h2>
+            <p id="statsText">Изучено 0 из 58 тем</p>
+        </div>
+        <div class="stats-progress">
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="totalProgressBar" style="width: 0%;">0%</div>
+            </div>
+        </div>
+        <button class="stats-reset" onclick="resetProgress()">Сбросить прогресс</button>
+    </div>
+
+    <main class="content-container">
+
+        <!-- ГЛАВА 1 -->
+        <details class="block-accordion" open>
+            <summary class="block-header">
+                <div class="block-title">Глава 1. Территория России от доисторической эпохи до конца I тысячелетия <span class="block-count">2</span></div>
+                <div class="block-progress" id="block1Progress">0/2</div>
+            </summary>
+            <div class="articles-list">
+                <div class="article-card ready" data-topic="pro_ch1_velikoe_pereselenie" data-url="history-pro-velikoe-pereselenie.html">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Великое переселение народов. Восточная Европа и Северная Азия в I тыс.</h3>
+                    </div>
+                    <a href="history-pro-velikoe-pereselenie.html" class="article-link" onclick="event.stopPropagation()">Читать →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch1_vostochnye_slavyane" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Восточные славяне и их соседи в VII–IX вв.</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+            </div>
+        </details>
+
+        <!-- ГЛАВА 2 -->
+        <details class="block-accordion">
+            <summary class="block-header">
+                <div class="block-title">Глава 2. Древняя Русь <span class="block-count">6</span></div>
+                <div class="block-progress" id="block2Progress">0/6</div>
+            </summary>
+            <div class="articles-list">
+                <div class="article-card" data-topic="pro_ch2_obrazovanie" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Образование Древнерусского государства. Русь при первых князьях</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch2_normannskaya" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Норманнская теория и споры вокруг неё</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch2_vladimir" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Русь в княжение Владимира Святославича</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch2_yaroslav" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Русь при Ярославе Мудром</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch2_gosudarstvo_1054" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Древнерусское государство и общество в 1054–1132 гг.</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch2_yaroslavichi" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Русь при Ярославичах. Владимир Мономах</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+            </div>
+        </details>
+
+        <!-- ГЛАВА 3 -->
+        <details class="block-accordion">
+            <summary class="block-header">
+                <div class="block-title">Глава 3. Древнерусские земли в 1132–1237 годах <span class="block-count">4</span></div>
+                <div class="block-progress" id="block3Progress">0/4</div>
+            </summary>
+            <div class="articles-list">
+                <div class="article-card" data-topic="pro_ch3_razdroblennost" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Древнерусские земли в период политической раздробленности</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch3_vladimir_suzdal" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Владимиро-Суздальское княжество в XII – начале XIII в.</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch3_novgorod" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Господин Великий Новгород</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch3_galich_volyn" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Галицкая и Волынская земли</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+            </div>
+        </details>
+
+        <!-- ГЛАВА 4 -->
+        <details class="block-accordion">
+            <summary class="block-header">
+                <div class="block-title">Глава 4. Русские земли в период ордынской зависимости <span class="block-count">7</span></div>
+                <div class="block-progress" id="block4Progress">0/7</div>
+            </summary>
+            <div class="articles-list">
+                <div class="article-card" data-topic="pro_ch4_chingiz" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">«Сотрясатель вселенной» Чингисхан и его империя</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch4_batyy" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Батыево нашествие</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch4_ordynskaya" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Русские земли под ордынской зависимостью в XIII в.</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch4_nevskiy" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Западноевропейский «натиск на Восток» и Русь</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch4_obedinenie" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Начало объединения и центры объединения Руси</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch4_dmitriy_donskoy" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Русь в княжение Дмитрия Донского</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch4_moskovskie_knyazya" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Борьба князей московского дома за великокняжеский престол во второй четверти XV в.</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+            </div>
+        </details>
+
+        <!-- ГЛАВА 5 -->
+        <details class="block-accordion">
+            <summary class="block-header">
+                <div class="block-title">Глава 5. Россия в XV–XVI веках <span class="block-count">7</span></div>
+                <div class="block-progress" id="block5Progress">0/7</div>
+            </summary>
+            <div class="articles-list">
+                <div class="article-card" data-topic="pro_ch5_ivan3" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Образование и политика единого Московского государства при Иване III и Василии III</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch5_obschestvo" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Общество Московской Руси в XV – начале XVI в.</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch5_elena_glinskaya" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Русь в 1533–1549 гг. Регентство и реформы Елены Глинской</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch5_ivan4_nachalo" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Начало самостоятельного царствования Ивана IV. Политика Избранной Рады</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch5_vneshnyaya_1550" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Внешняя политика Ивана IV и Избранной Рады в 1550-е годы</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch5_oprichnina" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Опричнина и окончание царствования Ивана Грозного</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch5_vneshnyaya_posle" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Внешняя политика Ивана Грозного после падения Избранной Рады (1560–1584). Последние годы царствования Ивана Грозного</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+            </div>
+        </details>
+
+        <!-- ГЛАВА 6 -->
+        <details class="block-accordion">
+            <summary class="block-header">
+                <div class="block-title">Глава 6. Смутное время <span class="block-count">5</span></div>
+                <div class="block-progress" id="block6Progress">0/5</div>
+            </summary>
+            <div class="articles-list">
+                <div class="article-card" data-topic="pro_ch6_smuta" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Внутреннее содержание, хронология и причины Смуты</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch6_godunov" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Русь в конце XVI в. Борис Годунов</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch6_samozvanec" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Гражданская война в России. Дмитрий Самозванец</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch6_shuyskiy" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Царствование Василия Шуйского — апогей Смуты. События 1606–1610 гг.</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch6_konec_smuty" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Перерастание гражданской войны в России в освободительную. Конец Смуты</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+            </div>
+        </details>
+
+        <!-- ГЛАВА 7 -->
+        <details class="block-accordion">
+            <summary class="block-header">
+                <div class="block-title">Глава 7. Московское царство в XVII веке <span class="block-count">6</span></div>
+                <div class="block-progress" id="block7Progress">0/6</div>
+            </summary>
+            <div class="articles-list">
+                <div class="article-card" data-topic="pro_ch7_posle_smuty" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Русское хозяйство, общество и государство после Смуты</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch7_mikhail" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Царствование Михаила Романова</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch7_aleksey" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Внутренняя жизнь России при царе Алексее Михайловиче (1645–1676)</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch7_raskol" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Церковные реформы Никона. Раскол</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch7_bunty" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">«Бунташный век». Народные восстания в России</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch7_vneshnyaya_17" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Внешняя политика России во второй половине XVII в.</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+            </div>
+        </details>
+
+        <!-- ГЛАВА 8 -->
+        <details class="block-accordion">
+            <summary class="block-header">
+                <div class="block-title">Глава 8. Создание Российской империи <span class="block-count">7</span></div>
+                <div class="block-progress" id="block8Progress">0/7</div>
+            </summary>
+            <div class="articles-list">
+                <div class="article-card" data-topic="pro_ch8_petr_nachalo" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Борьба дворцовых группировок в конце XVII в. Начало царствования Петра I</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch8_severnaya" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Начало Северной войны и реформ Петра I</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch8_vosstaniya" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Народные восстания в петровское время</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch8_vneshnyaya_petr" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Внешняя политика России в 1705–1725 гг.</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch8_reformy_petr" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Реформы Петра I в 1708–1725 гг.</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch8_kultura" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Преобразования в области культуры и быта</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch8_znachenie" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Значение петровской эпохи в российской истории</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+            </div>
+        </details>
+
+        <!-- ГЛАВА 9 -->
+        <details class="block-accordion">
+            <summary class="block-header">
+                <div class="block-title">Глава 9. Российская империя в 1725–1796 годах <span class="block-count">10</span></div>
+                <div class="block-progress" id="block9Progress">0/10</div>
+            </summary>
+            <div class="articles-list">
+                <div class="article-card" data-topic="pro_ch9_harakteristika" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Общая характеристика развития России в 1725–1762 гг.</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch9_borba_tron" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Борьба вокруг трона в 1725–1730 гг.</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch9_1730_1761" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Россия в 1730–1761 гг.</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch9_vneshnyaya_1730" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Внешняя политика России в 1730–1761 гг.</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch9_petr3" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Царствование Петра III</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch9_ekaterina_nachalo" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Начало царствования Екатерины II</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch9_pugachev" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Пугачёвщина</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch9_ekaterina_posle" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Внутренняя политика Екатерины II после Пугачёвщины</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch9_vneshnyaya_ekaterina" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Внешняя политика России при Екатерине II. Войны с Османской империей</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+
+                <div class="article-card" data-topic="pro_ch9_shved_polsha" data-url="#">
+                    <div class="article-left">
+                        <label class="custom-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" onchange="toggleTopic(this)">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Отношения России со Швецией и с Речью Посполитой. Подготовка к войне с революционной Францией</h3>
+                    </div>
+                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                </div>
+            </div>
+        </details>
+
+    </main>
+
+    <div class="back-link">
+        <a href="history.html">← Вернуться к базовому курсу истории</a>
+    </div>
+
+    <footer>
+        <div class="container"><p>&copy; 2026 Александровская Академия. Все права защищены.</p></div>
+    </footer>
+
+    <script>
+        const STORAGE_KEY = 'history_pro_progress';
+
+        function loadProgress() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            const completed = saved ? JSON.parse(saved) : [];
+            
+            document.querySelectorAll('.article-card').forEach(card => {
+                const topic = card.dataset.topic;
+                const checkbox = card.querySelector('input[type="checkbox"]');
+                
+                if (completed.includes(topic)) {
+                    checkbox.checked = true;
+                    card.classList.add('completed');
+                }
+            });
+            
+            updateAllProgress();
+        }
+
+        function toggleTopic(checkbox) {
+            const card = checkbox.closest('.article-card');
+            const topic = card.dataset.topic;
+            
+            if (checkbox.checked) {
+                card.classList.add('completed');
+            } else {
+                card.classList.remove('completed');
+            }
+            
+            saveProgress();
+            updateAllProgress();
+        }
+
+        function saveProgress() {
+            const completed = [];
+            document.querySelectorAll('.article-card.completed').forEach(card => {
+                completed.push(card.dataset.topic);
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
+        }
+
+        function updateAllProgress() {
+            const totalCards = document.querySelectorAll('.article-card').length;
+            const totalCompleted = document.querySelectorAll('.article-card.completed').length;
+            const totalPercent = Math.round((totalCompleted / totalCards) * 100);
+            
+            document.getElementById('statsText').textContent = `Изучено ${totalCompleted} из ${totalCards} тем`;
+            document.getElementById('totalProgressBar').style.width = totalPercent + '%';
+            document.getElementById('totalProgressBar').textContent = totalPercent + '%';
+            
+            updateBlockProgress('block1Progress', 0, 2);
+            updateBlockProgress('block2Progress', 2, 6);
+            updateBlockProgress('block3Progress', 8, 4);
+            updateBlockProgress('block4Progress', 12, 7);
+            updateBlockProgress('block5Progress', 19, 7);
+            updateBlockProgress('block6Progress', 26, 5);
+            updateBlockProgress('block7Progress', 31, 6);
+            updateBlockProgress('block8Progress', 37, 7);
+            updateBlockProgress('block9Progress', 44, 10);
+        }
+
+        function updateBlockProgress(elementId, startIndex, count) {
+            const cards = document.querySelectorAll('.article-card');
+            let completed = 0;
+            for (let i = startIndex; i < startIndex + count; i++) {
+                if (cards[i] && cards[i].classList.contains('completed')) {
+                    completed++;
+                }
+            }
+            document.getElementById(elementId).textContent = `${completed}/${count}`;
+        }
+
+        function resetProgress() {
+            if (confirm('Ты уверен, что хочешь сбросить весь прогресс? Это действие нельзя отменить.')) {
+                localStorage.removeItem(STORAGE_KEY);
+                document.querySelectorAll('.article-card').forEach(card => {
+                    card.classList.remove('completed');
+                    card.querySelector('input[type="checkbox"]').checked = false;
+                });
+                updateAllProgress();
+            }
+        }
+
+        document.querySelectorAll('.article-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (e.target.closest('.custom-checkbox') || e.target.closest('.article-link')) {
+                    return;
+                }
+                const url = this.dataset.url;
+                if (url && url !== '#') {
+                    window.location.href = url;
+                }
+            });
+        });
+
+        loadProgress();
+    </script>
+</body>
+</html>
