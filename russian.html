@@ -146,7 +146,6 @@
             padding: 15px;
         }
 
-        /* Карточка теперь кликабельна целиком */
         .article-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -180,10 +179,9 @@
             align-items: center;
             gap: 15px;
             flex: 1;
-            pointer-events: none; /* Чтобы клик проходил на карточку */
+            pointer-events: none;
         }
 
-        /* Чекбокс должен оставаться кликабельным */
         .custom-checkbox {
             position: relative;
             width: 24px;
@@ -240,7 +238,6 @@
             margin: 0;
         }
 
-        /* Ссылка "Читать" остаётся, но теперь дублирует переход */
         .article-link {
             color: var(--accent);
             text-decoration: none;
@@ -284,7 +281,7 @@
     <div class="stats-banner">
         <div class="stats-info">
             <h2>📊 Твой прогресс</h2>
-            <p id="statsText">Изучено 0 из 35 тем</p>
+            <p id="statsText">Изучено 0 из 31 тем</p>
         </div>
         <div class="stats-progress">
             <div class="progress-bar-bg">
@@ -342,7 +339,7 @@
                             <input type="checkbox" onchange="toggleTopic(this)">
                             <span class="checkmark"></span>
                         </label>
-                        <h3 class="article-title">Задание 22. Смысловая и композиционная целостность текста</h3>
+                        <h3 class="article-title">Задание 22. Средства языковой выразительности</h3>
                     </div>
                     <a href="russian-zadanie-22.html" class="article-link" onclick="event.stopPropagation()">Читать →</a>
                 </div>
@@ -353,7 +350,7 @@
                             <input type="checkbox" onchange="toggleTopic(this)">
                             <span class="checkmark"></span>
                         </label>
-                        <h3 class="article-title">Задание 23. Лексические средства выразительности</h3>
+                        <h3 class="article-title">Задание 23. Смысловая и композиционная целостность текста</h3>
                     </div>
                     <a href="russian-zadanie-23.html" class="article-link" onclick="event.stopPropagation()">Читать →</a>
                 </div>
@@ -364,7 +361,7 @@
                             <input type="checkbox" onchange="toggleTopic(this)">
                             <span class="checkmark"></span>
                         </label>
-                        <h3 class="article-title">Задание 24. Синтаксические средства выразительности</h3>
+                        <h3 class="article-title">Задание 24. Функционально-смысловые типы речи</h3>
                     </div>
                     <a href="russian-zadanie-24.html" class="article-link" onclick="event.stopPropagation()">Читать →</a>
                 </div>
@@ -375,7 +372,7 @@
                             <input type="checkbox" onchange="toggleTopic(this)">
                             <span class="checkmark"></span>
                         </label>
-                        <h3 class="article-title">Задание 25. Сочинение: структура и аргументация</h3>
+                        <h3 class="article-title">Задание 25. Лексическое значение слова</h3>
                     </div>
                     <a href="russian-zadanie-25.html" class="article-link" onclick="event.stopPropagation()">Читать →</a>
                 </div>
@@ -386,7 +383,7 @@
                             <input type="checkbox" onchange="toggleTopic(this)">
                             <span class="checkmark"></span>
                         </label>
-                        <h3 class="article-title">Задание 26. Сочинение: речевые клише и примеры</h3>
+                        <h3 class="article-title">Задание 26. Средства связи предложений в тексте</h3>
                     </div>
                     <a href="russian-zadanie-26.html" class="article-link" onclick="event.stopPropagation()">Читать →</a>
                 </div>
@@ -618,66 +615,22 @@
             </div>
         </details>
 
-        <!-- БЛОК 5: СОЧИНЕНИЕ -->
+        <!-- БЛОК 5: СОЧИНЕНИЕ ЕГЭ -->
         <details class="block-accordion">
             <summary class="block-header">
-                <div class="block-title">Сочинение <span class="block-count">5</span></div>
-                <div class="block-progress" id="block5Progress">0/5</div>
+                <div class="block-title">Сочинение ЕГЭ (задание 27) <span class="block-count">1</span></div>
+                <div class="block-progress" id="block5Progress">0/1</div>
             </summary>
             <div class="articles-list">
-                <div class="article-card" data-topic="russian_sochinenie_struktura" data-url="russian-sochinenie-struktura.html">
+                <div class="article-card" data-topic="russian_zadanie_27" data-url="russian-zadanie-27.html">
                     <div class="article-left">
                         <label class="custom-checkbox" onclick="event.stopPropagation()">
                             <input type="checkbox" onchange="toggleTopic(this)">
                             <span class="checkmark"></span>
                         </label>
-                        <h3 class="article-title">Структура сочинения ЕГЭ</h3>
+                        <h3 class="article-title">Задание 27. Сочинение ЕГЭ: структура, клише и критерии</h3>
                     </div>
-                    <a href="russian-sochinenie-struktura.html" class="article-link" onclick="event.stopPropagation()">Читать →</a>
-                </div>
-
-                <div class="article-card" data-topic="russian_sochinenie_kommentariy" data-url="russian-sochinenie-kommentariy.html">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Комментарий к проблеме текста</h3>
-                    </div>
-                    <a href="russian-sochinenie-kommentariy.html" class="article-link" onclick="event.stopPropagation()">Читать →</a>
-                </div>
-
-                <div class="article-card" data-topic="russian_sochinenie_argumenty" data-url="russian-sochinenie-argumenty.html">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Собственная позиция и аргументация</h3>
-                    </div>
-                    <a href="russian-sochinenie-argumenty.html" class="article-link" onclick="event.stopPropagation()">Читать →</a>
-                </div>
-
-                <div class="article-card" data-topic="russian_sochinenie_klishe" data-url="russian-sochinenie-klishe.html">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Речевые клише для сочинения</h3>
-                    </div>
-                    <a href="russian-sochinenie-klishe.html" class="article-link" onclick="event.stopPropagation()">Читать →</a>
-                </div>
-
-                <div class="article-card" data-topic="russian_sochinenie_oshibki" data-url="russian-sochinenie-oshibki.html">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Типичные ошибки и критерии оценки</h3>
-                    </div>
-                    <a href="russian-sochinenie-oshibki.html" class="article-link" onclick="event.stopPropagation()">Читать →</a>
+                    <a href="russian-zadanie-27.html" class="article-link" onclick="event.stopPropagation()">Читать →</a>
                 </div>
             </div>
         </details>
@@ -796,8 +749,8 @@
             updateBlockProgress('block2Progress', 8, 5);
             updateBlockProgress('block3Progress', 13, 7);
             updateBlockProgress('block4Progress', 20, 6);
-            updateBlockProgress('block5Progress', 26, 5);
-            updateBlockProgress('block6Progress', 31, 4);
+            updateBlockProgress('block5Progress', 26, 1);
+            updateBlockProgress('block6Progress', 27, 4);
         }
 
         function updateBlockProgress(elementId, startIndex, count) {
@@ -822,10 +775,8 @@
             }
         }
 
-        // Клик по карточке — переход на статью
         document.querySelectorAll('.article-card').forEach(card => {
             card.addEventListener('click', function(e) {
-                // Если клик был по чекбоксу или по ссылке — не переходим
                 if (e.target.closest('.custom-checkbox') || e.target.closest('.article-link')) {
                     return;
                 }
