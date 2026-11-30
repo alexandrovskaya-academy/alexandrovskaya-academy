@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Структура Итогового сочинения | Александровская Академия</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .article-header { background: linear-gradient(135deg, #2196F3 0%, #00BCD4 100%); color: white; padding: 60px 20px; text-align: center; }
+        .article-header h1 { margin: 0; font-size: 2.5em; }
+        .article-header .breadcrumb { margin-top: 15px; opacity: 0.9; }
+        .article-header .breadcrumb a { color: white; text-decoration: none; }
+        .article-header .breadcrumb a:hover { text-decoration: underline; }
+        .article-content { max-width: 900px; margin: 0 auto; padding: 40px 20px; line-height: 1.8; font-size: 1.1em; color: #333; }
+        .article-content h2 { color: #2196F3; margin-top: 40px; padding-bottom: 10px; border-bottom: 2px solid #2196F3; }
+        .article-content h3 { color: #1976D2; margin-top: 30px; }
+        .article-content h4 { color: #0284c7; margin-top: 25px; }
+        .article-content p { margin-bottom: 20px; }
+        .article-content ul, .article-content ol { margin-bottom: 20px; padding-left: 30px; }
+        .article-content li { margin-bottom: 10px; }
+        .highlight-box { background: #f0f9ff; border-left: 5px solid #2196F3; padding: 20px; margin: 25px 0; border-radius: 5px; }
+        .example-box { background: #fff9e6; border-left: 5px solid #f39c12; padding: 20px; margin: 25px 0; border-radius: 5px; }
+        .warning-box { background: #fef2f2; border-left: 5px solid #dc2626; padding: 20px; margin: 25px 0; border-radius: 5px; }
+        .success-box { background: #f0fdf4; border-left: 5px solid #10b981; padding: 20px; margin: 25px 0; border-radius: 5px; }
+        .term { font-weight: bold; color: #0284c7; border-bottom: 2px dotted #0284c7; }
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 2px solid #eef2f6; flex-wrap: wrap; gap: 10px; }
+        .nav-button { background: #2196F3; color: white; padding: 12px 25px; border-radius: 6px; text-decoration: none; transition: background 0.3s; }
+        .nav-button:hover { background: #1976D2; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+        th { background: #f0f9ff; color: #1976D2; font-weight: 600; }
+        tr:hover { background: #f9fafb; }
+        .root-card { background: #f0f9ff; border-radius: 8px; padding: 15px; margin: 15px 0; border-left: 4px solid #2196F3; }
+        .root-card strong { color: #1976D2; }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .device-card { background: #f9fafb; border-radius: 8px; padding: 20px; margin: 20px 0; border-left: 5px solid #2196F3; }
+        .device-card h4 { margin-top: 0; }
+        .context-example { background: #f9fafb; padding: 15px; border-radius: 6px; margin: 15px 0; border-left: 3px solid #2196F3; }
+        .kodif-box { background: #fef3c7; border-left: 5px solid #f59e0b; padding: 20px; margin: 25px 0; border-radius: 5px; }
+        .schema { display: flex; flex-direction: column; gap: 10px; margin: 25px 0; }
+        .schema-item { background: linear-gradient(90deg, #f0f9ff 0%, #ffffff 100%); border: 1px solid #2196F3; border-radius: 8px; padding: 15px; position: relative; }
+        .schema-item::after { content: '↓'; position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%); font-size: 1.5em; color: #2196F3; font-weight: bold; }
+        .schema-item:last-child::after { content: ''; }
+        .schema-item strong { color: #1976D2; display: block; margin-bottom: 5px; font-size: 1.1em; }
+        .story-card { background: #fff9e6; border-radius: 8px; padding: 20px; margin: 20px 0; border-left: 5px solid #f39c12; }
+        .story-card h4 { margin-top: 0; color: #b45309; }
+        .thesis-list { list-style: none; padding-left: 0; }
+        .thesis-list li { padding: 8px 15px; background: #fffbeb; border-radius: 6px; margin-bottom: 6px; border-left: 3px solid #f59e0b; }
+        .thesis-list li::before { content: '💡 '; }
+        .nav-is { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border-color); }
+        .nav-is a { background: #f0f9ff; color: #1976D2; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9em; transition: all 0.3s; border: 1px solid #2196F3; }
+        .nav-is a:hover { background: #2196F3; color: white; }
+        @media (max-width: 768px) { .article-header h1 { font-size: 1.8em; } .article-content { font-size: 1em; } .two-col { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="article-header">
+        <div class="breadcrumb"><a href="russian.html">← Назад к русскому языку</a></div>
+        <h1>Структура Итогового сочинения</h1>
+    </div>
+
+    <article class="article-content">
+        <div class="kodif-box">
+            <p><strong>📋 Что такое Итоговое сочинение (ИС)?</strong></p>
+            <p>Итоговое сочинение — это <strong>стандартная процедура допуска к ГИА</strong>. Оно проще, чем сочинение ЕГЭ, но всё же требует понимания структуры, требований и критериев.</p>
+            <p><strong>Когда пишется:</strong> в декабре (основной срок) и в феврале/мае (дополнительные сроки).</p>
+            <p><strong>Результат:</strong> «зачёт» или «незачёт». Никаких оценок, никакого стресса.</p>
+        </div>
+
+        <div class="success-box">
+            <p><strong>💡 Главное:</strong> Чем раньше ты начнёшь готовиться, тем увереннее будешь себя чувствовать на ИС. Структура универсальна и <strong>не зависит от выбранного направления</strong>.</p>
+        </div>
+
+        <h2>1. Структура Итогового сочинения</h2>
+        <p>Любое Итоговое сочинение состоит из <strong>4 обязательных частей</strong>:</p>
+
+        <div class="schema">
+            <div class="schema-item"><strong>1. Введение</strong>Определение центрального понятия темы. Задаёт тон всему сочинению.</div>
+            <div class="schema-item"><strong>2. Тезис</strong>Твоё мнение по теме. Ответ на вопрос / пояснение высказывания / пересказ цитаты.</div>
+            <div class="schema-item"><strong>3. Аргумент</strong>Доказательство твоей позиции. Ссылка на произведение + пояснение (анализ).</div>
+            <div class="schema-item"><strong>4. Вывод</strong>Завершение сочинения. Общие слова, подытоживание размышлений.</div>
+        </div>
+
+        <h2>2. Разбор каждой части</h2>
+
+        <div class="device-card">
+            <h4>🔹 Часть 1. Введение</h4>
+            <p>Это начало твоего сочинения. Во введении можно <strong>дать определение центральному понятию</strong> в теме.</p>
+            <p><strong>Как это работает:</strong> выбери одно ключевое понятие из темы и раскрой его. Отталкивайся от этого понятия в дальнейшем.</p>
+            <div class="context-example">
+                <p><strong>Пример (тема «Чем опасно равнодушие?»):</strong></p>
+                <p>«Что же такое равнодушие? <em>(я дал определение центральному понятию в теме)</em> Это нежелание помнить о чувствах других людей, помогать им в бедах, которые могут случиться в любой момент их жизни. Человеку ни в коем случае нельзя думать только о себе, совершенно позабыв об окружающих. Но чем же опасно равнодушие? <em>(повторяем вопрос, чтобы закинуть мостик для тезиса)</em>».</p>
+            </div>
+            <p><strong>Совет:</strong> Введение может быть коротким (3–4 предложения). Главное — обозначить понятие и создать переход к тезису.</p>
+        </div>
+
+        <div class="device-card">
+            <h4>🔹 Часть 2. Тезис</h4>
+            <p>Это <strong>твоё мнение по теме</strong>. Формулируется по-разному в зависимости от типа темы:</p>
+            <ul>
+                <li><strong>Тема-вопрос</strong> → отвечай на вопрос.</li>
+                <li><strong>Тема-высказывание</strong> → поясни высказывание.</li>
+                <li><strong>Тема-цитата</strong> → перескажи её своими словами (спиши, но не точь-в-точь).</li>
+            </ul>
+            <div class="context-example">
+                <p><strong>Примеры тезисов:</strong></p>
+                <p><em>Тема:</em> Что помогает человеку поступать по совести?</p>
+                <p><em>Тезис:</em> «Я считаю, что поступать по совести человеку помогает внутренний моральный компас».</p>
+                <p><em>Тема:</em> Роль совести в жизни человека</p>
+                <p><em>Тезис:</em> Я считаю, что роль совести в жизни человека огромна.</p>
+                <p><em>Тема:</em> Согласны ли Вы со следующей мыслью Ю. Рыжова: «Совесть — вот главное наше достояние»?</p>
+                <p><em>Тезис:</em> Я считаю, что Ю. Рыжов абсолютно прав, так как совесть действительно невероятно важна, поскольку она определяет всё течение жизни человека.</p>
+            </div>
+        </div>
+
+        <div class="device-card">
+            <h4>🔹 Часть 3. Аргумент</h4>
+            <p>Это <strong>доказательство твоей позиции</strong>. Аргумент состоит из двух частей:</p>
+            <ol>
+                <li><strong>Ссылка на текст произведения</strong> — покажи, в какой части книги происходят события, доказывающие твою точку зрения, и <strong>кратко</strong> перескажи, что в книге происходит.</li>
+                <li><strong>Пояснение (анализ)</strong> — покажи, <strong>как именно</strong> содержание книги доказывает твою позицию. Можно выйти на намерение автора, упомянуть его позицию.</li>
+            </ol>
+            <div class="context-example">
+                <p><strong>Пример аргумента:</strong></p>
+                <p><em>Тезис:</em> По моему мнению, добрые дела действительно могут изменять жизни людей к лучшему.</p>
+                <p><em>Аргумент:</em> Подтверждение этой мысли легко можно найти в рассказе М. А. Шолохова «Судьба человека». После войны Андрей Соколов встречает мальчика-сироту. Герой решает усыновить Ванюшу, совершает поступок, полный сочувствия и сострадания <em>(ссылка на текст)</em>. Автор демонстрирует нам, насколько важна в жизни каждого человека доброта, навсегда изменившая судьбы обоих героев, сделавшая их жизни намного счастливее <em>(пояснение)</em>.</p>
+            </div>
+            <div class="warning-box">
+                <p><strong>⚠️ Важно:</strong> Аргумент должен быть <strong>хотя бы один</strong>. Но ты не ограничен: хочешь 2 — пиши 2, хочешь 10 — пиши 10. Главное — качество, а не количество.</p>
+            </div>
+        </div>
+
+        <div class="device-card">
+            <h4>🔹 Часть 4. Вывод</h4>
+            <p>Всё просто: это <strong>завершение сочинения</strong>. Пишем общие слова, подытоживаем размышления.</p>
+            <div class="context-example">
+                <p><strong>Пример вывода:</strong></p>
+                <p>«Таким образом, равнодушие — это не просто черта характера, а настоящая угроза для общества. Каждый из нас должен помнить о том, что безразличие к чужой беде может привести к трагедии. Давайте не будем равнодушными — и тогда мир станет чуточку лучше».</p>
+            </div>
+        </div>
+
+        <h2>3. Требования к Итоговому сочинению</h2>
+        <p>Чтобы твоё сочинение начали проверять (а не поставили на нём крест с первых строк), ты должен соблюсти <strong>два обязательных требования</strong>:</p>
+
+        <div class="success-box">
+            <ol>
+                <li><strong>Минимальный объём — не менее 250 слов.</strong> Рекомендованный объём — 350 слов. Меньше 250 слов быть не должно. Рекомендованный объём — это лишь рекомендация для полного раскрытия темы, но вовсе не обязательное требование.</li>
+                <li><strong>Самостоятельность написания.</strong> Никаких ИИ, ГДЗ, чата GPT и Алисы — только ты и твоя фантазия.</li>
+            </ol>
+        </div>
+
+        <h2>4. Критерии оценивания ИС</h2>
+        <p>Всего <strong>5 критериев</strong>. Первые 2 — <strong>обязательные</strong>, остальные 3 — <strong>факультативные</strong>. Для «зачёта» ты должен получить по баллу за обязательные критерии и ещё один балл по одному из факультативных.</p>
+
+        <table>
+            <tr><th>№</th><th>Критерий</th><th>Тип</th><th>Что проверяет</th></tr>
+            <tr><td>1</td><td><strong>Соответствие теме</strong></td><td>Обязательный</td><td>Всё ли сочинение посвящено выбранной теме. Если тема «Стоит ли помогать людям?», а ты рассуждаешь о стоимости хлеба — это не сочинение.</td></tr>
+            <tr><td>2</td><td><strong>Аргументация</strong></td><td>Обязательный</td><td>Наличие аргумента и его качество. Насколько адекватно ты доказал свою точку зрения. Аргумент должен быть хотя бы один.</td></tr>
+            <tr><td>3</td><td><strong>Композиция и логика</strong></td><td>Факультативный</td><td>Логика изложения и вменяемая композиция (есть ли введение, тезис, аргумент и вывод). Можно получить 0 и всё равно получить «зачёт».</td></tr>
+            <tr><td>4</td><td><strong>Качество письменной речи</strong></td><td>Факультативный</td><td>«Незачёт» ставится только если низкое качество речи существенно затрудняет понимание смысла. Если эксперт всё легко прочитал — критерий в кармане.</td></tr>
+            <tr><td>5</td><td><strong>Грамотность</strong></td><td>Факультативный</td><td>Орфографические, пунктуационные и грамматические ошибки. Для «незачёта» нужно допустить более 5 ошибок на 100 слов (для 250 слов — допустимо 12 ошибок).</td></tr>
+        </table>
+
+        <div class="highlight-box">
+            <p><strong>🎯 Формула зачёта:</strong></p>
+            <p><strong>К1 (обязательный) + К2 (обязательный) + хотя бы 1 из К3/К4/К5 = ЗАЧЁТ</strong></p>
+        </div>
+
+        <h2>5. Источники аргументов</h2>
+        <p>В источнике аргумента ФИПИ нас <strong>не ограничивает</strong>. Да, можно аргумент из фильма, НО если первый твой аргумент был литературным.</p>
+        <p><strong>Литературный аргумент — это обязательно.</strong> При этом НЕТ ограничений для литературных источников:</p>
+        <ul>
+            <li>Произведения устного народного творчества (за исключением малых жанров)</li>
+            <li>Художественная литература</li>
+            <li>Документальная, мемуарная, публицистическая литература</li>
+            <li>Научная и научно-популярная литература (в том числе философская, психологическая, литературоведческая, искусствоведческая)</li>
+            <li>Дневники, очерки, литературная критика</li>
+            <li>Произведения отечественной и мировой литературы</li>
+            <li><strong>Современная литература тоже можно!</strong> Бери хоть Тургенева, хоть Джоан Роулинг. Главное, чтобы твоя позиция была доказана.</li>
+        </ul>
+
+        <h2>6. Как выбрать тему</h2>
+        <p>Сочинение ты пишешь по <strong>одной из шести предложенных тем</strong> — по две темы на одно направление (подробнее с направлениями разберёмся в следующих статьях).</p>
+        <div class="warning-box">
+            <p><strong>⚠️ Важно:</strong> Подходить к выбору темы необходимо с умом. Ты должен не просто сформулировать тезис и высказать своё мнение, но и <strong>доказать его с привлечением литературного материала</strong>, а это не всегда так просто, как кажется.</p>
+        </div>
+
+        <h2>7. Навигация по направлениям ИС</h2>
+        <p>Все темы ИС делятся на <strong>3 направления</strong>. Выбери то, которое тебе ближе, и переходи к соответствующей статье:</p>
+        <div class="nav-is">
+            <a href="russian-itogovoe-napravlenie-1.html">→ Направление 1. Духовно-нравственные ориентиры</a>
+            <a href="russian-itogovoe-napravlenie-2.html">→ Направление 2. Семья, общество, Отечество</a>
+            <a href="russian-itogovoe-napravlenie-3.html">→ Направление 3. Природа и культура</a>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="russian-zadanie-27.html" class="nav-button">← Задание 27. Сочинение ЕГЭ</a>
+            <a href="russian-itogovoe-napravlenie-1.html" class="nav-button">Направление 1 →</a>
+        </div>
+    </article>
+
+    <footer>
+        <div class="container"><p>&copy; 2026 Александровская Академия. Все права защищены.</p></div>
+    </footer>
+</body>
+</html>
