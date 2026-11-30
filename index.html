@@ -6,68 +6,166 @@
     <title>Александровская Академия</title>
     <link rel="stylesheet" href="style.css">
     <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --text-muted: #666;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
         .hero {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 100px 20px;
+            padding: 80px 20px;
             text-align: center;
         }
         .hero h1 {
             font-size: 3em;
-            margin-bottom: 20px;
+            margin: 0 0 15px 0;
         }
         .hero p {
             font-size: 1.3em;
-            opacity: 0.9;
-        }
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 60px auto;
-            padding: 0 20px;
-        }
-        .feature-card {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            text-align: center;
-            transition: transform 0.3s;
-        }
-        .feature-card:hover {
-            transform: translateY(-5px);
-        }
-        .feature-card h3 {
-            color: #667eea;
-            margin-bottom: 15px;
-        }
-        .feature-card a {
-            display: inline-block;
-            margin-top: 15px;
-            background: #667eea;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 6px;
-            text-decoration: none;
-        }
-        .feature-card a:hover {
-            background: #764ba2;
+            opacity: 0.95;
+            margin: 0;
         }
 
-        /* Блок контактов - ФИОЛЕТОВЫЙ фон, БЕЛЫЙ текст */
+        .subjects-section {
+            max-width: 1200px;
+            margin: -40px auto 60px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .subjects-section h2 {
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 40px;
+            color: var(--text-color);
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .subject-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px 25px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--text-color);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--subject-color);
+        }
+
+        .subject-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            border-color: var(--subject-color);
+        }
+
+        .subject-icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+        }
+
+        .subject-card h3 {
+            font-size: 1.4em;
+            margin: 0 0 10px 0;
+            color: var(--subject-color);
+        }
+
+        .subject-card p {
+            color: var(--text-muted);
+            font-size: 0.95em;
+            margin: 0 0 20px 0;
+            line-height: 1.5;
+        }
+
+        .subject-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .badge-ready {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-soon {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-new {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .subject-btn {
+            display: inline-block;
+            background: var(--subject-color);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .subject-card:hover .subject-btn {
+            background: var(--subject-color-dark);
+            transform: scale(1.05);
+        }
+
+        /* Цвета для каждого предмета */
+        .subject-social { --subject-color: #11998e; --subject-color-dark: #0e7a72; }
+        .subject-history { --subject-color: #667eea; --subject-color-dark: #764ba2; }
+        .subject-russian { --subject-color: #2196F3; --subject-color-dark: #1976D2; }
+        .subject-math-base { --subject-color: #FF9800; --subject-color-dark: #F57C00; }
+        .subject-math-profile { --subject-color: #FF5722; --subject-color-dark: #E64A19; }
+        .subject-english { --subject-color: #F44336; --subject-color-dark: #D32F2F; }
+        .subject-informatics { --subject-color: #37474F; --subject-color-dark: #263238; }
+        .subject-physics { --subject-color: #009688; --subject-color-dark: #00796B; }
+        .subject-chemistry { --subject-color: #9C27B0; --subject-color-dark: #7B1FA2; }
+        .subject-biology { --subject-color: #4CAF50; --subject-color-dark: #388E3C; }
+
+        /* Блок контактов */
         .contacts-section {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white; /* Текст заголовков и описания белый */
+            color: white;
             padding: 60px 20px;
             text-align: center;
-            margin-top: 40px;
         }
         .contacts-section h2 {
             font-size: 2.2em;
-            margin-bottom: 15px;
-            color: white; /* Заголовок белый */
+            margin: 0 0 15px 0;
         }
         .contacts-section .subtitle {
             font-size: 1.1em;
@@ -76,7 +174,6 @@
             max-width: 700px;
             margin-left: auto;
             margin-right: auto;
-            color: white; /* Описание белое */
         }
         .contacts-grid {
             display: grid;
@@ -86,7 +183,7 @@
             margin: 0 auto;
         }
         .contact-card {
-            background: rgba(255, 255, 255, 0.15); /* Полупрозрачная карточка */
+            background: rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(10px);
             padding: 30px 25px;
             border-radius: 15px;
@@ -102,20 +199,18 @@
             margin-bottom: 15px;
         }
         .contact-card h3 {
-            margin-bottom: 10px;
+            margin: 0 0 10px 0;
             font-size: 1.3em;
-            color: white; /* Название контакта белое */
         }
         .contact-card p {
             opacity: 0.9;
-            margin-bottom: 20px;
+            margin: 0 0 20px 0;
             line-height: 1.5;
-            color: white; /* Описание контакта белое */
         }
         .contact-card a {
             display: inline-block;
             background: white;
-            color: #667eea; /* Кнопка белая с фиолетовым текстом */
+            color: #667eea;
             padding: 10px 25px;
             border-radius: 25px;
             text-decoration: none;
@@ -123,13 +218,19 @@
             transition: all 0.3s;
         }
         .contact-card a:hover {
-            background: #f8f9fa;
             transform: scale(1.05);
         }
         .contact-card.coming-soon a {
             background: rgba(255, 255, 255, 0.3);
             color: white;
             pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2em; }
+            .hero p { font-size: 1.1em; }
+            .subjects-section h2 { font-size: 1.5em; }
+            .subjects-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -149,27 +250,98 @@
     </header>
 
     <section class="hero">
-        <h1>Добро пожаловать!</h1>
-        <p>Подготовка к ЕГЭ и ОГЭ</p>
+        <h1>🎓 Подготовка к ОГЭ и ЕГЭ</h1>
+        <p>Выбери предмет и начни учиться уже сегодня</p>
     </section>
 
-    <main class="features">
-        <div class="feature-card">
-            <h3>📚 История России</h3>
-            <p>Полный курс от Древней Руси до наших дней</p>
-            <a href="history.html">Перейти к курсу →</a>
+    <section class="subjects-section">
+        <h2>📚 Выбери свой предмет</h2>
+        <div class="subjects-grid">
+
+            <!-- ГОТОВЫЕ -->
+            <a href="social-studies.html" class="subject-card subject-social">
+                <div class="subject-icon">🧠</div>
+                <span class="subject-badge badge-ready">✓ 42 темы готово</span>
+                <h3>Обществознание</h3>
+                <p>Полный курс: человек, экономика, общество, политика, право</p>
+                <span class="subject-btn">Перейти к курсу →</span>
+            </a>
+
+            <a href="history.html" class="subject-card subject-history">
+                <div class="subject-icon">📚</div>
+                <span class="subject-badge badge-ready">✓ 32 темы готово</span>
+                <h3>История России</h3>
+                <p>От Древней Руси до современности + раздел PRO по МГИМО</p>
+                <span class="subject-btn">Перейти к курсу →</span>
+            </a>
+
+            <!-- СКОРО -->
+            <a href="russian/russian.html" class="subject-card subject-russian">
+                <div class="subject-icon">✍️</div>
+                <span class="subject-badge badge-new">🔥 В разработке</span>
+                <h3>Русский язык</h3>
+                <p>Фонетика, лексика, грамматика, орфография, пунктуация, сочинение</p>
+                <span class="subject-btn">Скоро →</span>
+            </a>
+
+            <a href="english/english.html" class="subject-card subject-english">
+                <div class="subject-icon">🇬🇧</div>
+                <span class="subject-badge badge-soon">⏳ Скоро</span>
+                <h3>Английский язык</h3>
+                <p>Грамматика, лексика, аудирование, чтение, письмо, говорение</p>
+                <span class="subject-btn">Скоро →</span>
+            </a>
+
+            <a href="math-base/math-base.html" class="subject-card subject-math-base">
+                <div class="subject-icon">🔢</div>
+                <span class="subject-badge badge-soon">⏳ Скоро</span>
+                <h3>Математика (база)</h3>
+                <p>Базовый уровень ЕГЭ для получения аттестата</p>
+                <span class="subject-btn">Скоро →</span>
+            </a>
+
+            <a href="math-profile/math-profile.html" class="subject-card subject-math-profile">
+                <div class="subject-icon">📐</div>
+                <span class="subject-badge badge-soon">⏳ Скоро</span>
+                <h3>Математика (профиль)</h3>
+                <p>Профильный уровень ЕГЭ для поступления в вузы</p>
+                <span class="subject-btn">Скоро →</span>
+            </a>
+
+            <a href="informatics/informatics.html" class="subject-card subject-informatics">
+                <div class="subject-icon">💻</div>
+                <span class="subject-badge badge-soon">⏳ Скоро</span>
+                <h3>Информатика</h3>
+                <p>Программирование, логика, алгоритмы, системы счисления</p>
+                <span class="subject-btn">Скоро →</span>
+            </a>
+
+            <a href="physics/physics.html" class="subject-card subject-physics">
+                <div class="subject-icon">⚛️</div>
+                <span class="subject-badge badge-soon">⏳ Скоро</span>
+                <h3>Физика</h3>
+                <p>Механика, электричество, оптика, квантовая физика</p>
+                <span class="subject-btn">Скоро →</span>
+            </a>
+
+            <a href="chemistry/chemistry.html" class="subject-card subject-chemistry">
+                <div class="subject-icon">🧪</div>
+                <span class="subject-badge badge-soon">⏳ Скоро</span>
+                <h3>Химия</h3>
+                <p>Неорганическая и органическая химия, расчётные задачи</p>
+                <span class="subject-btn">Скоро →</span>
+            </a>
+
+            <a href="biology/biology.html" class="subject-card subject-biology">
+                <div class="subject-icon">🧬</div>
+                <span class="subject-badge badge-soon">⏳ Скоро</span>
+                <h3>Биология</h3>
+                <p>Ботаника, зоология, анатомия, генетика, экология</p>
+                <span class="subject-btn">Скоро →</span>
+            </a>
+
         </div>
-        <div class="feature-card">
-            <h3>🧠 Обществознание</h3>
-            <p>Все разделы для подготовки к экзаменам</p>
-            <a href="social-studies.html">Перейти к курсу →</a>
-        </div>
-        <div class="feature-card">
-            <h3>✍️ Тесты и практика</h3>
-            <p>Проверь свои знания с помощью интерактивных тестов</p>
-            <a href="tests.html">Перейти к тестам →</a>
-        </div>
-    </main>
+    </section>
 
     <section class="contacts-section" id="contact">
         <h2>📬 Связаться со мной</h2>
