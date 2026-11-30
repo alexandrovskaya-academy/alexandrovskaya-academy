@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 8. Синтаксические нормы | Александровская Академия</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .article-header { background: linear-gradient(135deg, #2196F3 0%, #00BCD4 100%); color: white; padding: 60px 20px; text-align: center; }
+        .article-header h1 { margin: 0; font-size: 2.5em; }
+        .article-header .breadcrumb { margin-top: 15px; opacity: 0.9; }
+        .article-header .breadcrumb a { color: white; text-decoration: none; }
+        .article-header .breadcrumb a:hover { text-decoration: underline; }
+        .article-content { max-width: 900px; margin: 0 auto; padding: 40px 20px; line-height: 1.8; font-size: 1.1em; color: #333; }
+        .article-content h2 { color: #2196F3; margin-top: 40px; padding-bottom: 10px; border-bottom: 2px solid #2196F3; }
+        .article-content h3 { color: #1976D2; margin-top: 30px; }
+        .article-content p { margin-bottom: 20px; }
+        .article-content ul, .article-content ol { margin-bottom: 20px; padding-left: 30px; }
+        .article-content li { margin-bottom: 10px; }
+        .highlight-box { background: #f0f9ff; border-left: 5px solid #2196F3; padding: 20px; margin: 25px 0; border-radius: 5px; }
+        .example-box { background: #fff9e6; border-left: 5px solid #f39c12; padding: 20px; margin: 25px 0; border-radius: 5px; }
+        .warning-box { background: #fef2f2; border-left: 5px solid #dc2626; padding: 20px; margin: 25px 0; border-radius: 5px; }
+        .success-box { background: #f0fdf4; border-left: 5px solid #10b981; padding: 20px; margin: 25px 0; border-radius: 5px; }
+        .term { font-weight: bold; color: #0284c7; border-bottom: 2px dotted #0284c7; }
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 30px; border-top: 2px solid #eef2f6; flex-wrap: wrap; gap: 10px; }
+        .nav-button { background: #2196F3; color: white; padding: 12px 25px; border-radius: 6px; text-decoration: none; transition: background 0.3s; }
+        .nav-button:hover { background: #1976D2; }
+        @media (max-width: 768px) { .article-header h1 { font-size: 1.8em; } .article-content { font-size: 1em; } }
+    </style>
+</head>
+<body>
+    <div class="article-header">
+        <div class="breadcrumb"><a href="russian.html">← Назад к русскому языку</a></div>
+        <h1>Задание 8. Синтаксические нормы</h1>
+    </div>
+
+    <article class="article-content">
+        <h2>1. Что проверяется в задании</h2>
+        <p><strong>Формат задания:</strong> это задание на <strong>соответствие</strong>. Тебе дадут 5 предложений с ошибками (А, Б, В, Г, Д) и 7 типов грамматических ошибок (1-7). Нужно сопоставить каждое предложение с его ошибкой.</p>
+        
+        <div class="example-box">
+            <p><strong>Как выглядит задание:</strong></p>
+            <p>Установите соответствие между предложениями и допущенными в них грамматическими ошибками.</p>
+            <p style="background: #f9fafb; padding: 15px; border-radius: 6px; margin: 15px 0;">А) Прочитав книгу, мною были высказаны свои мысли.<br>Б) Те, кто побывал в городе, рассказывали о его красоте.<br>В) Благодаря усилий...</p>
+            <p><strong>Ответ:</strong> А-4 (нарушение связи между подлежащим и сказуемым), Б-5 (ошибка в построении предложения с однородными членами), В-3 (неправильное употребление падежной формы).</p>
+        </div>
+
+        <h2>2. 7 типов грамматических ошибок (кодификатор)</h2>
+        <p>Запомни этот список наизусть — именно эти 7 пунктов будут в правой колонке задания.</p>
+
+        <div class="highlight-box">
+            <ol>
+                <li><strong>Неправильное употребление падежной формы существительного с предлогом.</strong> (Чаще всего: <em>благодаря, согласно, вопреки, в соответствии с, по приезде</em> требуют ДАТЕЛЬНОГО падежа!)</li>
+                <li><strong>Неправильное построение предложения с деепричастным оборотом.</strong></li>
+                <li><strong>Неправильное построение предложения с причастным оборотом.</strong></li>
+                <li><strong>Ошибка в построении предложения с несогласованным приложением.</strong> (Чаще всего: кавычки + родовое слово, например, <em>в журнале «Огонёк»</em>).</li>
+                <li><strong>Ошибка в построении предложения с однородными членами.</strong></li>
+                <li><strong>Неправильное построение предложения с косвенной речью.</strong></li>
+                <li><strong>Нарушение связи между подлежащим и сказуемым.</strong></li>
+            </ol>
+        </div>
+
+        <h2>3. Разбор каждого типа с примерами</h2>
+
+        <h3>Ошибка 1: Падежная форма с предлогом</h3>
+        <p>Предлоги <em>благодаря, согласно, вопреки, в соответствии с, подобно</em> всегда требуют <strong>Дательного падежа</strong> (кому? чему?).</p>
+        <div class="warning-box">
+            <ul>
+                <li>❌ <em>благодаря стараний</em> → ✅ <strong>благодаря стараниям</strong></li>
+                <li>❌ <em>согласно приказа</em> → ✅ <strong>согласно приказу</strong></li>
+                <li>❌ <em>по приезде в город</em> (правильно!) vs ❌ <em>по приезду</em> (неправильно!)</li>
+            </ul>
+        </div>
+
+        <h3>Ошибка 2: Деепричастный оборот (ДО)</h3>
+        <p><strong>Главное правило:</strong> действие, названное глаголом-сказуемым, и действие, названное деепричастием, должен выполнять <strong>ОДИН И ТОТ ЖЕ субъект</strong>.</p>
+        <div class="warning-box">
+            <ul>
+                <li>❌ <em>Подъезжая к станции, у меня слетела шляпа.</em> (Шляпа подъезжала к станции? Нет!)</li>
+                <li>✅ <em>Подъезжая к станции, я потерял шляпу.</em></li>
+                <li>❌ <em>Читая книгу, мной были усвоены новые понятия.</em> (Понятия читали книгу? Нет!)</li>
+                <li>✅ <em>Читая книгу, я усвоил новые понятия.</em></li>
+            </ul>
+        </div>
+
+        <h3>Ошибка 3: Причастный оборот (ПО)</h3>
+        <p><strong>Главное правило:</strong> причастие должно согласовываться с определяемым словом в роде, числе и падеже. ПО должен стоять <strong>после</strong> определяемого слова (если стоит до — нужны запятые с двух сторон, но это пунктуация, а здесь синтаксис).</p>
+        <div class="warning-box">
+            <ul>
+                <li>❌ <em>Зачётная книжка, лежащая на столе принадлежит студенту.</em> (Нужны запятые, но это пунктуация. Синтаксическая ошибка: <em>оплатившие проезд пассажиры</em> — верно, <em>оплатившие проезд пассажирам</em> — неверно).</li>
+                <li>❌ <em>В журнале, опубликованном в прошлом году статье...</em> → ✅ <strong>В статье, опубликованной в прошлом году...</strong></li>
+            </ul>
+        </div>
+
+        <h3>Ошибка 4: Несогласованное приложение</h3>
+        <p>Если приложение (название в кавычках) стоит после родового слова — оно не склоняется. Если перед — склоняется.</p>
+        <div class="warning-box">
+            <ul>
+                <li>❌ <em>в журнале «Огоньке»</em> → ✅ <strong>в журнале «Огонёк»</strong></li>
+                <li>❌ <em>к «Ромашке»</em> (если это магазин) → ✅ <strong>к магазину «Ромашка»</strong></li>
+                <li>✅ <em>в «Огоньке»</em> (без родового слова — склоняется!)</li>
+            </ul>
+        </div>
+
+        <h3>Ошибка 5: Однородные члены</h3>
+        <p>Однородные члены должны быть в одном падеже и управляться одним предлогом (если предлог нужен).</p>
+        <div class="warning-box">
+            <ul>
+                <li>❌ <em>Он любил и уважал к родителям.</em> (любил кого? уважал к кому? — разное управление).</li>
+                <li>✅ <em>Он любил и уважал родителей.</em></li>
+                <li>❌ <em>В лесу мы собирали грибы, ягоды и ходили на рыбалку.</em> (собирали что? ходили куда? — разный смысл).</li>
+            </ul>
+        </div>
+
+        <h3>Ошибка 6: Косвенная речь</h3>
+        <p>При замене прямой речи на косвенную местоимения и глаголы должны меняться правильно.</p>
+        <div class="warning-box">
+            <ul>
+                <li>❌ <em>Автор утверждает, что я прав.</em> (если автор говорит о себе) → ✅ <strong>Автор утверждает, что он прав.</strong></li>
+                <li>❌ <em>Тренер сказал, чтобы мы обязательно побеждали в матче.</em> → ✅ <strong>Тренер сказал, чтобы мы обязательно победили в матче.</strong></li>
+            </ul>
+        </div>
+
+        <h3>Ошибка 7: Связь подлежащего и сказуемого</h3>
+        <p>Чаще всего возникает при подлежащем с числительным или местоимением <em>кто/те, кто</em>.</p>
+        <div class="warning-box">
+            <ul>
+                <li>❌ <em>Те, кто побывал в городе, рассказывали...</em> → ✅ <strong>Те, кто побывал в городе, рассказывал...</strong> (глагол в ед. числе, так как «кто» — ед. число).</li>
+                <li>❌ <em>Пять студентов сдали экзамен.</em> (допустимо, но лучше: <em>пять студентов сдали</em> — мн.ч., или <em>каждый из студентов сдал</em>).</li>
+                <li>❌ <em>Большинство студентов сдали экзамен.</em> → ✅ <strong>Большинство студентов сдало экзамен.</strong> (если есть зависимое слово в Р.п. мн.ч., сказуемое в ед.ч.).</li>
+            </ul>
+        </div>
+
+        <h2>4. Алгоритм решения задания 8</h2>
+        <div class="success-box">
+            <ol>
+                <li><strong>Прочитай список ошибок (1-7)</strong> и запомни их.</li>
+                <li><strong>Читай предложения по одному.</strong> Найди в каждом «маркер» ошибки (деепричастный оборот, предлог «благодаря», кавычки и т.д.).</li>
+                <li><strong>Проверь маркер по правилам выше.</strong></li>
+                <li><strong>Выпиши номер ошибки</strong> рядом с буквой предложения.</li>
+                <li><strong>Запиши ответ</strong> в виде последовательности цифр (например, 45321).</li>
+            </ol>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="russian-zadanie-7.html" class="nav-button">← Задание 7. Морфология</a>
+            <a href="russian-zadanie-9.html" class="nav-button">Задание 9. Правописание корней →</a>
+        </div>
+    </article>
+
+    <footer>
+        <div class="container"><p>&copy; 2026 Александровская Академия. Все права защищены.</p></div>
+    </footer>
+</body>
+</html>
