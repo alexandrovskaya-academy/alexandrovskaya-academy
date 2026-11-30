@@ -144,6 +144,67 @@
             transform: scale(1.05);
         }
 
+        /* Раскрывающаяся карточка истории */
+        .subject-expandable {
+            cursor: pointer;
+        }
+        .subject-expandable .expand-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.2em;
+            color: var(--text-muted);
+            transition: transform 0.3s;
+        }
+        .subject-expandable.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+        .sub-cards {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        .subject-expandable.expanded .sub-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .sub-card {
+            background: var(--bg-color);
+            padding: 12px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+            border: 1px solid var(--border-color);
+        }
+        .sub-card:hover {
+            background: var(--accent-light);
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+        .sub-card .sub-icon {
+            font-size: 1.5em;
+        }
+        .sub-card .sub-info {
+            text-align: left;
+            flex: 1;
+        }
+        .sub-card .sub-title {
+            font-weight: 600;
+            font-size: 0.95em;
+            color: var(--accent);
+        }
+        .sub-card .sub-desc {
+            font-size: 0.8em;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
         /* Цвета для каждого предмета */
         .subject-social { --subject-color: #11998e; --subject-color-dark: #0e7a72; }
         .subject-history { --subject-color: #667eea; --subject-color-dark: #764ba2; }
@@ -156,7 +217,6 @@
         .subject-chemistry { --subject-color: #9C27B0; --subject-color-dark: #7B1FA2; }
         .subject-biology { --subject-color: #4CAF50; --subject-color-dark: #388E3C; }
 
-        /* Блок контактов */
         .contacts-section {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
@@ -242,6 +302,7 @@
             <nav>
                 <a href="index.html" style="text-decoration: underline;">Главная</a>
                 <a href="history.html">История</a>
+                <a href="history-pro.html">История PRO</a>
                 <a href="social-studies.html">Обществознание</a>
                 <a href="russian.html">Русский язык</a>
                 <a href="tests.html">Тесты</a>
@@ -259,7 +320,7 @@
         <h2>📚 Выбери свой предмет</h2>
         <div class="subjects-grid">
 
-            <!-- ГОТОВЫЕ -->
+            <!-- ОБЩЕСТВОЗНАНИЕ -->
             <a href="social-studies.html" class="subject-card subject-social">
                 <div class="subject-icon">🧠</div>
                 <span class="subject-badge badge-ready">✓ 42 темы готово</span>
@@ -268,23 +329,43 @@
                 <span class="subject-btn">Перейти к курсу →</span>
             </a>
 
-            <a href="history.html" class="subject-card subject-history">
+            <!-- ИСТОРИЯ (раскрывающаяся) -->
+            <div class="subject-card subject-history subject-expandable" onclick="toggleHistory(event)">
+                <span class="expand-icon">▼</span>
                 <div class="subject-icon">📚</div>
-                <span class="subject-badge badge-ready">✓ 32 темы готово</span>
-                <h3>История России</h3>
-                <p>От Древней Руси до современности + раздел PRO по МГИМО</p>
-                <span class="subject-btn">Перейти к курсу →</span>
-            </a>
+                <span class="subject-badge badge-ready">✓ 32 темы + PRO</span>
+                <h3>История</h3>
+                <p>От Древней Руси до современности + углублённый курс</p>
+                <span class="subject-btn">Выбрать уровень →</span>
+                
+                <div class="sub-cards">
+                    <a href="history.html" class="sub-card">
+                        <span class="sub-icon">📘</span>
+                        <div class="sub-info">
+                            <div class="sub-title">История (база)</div>
+                            <div class="sub-desc">32 темы для ЕГЭ и ОГЭ</div>
+                        </div>
+                    </a>
+                    <a href="history-pro.html" class="sub-card">
+                        <span class="sub-icon">🎓</span>
+                        <div class="sub-info">
+                            <div class="sub-title">История PRO</div>
+                            <div class="sub-desc">Углублённый курс, 58 тем</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
 
+            <!-- РУССКИЙ ЯЗЫК -->
             <a href="russian.html" class="subject-card subject-russian">
                 <div class="subject-icon">✍️</div>
-                <span class="subject-badge badge-new">🔥 В разработке</span>
+                <span class="subject-badge badge-new">🔥 31 тема готово</span>
                 <h3>Русский язык</h3>
                 <p>Работа с текстом, поиск ошибок, орфография, пунктуация, сочинение</p>
                 <span class="subject-btn">Перейти к курсу →</span>
             </a>
 
-            <!-- СКОРО -->
+            <!-- АНГЛИЙСКИЙ -->
             <a href="english/english.html" class="subject-card subject-english">
                 <div class="subject-icon">🇬🇧</div>
                 <span class="subject-badge badge-soon">⏳ Скоро</span>
@@ -293,6 +374,7 @@
                 <span class="subject-btn">Скоро →</span>
             </a>
 
+            <!-- МАТЕМАТИКА БАЗА -->
             <a href="math-base/math-base.html" class="subject-card subject-math-base">
                 <div class="subject-icon">🔢</div>
                 <span class="subject-badge badge-soon">⏳ Скоро</span>
@@ -301,6 +383,7 @@
                 <span class="subject-btn">Скоро →</span>
             </a>
 
+            <!-- МАТЕМАТИКА ПРОФИЛЬ -->
             <a href="math-profile/math-profile.html" class="subject-card subject-math-profile">
                 <div class="subject-icon">📐</div>
                 <span class="subject-badge badge-soon">⏳ Скоро</span>
@@ -309,6 +392,7 @@
                 <span class="subject-btn">Скоро →</span>
             </a>
 
+            <!-- ИНФОРМАТИКА -->
             <a href="informatics/informatics.html" class="subject-card subject-informatics">
                 <div class="subject-icon">💻</div>
                 <span class="subject-badge badge-soon">⏳ Скоро</span>
@@ -317,6 +401,7 @@
                 <span class="subject-btn">Скоро →</span>
             </a>
 
+            <!-- ФИЗИКА -->
             <a href="physics/physics.html" class="subject-card subject-physics">
                 <div class="subject-icon">⚛️</div>
                 <span class="subject-badge badge-soon">⏳ Скоро</span>
@@ -325,6 +410,7 @@
                 <span class="subject-btn">Скоро →</span>
             </a>
 
+            <!-- ХИМИЯ -->
             <a href="chemistry/chemistry.html" class="subject-card subject-chemistry">
                 <div class="subject-icon">🧪</div>
                 <span class="subject-badge badge-soon">⏳ Скоро</span>
@@ -333,6 +419,7 @@
                 <span class="subject-btn">Скоро →</span>
             </a>
 
+            <!-- БИОЛОГИЯ -->
             <a href="biology/biology.html" class="subject-card subject-biology">
                 <div class="subject-icon">🧬</div>
                 <span class="subject-badge badge-soon">⏳ Скоро</span>
@@ -369,5 +456,16 @@
             <p>&copy; 2026 Александровская Академия. Все права защищены.</p>
         </div>
     </footer>
+
+    <script>
+        function toggleHistory(event) {
+            // Если клик был по подкарточке — не переключаем
+            if (event.target.closest('.sub-card')) {
+                return;
+            }
+            const card = event.currentTarget;
+            card.classList.toggle('expanded');
+        }
+    </script>
 </body>
 </html>
