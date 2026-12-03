@@ -3,201 +3,142 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111c2e">
-  <meta name="description" content="Александровская Академия — материалы и курсы для подготовки к ОГЭ и ЕГЭ по истории, обществознанию и русскому языку.">
-  <title>Александровская Академия — знание как основа величия</title>
+  <meta name="theme-color" content="#0b1b28">
+  <meta name="description" content="Александровская Академия — подготовка к ОГЭ и ЕГЭ по истории и обществознанию. Открытая библиотека учебных материалов.">
+  <title>Александровская Академия — Знание — основа величия</title>
   <link rel="icon" href="images/academy-emblem.svg" type="image/svg+xml">
   <link rel="stylesheet" href="home.css">
 </head>
 <body class="home-page">
-  <a class="home-skip-link" href="#main">Перейти к содержанию</a>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
 
-  <header class="home-header">
-    <div class="home-header-inner">
-      <a class="home-brand" href="index.html" aria-label="Александровская Академия — главная">
-        <img src="images/academy-emblem.svg" alt="" class="home-brand-mark">
-        <span class="home-brand-copy">
-          <span class="home-brand-name">Александровская Академия</span>
-          <span class="home-brand-subtitle">Образование · Знание · Результат</span>
-        </span>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Александровская Академия — главная">
+        <img src="images/academy-emblem.svg" alt="" class="brand-emblem">
+        <span class="brand-name">Александровская<br>Академия</span>
       </a>
-      <nav class="home-nav" aria-label="Главная навигация">
-        <a href="#directions">Направления</a>
+
+      <p class="header-motto">Знание — основа величия</p>
+
+      <nav class="main-nav" aria-label="Главная навигация">
+        <a href="#directions">Предметы <span aria-hidden="true">⌄</span></a>
         <a href="#library">Библиотека</a>
-        <a href="#principles">О нас</a>
-        <a href="#contacts">Контакты</a>
+        <a href="#about">О нас</a>
+        <a href="#teachers">Преподаватели</a>
       </nav>
-      <a class="home-header-cta" href="#directions">Выбрать курс <span aria-hidden="true">↗</span></a>
+
+      <a class="account-link" href="#contacts" title="Информация о записи и доступе в Академию">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.7-4 3.2-6 7.5-6s6.8 2 7.5 6"/></svg>
+        <span>Личный кабинет</span>
+      </a>
     </div>
   </header>
 
   <main id="main">
-    <section class="home-hero">
-      <div class="home-hero-image" role="img" aria-label="Классическая колоннада в мягком золотистом свете"></div>
-      <div class="home-hero-shade"></div>
-      <div class="home-hero-content">
-        <p class="home-eyebrow"><span></span> Частная образовательная инициатива</p>
-        <h1>Знание — основа <em>величия</em></h1>
-        <p class="home-hero-lead">Сильная подготовка начинается с ясной системы. Изучайте, осмысливайте, практикуйтесь и уверенно двигайтесь к своей цели.</p>
-        <div class="home-hero-actions">
-          <a class="home-button home-button-gold" href="#directions">Выбрать направление <span aria-hidden="true">→</span></a>
-          <a class="home-button home-button-outline" href="#library">Открытая библиотека</a>
-        </div>
-        <div class="home-hero-note"><span class="home-note-rule"></span><span>История · Обществознание · Русский язык</span></div>
-      </div>
-      <div class="home-hero-seal" aria-hidden="true">
-        <span>А</span>
-        <small>MMXXVI</small>
-      </div>
-    </section>
-
-    <section class="home-intro home-container" aria-label="О подходе Академии">
-      <p class="home-kicker">Наша философия</p>
-      <p class="home-intro-text">Не просто запоминать факты — <strong>понимать связи, видеть закономерности и мыслить самостоятельно.</strong></p>
-      <div class="home-intro-ornament" aria-hidden="true"><span></span> ✦ <span></span></div>
-    </section>
-
-    <section class="home-directions home-section" id="directions">
-      <div class="home-container">
-        <div class="home-section-heading">
-          <div>
-            <p class="home-kicker">Учебные направления</p>
-            <h2>Выберите свой путь</h2>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art" role="img" aria-label="Неоклассическая статуя и величественная колоннада"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="hero-ornament" aria-hidden="true"><span></span><i>✧</i></div>
+          <h1 id="hero-title">Знание —<br>основа <em>величия.</em></h1>
+          <p>Александровская Академия — ваш путь<br class="desktop-break"> к высоким результатам и большим возможностям.</p>
+          <div class="hero-actions">
+            <a class="button button-gold" href="#directions">Выбрать курс <span aria-hidden="true">→</span></a>
+            <a class="text-action" href="#library">Открытая библиотека</a>
           </div>
-          <p class="home-section-aside">Последовательная программа, содержательные материалы и практика для уверенного результата.</p>
         </div>
-
-        <div class="home-course-grid">
-          <article class="home-course-card home-course-featured">
-            <a class="home-course-image" href="social-studies.html" aria-label="Перейти к обществознанию">
-              <img src="images/social-card.svg" alt="Аллегорическая иллюстрация весов и классической архитектуры">
-              <span class="home-image-number">01</span>
-            </a>
-            <div class="home-course-body">
-              <p class="home-card-label">ЕГЭ · ОГЭ</p>
-              <h3>Обществознание</h3>
-              <p>Человек и общество, экономика, политика, социальные отношения и право — в единой системе знаний.</p>
-              <a class="home-text-link" href="social-studies.html">Перейти к материалам <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-
-          <article class="home-course-card">
-            <a class="home-course-image" href="history.html" aria-label="Перейти к истории">
-              <img src="images/history-card.svg" alt="Иллюстрация античного бюста и раскрытой книги">
-              <span class="home-image-number">02</span>
-            </a>
-            <div class="home-course-body">
-              <p class="home-card-label">ЕГЭ · ОГЭ</p>
-              <h3>История</h3>
-              <p>От Древней Руси до современности: события, личности, даты и причинно-следственные связи.</p>
-              <div class="home-course-links">
-                <a class="home-text-link" href="history.html">Базовый курс <span aria-hidden="true">→</span></a>
-                <a class="home-text-link home-text-link-secondary" href="history-pro.html">История PRO <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="home-course-card">
-            <a class="home-course-image" href="russian.html" aria-label="Перейти к русскому языку">
-              <div class="home-russian-art" aria-hidden="true"><span>Аа</span><i>Ъ</i></div>
-              <span class="home-image-number">03</span>
-            </a>
-            <div class="home-course-body">
-              <p class="home-card-label">ЕГЭ · ОГЭ</p>
-              <h3>Русский язык</h3>
-              <p>Орфография, пунктуация, работа с текстом и развитие навыков грамотной письменной речи.</p>
-              <a class="home-text-link" href="russian.html">Перейти к материалам <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-        </div>
+        <div class="hero-laurel" aria-hidden="true">❧</div>
       </div>
     </section>
 
-    <section class="home-library" id="library">
-      <div class="home-library-art">
-        <img src="images/library-card.svg" alt="Старинная книга, перо и лавровая ветвь">
+    <section class="directions" id="directions" aria-labelledby="directions-title">
+      <div class="section-title">
+        <span></span>
+        <h2 id="directions-title">Направления обучения</h2>
+        <span></span>
       </div>
-      <div class="home-library-copy">
-        <p class="home-kicker">Знания открыты каждому</p>
-        <h2>Открытая библиотека</h2>
-        <p>Полезные материалы, конспекты и проверка знаний — начните знакомство с Академией бесплатно и занимайтесь в удобном темпе.</p>
-        <div class="home-library-actions">
-          <a class="home-button home-button-dark" href="tests.html">Перейти к тестам <span aria-hidden="true">→</span></a>
-          <a class="home-text-link home-text-link-light" href="history.html">Материалы по истории ↗</a>
-        </div>
-      </div>
-      <div class="home-library-number" aria-hidden="true">A·A</div>
-    </section>
 
-    <section class="home-principles home-section" id="principles">
-      <div class="home-container">
-        <div class="home-section-heading home-section-heading-centered">
-          <div>
-            <p class="home-kicker">Принципы Академии</p>
-            <h2>Основа уверенного результата</h2>
+      <div class="direction-grid">
+        <article class="direction-card">
+          <a class="direction-image" href="history.html" aria-label="Перейти к истории">
+            <img src="images/history-card.svg" alt="Историческая иллюстрация">
+          </a>
+          <div class="direction-copy">
+            <h3>История</h3>
+            <p>Понимайте прошлое.<br>Создавайте будущее.</p>
+            <a href="history.html" class="direction-link">Подробнее <span aria-hidden="true">→</span></a>
           </div>
-          <p class="home-section-aside">Качественное образование — это не случайный набор фактов, а продуманный путь от понимания к самостоятельному решению.</p>
-        </div>
-        <div class="home-principle-grid">
-          <article class="home-principle">
-            <span class="home-principle-number">I</span>
-            <h3>Системность</h3>
-            <p>Выстраиваем знания последовательно — от базовых понятий к сложным темам.</p>
-          </article>
-          <article class="home-principle">
-            <span class="home-principle-number">II</span>
-            <h3>Осмысленность</h3>
-            <p>Разбираемся в причинах, связях и логике процессов, а не только учим определения.</p>
-          </article>
-          <article class="home-principle">
-            <span class="home-principle-number">III</span>
-            <h3>Практика</h3>
-            <p>Закрепляем теорию заданиями и учимся применять знания в экзаменационном формате.</p>
-          </article>
-          <article class="home-principle">
-            <span class="home-principle-number">IV</span>
-            <h3>Развитие</h3>
-            <p>Формируем самостоятельность, дисциплину и уверенность в собственных силах.</p>
-          </article>
-        </div>
+        </article>
+
+        <article class="direction-card">
+          <a class="direction-image" href="social-studies.html" aria-label="Перейти к обществознанию">
+            <img src="images/social-card.svg" alt="Символическая иллюстрация весов правосудия">
+          </a>
+          <div class="direction-copy">
+            <h3>Обществознание</h3>
+            <p>Понимайте общество.<br>Управляйте своим будущим.</p>
+            <a href="social-studies.html" class="direction-link">Подробнее <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="direction-card" id="library">
+          <a class="direction-image" href="tests.html" aria-label="Перейти в бесплатную библиотеку">
+            <img src="images/library-card.svg" alt="Старинные книги и учебные материалы">
+          </a>
+          <div class="direction-copy">
+            <h3>Бесплатная<br>библиотека</h3>
+            <p>Полезные материалы<br>для самостоятельной подготовки.</p>
+            <a href="tests.html" class="direction-link">Перейти <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="home-coming home-container" aria-label="Будущие направления">
-      <div class="home-coming-rule"></div>
-      <div>
-        <p class="home-kicker">Академия развивается</p>
-        <h2>Новые направления — впереди</h2>
-        <p>В перспективе библиотека и учебные программы будут расширяться. Сейчас мы сосредоточены на качестве действующих материалов.</p>
+    <section class="advantages" id="about" aria-label="Преимущества Академии">
+      <div class="advantages-inner">
+        <article class="advantage">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 22 32 9l26 13-26 13L6 22Z"/><path d="M17 28v13c9 8 21 8 30 0V28M58 22v18"/><path d="M25 35v10M39 35v10M22 55h20"/></svg>
+          <div><h3>Системная программа</h3><p>От простого к сложному</p></div>
+        </article>
+        <article class="advantage">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 53h48M13 48V35h10v13M28 48V25h10v23M43 48V14h10v34"/><path d="m11 25 14-9 10 5 17-13M44 8h8v8"/></svg>
+          <div><h3>Практика и тесты</h3><p>Проверяйте свои знания</p></div>
+        </article>
+        <article class="advantage">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8c-5 8-11 11-18 12 2 17 8 28 18 35 10-7 16-18 18-35C43 19 37 16 32 8Z"/><path d="M32 17v29M22 28l10 8 10-8"/><path d="M7 25c2 12 7 20 15 26M57 25c-2 12-7 20-15 26"/></svg>
+          <div><h3>Опытные преподаватели</h3><p>Эксперты своего дела</p></div>
+        </article>
+        <article class="advantage">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M19 11h26l-3 29H22l-3-29Z"/><path d="M24 40 17 55h30l-7-15M24 23h16M27 30h10"/><path d="m14 17-6-4M50 17l6-4"/></svg>
+          <div><h3>Высокие результаты</h3><p>Ваш успех — наша цель</p></div>
+        </article>
       </div>
-      <span class="home-coming-stamp">В РАЗРАБОТКЕ</span>
     </section>
 
-    <section class="home-contact" id="contacts">
-      <div class="home-contact-inner home-container">
-        <div>
-          <p class="home-kicker">Начните свой путь</p>
-          <h2>Готовы учиться<br><em>осмысленно?</em></h2>
-          <p>Свяжитесь с Академией, чтобы обсудить подготовку и подобрать подходящий формат занятий.</p>
+    <section class="join" id="teachers">
+      <div class="join-ornament" aria-hidden="true">❧</div>
+      <div class="join-inner">
+        <span class="join-rule"></span>
+        <div class="join-copy">
+          <h2>Присоединяйтесь к Академии</h2>
+          <p>Откройте для себя мир знаний вместе с нами</p>
         </div>
-        <div class="home-contact-action">
-          <span class="home-contact-caption">Мы на связи</span>
-          <a class="home-button home-button-gold" href="https://vk.ru/id587048533" target="_blank" rel="noopener noreferrer">Написать во ВКонтакте <span aria-hidden="true">↗</span></a>
-          <span class="home-contact-small">Ответим и поможем сориентироваться в материалах.</span>
-        </div>
+        <span class="join-rule"></span>
+        <a class="button button-gold" href="https://vk.ru/id587048533" target="_blank" rel="noopener noreferrer">Начать обучение <span aria-hidden="true">→</span></a>
       </div>
+    </section>
+
+    <section class="contact-anchor" id="contacts" aria-label="Контактная информация">
+      <p>Чтобы узнать о занятиях и получить помощь с выбором направления, <a href="https://vk.ru/id587048533" target="_blank" rel="noopener noreferrer">свяжитесь с Академией</a>.</p>
     </section>
   </main>
 
-  <footer class="home-footer">
-    <div class="home-footer-inner home-container">
-      <a class="home-footer-brand" href="index.html">
-        <img src="images/academy-emblem.svg" alt="">
-        <span>Александровская Академия</span>
-      </a>
-      <p class="home-footer-motto">Знание — основа величия</p>
-      <p class="home-copyright">© 2026 Александровская Академия. Все права защищены.</p>
-    </div>
+  <footer class="site-footer">
+    <a href="index.html"><img src="images/academy-emblem.svg" alt=""> Александровская Академия</a>
+    <p>Знание — основа величия</p>
+    <small>© 2026 Александровская Академия</small>
   </footer>
 </body>
 </html>
