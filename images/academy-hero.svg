@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1000" role="img" aria-labelledby="title">
+<title id="title">Неоклассическая колоннада в золотистом вечернем свете</title>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#29364a"/><stop offset=".58" stop-color="#9a8063"/><stop offset="1" stop-color="#d0ae7d"/></linearGradient>
+ <linearGradient id="stone" x2="1" y2=".2"><stop stop-color="#9b8a73"/><stop offset=".45" stop-color="#e2d1b3"/><stop offset="1" stop-color="#756653"/></linearGradient>
+ <linearGradient id="shadow" x2="1"><stop stop-color="#111c2e"/><stop offset=".55" stop-color="#253349"/><stop offset="1" stop-color="#101a2a"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="30"/></filter>
+</defs>
+<rect width="1800" height="1000" fill="url(#sky)"/>
+<circle cx="1350" cy="250" r="170" fill="#e9c99a" opacity=".55" filter="url(#blur)"/>
+<path d="M0 690Q470 590 900 700T1800 670V1000H0Z" fill="#182337"/>
+<path d="M620 260H1800V340H620Z" fill="#c6b392"/>
+<path d="M580 235H1800V270H580Z" fill="#e1d1b5"/>
+<path d="M640 195H1800V235H640Z" fill="#9d8b72"/>
+<path d="M690 145H1800V195H690Z" fill="#d8c7a8"/>
+<g fill="url(#stone)" stroke="#776b5a" stroke-width="5">
+ <path d="M740 290h150v52H740zM750 342h130v430H750zM730 772h170v42H730z"/>
+ <path d="M990 290h150v52H990zM1000 342h130v430h-130zM980 772h170v42H980z"/>
+ <path d="M1240 290h150v52h-150zM1250 342h130v430h-130zM1230 772h170v42h-170z"/>
+ <path d="M1490 290h150v52h-150zM1500 342h130v430h-130zM1480 772h170v42h-170z"/>
+</g>
+<g fill="#e8d9bf" stroke="#8d7c64" stroke-width="3">
+ <path d="M720 280h190v18H720zM720 260h190v20H720zM970 280h190v18H970zM970 260h190v20H970zM1220 280h190v18h-190zM1220 260h190v20h-190zM1470 280h190v18h-190zM1470 260h190v20h-190z"/>
+ <path d="M720 810h190v20H720zM970 810h190v20H970zM1220 810h190v20h-190zM1470 810h190v20h-190z"/>
+</g>
+<g fill="none" stroke="#f0dfc1" stroke-width="5" opacity=".65">
+ <path d="M755 365v385M785 365v385M815 365v385M845 365v385M1005 365v385M1035 365v385M1065 365v385M1095 365v385M1255 365v385M1285 365v385M1315 365v385M1345 365v385M1505 365v385M1535 365v385M1565 365v385M1595 365v385"/>
+</g>
+<path d="M0 860Q520 750 1000 850T1800 820V1000H0Z" fill="url(#shadow)"/>
+<path d="M0 920Q600 830 1200 910T1800 880" fill="none" stroke="#c5a46d" stroke-width="3" opacity=".45"/>
+<g fill="#c5a46d" opacity=".35"><circle cx="680" cy="600" r="3"/><circle cx="930" cy="540" r="4"/><circle cx="1160" cy="620" r="3"/><circle cx="1430" cy="550" r="4"/></g>
+</svg>

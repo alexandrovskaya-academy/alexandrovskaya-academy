@@ -1,471 +1,203 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Александровская Академия</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        :root {
-            --bg-color: #f8fafc;
-            --card-bg: #ffffff;
-            --text-color: #333;
-            --text-muted: #666;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        }
-
-        .hero {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 80px 20px;
-            text-align: center;
-        }
-        .hero h1 {
-            font-size: 3em;
-            margin: 0 0 15px 0;
-        }
-        .hero p {
-            font-size: 1.3em;
-            opacity: 0.95;
-            margin: 0;
-        }
-
-        .subjects-section {
-            max-width: 1200px;
-            margin: -40px auto 60px auto;
-            padding: 0 20px;
-            position: relative;
-            z-index: 10;
-        }
-
-        .subjects-section h2 {
-            text-align: center;
-            font-size: 2em;
-            margin-bottom: 40px;
-            color: var(--text-color);
-        }
-
-        .subjects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 25px;
-        }
-
-        .subject-card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 30px 25px;
-            text-align: center;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            transition: all 0.3s ease;
-            text-decoration: none;
-            color: var(--text-color);
-            position: relative;
-            overflow: hidden;
-            border: 2px solid transparent;
-        }
-
-        .subject-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: var(--subject-color);
-        }
-
-        .subject-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
-            border-color: var(--subject-color);
-        }
-
-        .subject-icon {
-            font-size: 3.5em;
-            margin-bottom: 15px;
-        }
-
-        .subject-card h3 {
-            font-size: 1.4em;
-            margin: 0 0 10px 0;
-            color: var(--subject-color);
-        }
-
-        .subject-card p {
-            color: var(--text-muted);
-            font-size: 0.95em;
-            margin: 0 0 20px 0;
-            line-height: 1.5;
-        }
-
-        .subject-badge {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 0.8em;
-            font-weight: 600;
-            margin-bottom: 15px;
-        }
-
-        .badge-ready {
-            background: #d1fae5;
-            color: #065f46;
-        }
-
-        .badge-soon {
-            background: #fef3c7;
-            color: #92400e;
-        }
-
-        .badge-new {
-            background: #dbeafe;
-            color: #1e40af;
-        }
-
-        .subject-btn {
-            display: inline-block;
-            background: var(--subject-color);
-            color: white;
-            padding: 10px 25px;
-            border-radius: 25px;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-
-        .subject-card:hover .subject-btn {
-            background: var(--subject-color-dark);
-            transform: scale(1.05);
-        }
-
-        /* Раскрывающаяся карточка истории */
-        .subject-expandable {
-            cursor: pointer;
-        }
-        .subject-expandable .expand-icon {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            font-size: 1.2em;
-            color: var(--text-muted);
-            transition: transform 0.3s;
-        }
-        .subject-expandable.expanded .expand-icon {
-            transform: rotate(180deg);
-        }
-        .sub-cards {
-            display: none;
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border-color);
-        }
-        .subject-expandable.expanded .sub-cards {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .sub-card {
-            background: var(--bg-color);
-            padding: 12px 15px;
-            border-radius: 8px;
-            text-decoration: none;
-            color: var(--text-color);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.2s;
-            border: 1px solid var(--border-color);
-        }
-        .sub-card:hover {
-            background: var(--accent-light);
-            border-color: var(--accent);
-            transform: translateX(5px);
-        }
-        .sub-card .sub-icon {
-            font-size: 1.5em;
-        }
-        .sub-card .sub-info {
-            text-align: left;
-            flex: 1;
-        }
-        .sub-card .sub-title {
-            font-weight: 600;
-            font-size: 0.95em;
-            color: var(--accent);
-        }
-        .sub-card .sub-desc {
-            font-size: 0.8em;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        /* Цвета для каждого предмета */
-        .subject-social { --subject-color: #11998e; --subject-color-dark: #0e7a72; }
-        .subject-history { --subject-color: #667eea; --subject-color-dark: #764ba2; }
-        .subject-russian { --subject-color: #2196F3; --subject-color-dark: #1976D2; }
-        .subject-math-base { --subject-color: #FF9800; --subject-color-dark: #F57C00; }
-        .subject-math-profile { --subject-color: #FF5722; --subject-color-dark: #E64A19; }
-        .subject-english { --subject-color: #F44336; --subject-color-dark: #D32F2F; }
-        .subject-informatics { --subject-color: #37474F; --subject-color-dark: #263238; }
-        .subject-physics { --subject-color: #009688; --subject-color-dark: #00796B; }
-        .subject-chemistry { --subject-color: #9C27B0; --subject-color-dark: #7B1FA2; }
-        .subject-biology { --subject-color: #4CAF50; --subject-color-dark: #388E3C; }
-
-        .contacts-section {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 60px 20px;
-            text-align: center;
-        }
-        .contacts-section h2 {
-            font-size: 2.2em;
-            margin: 0 0 15px 0;
-        }
-        .contacts-section .subtitle {
-            font-size: 1.1em;
-            opacity: 0.9;
-            margin-bottom: 35px;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .contacts-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        .contact-card {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px);
-            padding: 30px 25px;
-            border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: all 0.3s;
-        }
-        .contact-card:hover {
-            background: rgba(255, 255, 255, 0.25);
-            transform: translateY(-5px);
-        }
-        .contact-icon {
-            font-size: 3em;
-            margin-bottom: 15px;
-        }
-        .contact-card h3 {
-            margin: 0 0 10px 0;
-            font-size: 1.3em;
-        }
-        .contact-card p {
-            opacity: 0.9;
-            margin: 0 0 20px 0;
-            line-height: 1.5;
-        }
-        .contact-card a {
-            display: inline-block;
-            background: white;
-            color: #667eea;
-            padding: 10px 25px;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: all 0.3s;
-        }
-        .contact-card a:hover {
-            transform: scale(1.05);
-        }
-        .contact-card.coming-soon a {
-            background: rgba(255, 255, 255, 0.3);
-            color: white;
-            pointer-events: none;
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2em; }
-            .hero p { font-size: 1.1em; }
-            .subjects-section h2 { font-size: 1.5em; }
-            .subjects-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111c2e">
+  <meta name="description" content="Александровская Академия — материалы и курсы для подготовки к ОГЭ и ЕГЭ по истории, обществознанию и русскому языку.">
+  <title>Александровская Академия — знание как основа величия</title>
+  <link rel="icon" href="images/academy-emblem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="home.css">
 </head>
-<body>
-    <header>
-        <div class="container">
-            <h1>Александровская Академия</h1>
-            <p class="subtitle">Лучшие теоретические материалы и курсы для подготовки к ОГЭ и ЕГЭ</p>
-            <nav>
-                <a href="index.html" style="text-decoration: underline;">Главная</a>
-                <a href="history.html">История</a>
-                <a href="history-pro.html">История PRO</a>
-                <a href="social-studies.html">Обществознание</a>
-                <a href="russian.html">Русский язык</a>
-                <a href="tests.html">Тесты</a>
-                <a href="#contact">Контакты</a>
-            </nav>
-        </div>
-    </header>
+<body class="home-page">
+  <a class="home-skip-link" href="#main">Перейти к содержанию</a>
 
-    <section class="hero">
-        <h1>🎓 Подготовка к ОГЭ и ЕГЭ</h1>
-        <p>Выбери предмет и начни учиться уже сегодня</p>
+  <header class="home-header">
+    <div class="home-header-inner">
+      <a class="home-brand" href="index.html" aria-label="Александровская Академия — главная">
+        <img src="images/academy-emblem.svg" alt="" class="home-brand-mark">
+        <span class="home-brand-copy">
+          <span class="home-brand-name">Александровская Академия</span>
+          <span class="home-brand-subtitle">Образование · Знание · Результат</span>
+        </span>
+      </a>
+      <nav class="home-nav" aria-label="Главная навигация">
+        <a href="#directions">Направления</a>
+        <a href="#library">Библиотека</a>
+        <a href="#principles">О нас</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="home-header-cta" href="#directions">Выбрать курс <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="home-hero">
+      <div class="home-hero-image" role="img" aria-label="Классическая колоннада в мягком золотистом свете"></div>
+      <div class="home-hero-shade"></div>
+      <div class="home-hero-content">
+        <p class="home-eyebrow"><span></span> Частная образовательная инициатива</p>
+        <h1>Знание — основа <em>величия</em></h1>
+        <p class="home-hero-lead">Сильная подготовка начинается с ясной системы. Изучайте, осмысливайте, практикуйтесь и уверенно двигайтесь к своей цели.</p>
+        <div class="home-hero-actions">
+          <a class="home-button home-button-gold" href="#directions">Выбрать направление <span aria-hidden="true">→</span></a>
+          <a class="home-button home-button-outline" href="#library">Открытая библиотека</a>
+        </div>
+        <div class="home-hero-note"><span class="home-note-rule"></span><span>История · Обществознание · Русский язык</span></div>
+      </div>
+      <div class="home-hero-seal" aria-hidden="true">
+        <span>А</span>
+        <small>MMXXVI</small>
+      </div>
     </section>
 
-    <section class="subjects-section">
-        <h2>📚 Выбери свой предмет</h2>
-        <div class="subjects-grid">
-
-            <!-- ОБЩЕСТВОЗНАНИЕ -->
-            <a href="social-studies.html" class="subject-card subject-social">
-                <div class="subject-icon">🧠</div>
-                <span class="subject-badge badge-ready">✓ 42 темы готово</span>
-                <h3>Обществознание</h3>
-                <p>Полный курс: человек, экономика, общество, политика, право</p>
-                <span class="subject-btn">Перейти к курсу →</span>
-            </a>
-
-            <!-- ИСТОРИЯ (раскрывающаяся) -->
-            <div class="subject-card subject-history subject-expandable" onclick="toggleHistory(event)">
-                <span class="expand-icon">▼</span>
-                <div class="subject-icon">📚</div>
-                <span class="subject-badge badge-ready">✓ 32 темы + PRO</span>
-                <h3>История</h3>
-                <p>От Древней Руси до современности + углублённый курс</p>
-                <span class="subject-btn">Выбрать уровень →</span>
-                
-                <div class="sub-cards">
-                    <a href="history.html" class="sub-card">
-                        <span class="sub-icon">📘</span>
-                        <div class="sub-info">
-                            <div class="sub-title">История (база)</div>
-                            <div class="sub-desc">32 темы для ЕГЭ и ОГЭ</div>
-                        </div>
-                    </a>
-                    <a href="history-pro.html" class="sub-card">
-                        <span class="sub-icon">🎓</span>
-                        <div class="sub-info">
-                            <div class="sub-title">История PRO</div>
-                            <div class="sub-desc">Углублённый курс, 58 тем</div>
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <!-- РУССКИЙ ЯЗЫК -->
-            <a href="russian.html" class="subject-card subject-russian">
-                <div class="subject-icon">✍️</div>
-                <span class="subject-badge badge-new">🔥 31 тема готово</span>
-                <h3>Русский язык</h3>
-                <p>Работа с текстом, поиск ошибок, орфография, пунктуация, сочинение</p>
-                <span class="subject-btn">Перейти к курсу →</span>
-            </a>
-
-            <!-- АНГЛИЙСКИЙ -->
-            <a href="english/english.html" class="subject-card subject-english">
-                <div class="subject-icon">🇬🇧</div>
-                <span class="subject-badge badge-soon">⏳ Скоро</span>
-                <h3>Английский язык</h3>
-                <p>Грамматика, лексика, аудирование, чтение, письмо, говорение</p>
-                <span class="subject-btn">Скоро →</span>
-            </a>
-
-            <!-- МАТЕМАТИКА БАЗА -->
-            <a href="math-base/math-base.html" class="subject-card subject-math-base">
-                <div class="subject-icon">🔢</div>
-                <span class="subject-badge badge-soon">⏳ Скоро</span>
-                <h3>Математика (база)</h3>
-                <p>Базовый уровень ЕГЭ для получения аттестата</p>
-                <span class="subject-btn">Скоро →</span>
-            </a>
-
-            <!-- МАТЕМАТИКА ПРОФИЛЬ -->
-            <a href="math-profile/math-profile.html" class="subject-card subject-math-profile">
-                <div class="subject-icon">📐</div>
-                <span class="subject-badge badge-soon">⏳ Скоро</span>
-                <h3>Математика (профиль)</h3>
-                <p>Профильный уровень ЕГЭ для поступления в вузы</p>
-                <span class="subject-btn">Скоро →</span>
-            </a>
-
-            <!-- ИНФОРМАТИКА -->
-            <a href="informatics/informatics.html" class="subject-card subject-informatics">
-                <div class="subject-icon">💻</div>
-                <span class="subject-badge badge-soon">⏳ Скоро</span>
-                <h3>Информатика</h3>
-                <p>Программирование, логика, алгоритмы, системы счисления</p>
-                <span class="subject-btn">Скоро →</span>
-            </a>
-
-            <!-- ФИЗИКА -->
-            <a href="physics/physics.html" class="subject-card subject-physics">
-                <div class="subject-icon">⚛️</div>
-                <span class="subject-badge badge-soon">⏳ Скоро</span>
-                <h3>Физика</h3>
-                <p>Механика, электричество, оптика, квантовая физика</p>
-                <span class="subject-btn">Скоро →</span>
-            </a>
-
-            <!-- ХИМИЯ -->
-            <a href="chemistry/chemistry.html" class="subject-card subject-chemistry">
-                <div class="subject-icon">🧪</div>
-                <span class="subject-badge badge-soon">⏳ Скоро</span>
-                <h3>Химия</h3>
-                <p>Неорганическая и органическая химия, расчётные задачи</p>
-                <span class="subject-btn">Скоро →</span>
-            </a>
-
-            <!-- БИОЛОГИЯ -->
-            <a href="biology/biology.html" class="subject-card subject-biology">
-                <div class="subject-icon">🧬</div>
-                <span class="subject-badge badge-soon">⏳ Скоро</span>
-                <h3>Биология</h3>
-                <p>Ботаника, зоология, анатомия, генетика, экология</p>
-                <span class="subject-btn">Скоро →</span>
-            </a>
-
-        </div>
+    <section class="home-intro home-container" aria-label="О подходе Академии">
+      <p class="home-kicker">Наша философия</p>
+      <p class="home-intro-text">Не просто запоминать факты — <strong>понимать связи, видеть закономерности и мыслить самостоятельно.</strong></p>
+      <div class="home-intro-ornament" aria-hidden="true"><span></span> ✦ <span></span></div>
     </section>
 
-    <section class="contacts-section" id="contact">
-        <h2>📬 Связаться со мной</h2>
-        <p class="subtitle">Запишитесь на индивидуальное или групповое занятие, задайте вопрос или получите консультацию по подготовке к экзаменам</p>
-        
-        <div class="contacts-grid">
-            <div class="contact-card">
-                <div class="contact-icon">💬</div>
-                <h3>ВКонтакте</h3>
-                <p>Пишите в личные сообщения — отвечаю в течение дня</p>
-                <a href="https://vk.ru/id587048533" target="_blank">Написать в ВК →</a>
-            </div>
-            <div class="contact-card coming-soon">
-                <div class="contact-icon">🤖</div>
-                <h3>Telegram-бот</h3>
-                <p>Автоматическая запись на занятия и получение материалов</p>
-                <a href="#">Скоро →</a>
-            </div>
+    <section class="home-directions home-section" id="directions">
+      <div class="home-container">
+        <div class="home-section-heading">
+          <div>
+            <p class="home-kicker">Учебные направления</p>
+            <h2>Выберите свой путь</h2>
+          </div>
+          <p class="home-section-aside">Последовательная программа, содержательные материалы и практика для уверенного результата.</p>
         </div>
+
+        <div class="home-course-grid">
+          <article class="home-course-card home-course-featured">
+            <a class="home-course-image" href="social-studies.html" aria-label="Перейти к обществознанию">
+              <img src="images/social-card.svg" alt="Аллегорическая иллюстрация весов и классической архитектуры">
+              <span class="home-image-number">01</span>
+            </a>
+            <div class="home-course-body">
+              <p class="home-card-label">ЕГЭ · ОГЭ</p>
+              <h3>Обществознание</h3>
+              <p>Человек и общество, экономика, политика, социальные отношения и право — в единой системе знаний.</p>
+              <a class="home-text-link" href="social-studies.html">Перейти к материалам <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="home-course-card">
+            <a class="home-course-image" href="history.html" aria-label="Перейти к истории">
+              <img src="images/history-card.svg" alt="Иллюстрация античного бюста и раскрытой книги">
+              <span class="home-image-number">02</span>
+            </a>
+            <div class="home-course-body">
+              <p class="home-card-label">ЕГЭ · ОГЭ</p>
+              <h3>История</h3>
+              <p>От Древней Руси до современности: события, личности, даты и причинно-следственные связи.</p>
+              <div class="home-course-links">
+                <a class="home-text-link" href="history.html">Базовый курс <span aria-hidden="true">→</span></a>
+                <a class="home-text-link home-text-link-secondary" href="history-pro.html">История PRO <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="home-course-card">
+            <a class="home-course-image" href="russian.html" aria-label="Перейти к русскому языку">
+              <div class="home-russian-art" aria-hidden="true"><span>Аа</span><i>Ъ</i></div>
+              <span class="home-image-number">03</span>
+            </a>
+            <div class="home-course-body">
+              <p class="home-card-label">ЕГЭ · ОГЭ</p>
+              <h3>Русский язык</h3>
+              <p>Орфография, пунктуация, работа с текстом и развитие навыков грамотной письменной речи.</p>
+              <a class="home-text-link" href="russian.html">Перейти к материалам <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Александровская Академия. Все права защищены.</p>
+    <section class="home-library" id="library">
+      <div class="home-library-art">
+        <img src="images/library-card.svg" alt="Старинная книга, перо и лавровая ветвь">
+      </div>
+      <div class="home-library-copy">
+        <p class="home-kicker">Знания открыты каждому</p>
+        <h2>Открытая библиотека</h2>
+        <p>Полезные материалы, конспекты и проверка знаний — начните знакомство с Академией бесплатно и занимайтесь в удобном темпе.</p>
+        <div class="home-library-actions">
+          <a class="home-button home-button-dark" href="tests.html">Перейти к тестам <span aria-hidden="true">→</span></a>
+          <a class="home-text-link home-text-link-light" href="history.html">Материалы по истории ↗</a>
         </div>
-    </footer>
+      </div>
+      <div class="home-library-number" aria-hidden="true">A·A</div>
+    </section>
 
-    <script>
-        function toggleHistory(event) {
-            // Если клик был по подкарточке — не переключаем
-            if (event.target.closest('.sub-card')) {
-                return;
-            }
-            const card = event.currentTarget;
-            card.classList.toggle('expanded');
-        }
-    </script>
+    <section class="home-principles home-section" id="principles">
+      <div class="home-container">
+        <div class="home-section-heading home-section-heading-centered">
+          <div>
+            <p class="home-kicker">Принципы Академии</p>
+            <h2>Основа уверенного результата</h2>
+          </div>
+          <p class="home-section-aside">Качественное образование — это не случайный набор фактов, а продуманный путь от понимания к самостоятельному решению.</p>
+        </div>
+        <div class="home-principle-grid">
+          <article class="home-principle">
+            <span class="home-principle-number">I</span>
+            <h3>Системность</h3>
+            <p>Выстраиваем знания последовательно — от базовых понятий к сложным темам.</p>
+          </article>
+          <article class="home-principle">
+            <span class="home-principle-number">II</span>
+            <h3>Осмысленность</h3>
+            <p>Разбираемся в причинах, связях и логике процессов, а не только учим определения.</p>
+          </article>
+          <article class="home-principle">
+            <span class="home-principle-number">III</span>
+            <h3>Практика</h3>
+            <p>Закрепляем теорию заданиями и учимся применять знания в экзаменационном формате.</p>
+          </article>
+          <article class="home-principle">
+            <span class="home-principle-number">IV</span>
+            <h3>Развитие</h3>
+            <p>Формируем самостоятельность, дисциплину и уверенность в собственных силах.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-coming home-container" aria-label="Будущие направления">
+      <div class="home-coming-rule"></div>
+      <div>
+        <p class="home-kicker">Академия развивается</p>
+        <h2>Новые направления — впереди</h2>
+        <p>В перспективе библиотека и учебные программы будут расширяться. Сейчас мы сосредоточены на качестве действующих материалов.</p>
+      </div>
+      <span class="home-coming-stamp">В РАЗРАБОТКЕ</span>
+    </section>
+
+    <section class="home-contact" id="contacts">
+      <div class="home-contact-inner home-container">
+        <div>
+          <p class="home-kicker">Начните свой путь</p>
+          <h2>Готовы учиться<br><em>осмысленно?</em></h2>
+          <p>Свяжитесь с Академией, чтобы обсудить подготовку и подобрать подходящий формат занятий.</p>
+        </div>
+        <div class="home-contact-action">
+          <span class="home-contact-caption">Мы на связи</span>
+          <a class="home-button home-button-gold" href="https://vk.ru/id587048533" target="_blank" rel="noopener noreferrer">Написать во ВКонтакте <span aria-hidden="true">↗</span></a>
+          <span class="home-contact-small">Ответим и поможем сориентироваться в материалах.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="home-footer">
+    <div class="home-footer-inner home-container">
+      <a class="home-footer-brand" href="index.html">
+        <img src="images/academy-emblem.svg" alt="">
+        <span>Александровская Академия</span>
+      </a>
+      <p class="home-footer-motto">Знание — основа величия</p>
+      <p class="home-copyright">© 2026 Александровская Академия. Все права защищены.</p>
+    </div>
+  </footer>
 </body>
 </html>
