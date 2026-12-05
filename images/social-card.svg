@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title">
+<title id="title">Символические весы перед классической архитектурой — обществознание</title>
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#35445a"/><stop offset="1" stop-color="#121e30"/></linearGradient><linearGradient id="gold" x2="1"><stop stop-color="#9c7744"/><stop offset=".5" stop-color="#e0c18c"/><stop offset="1" stop-color="#9c7744"/></linearGradient></defs>
+<rect width="900" height="560" fill="url(#bg)"/>
+<path d="M0 430H900V560H0Z" fill="#0c1726"/>
+<g opacity=".35" fill="#cbb994"><path d="M75 240h90v220H75zM60 220h120v20H60zM205 240h90v220h-90zM190 220h120v20H190zM335 240h90v220h-90zM320 220h120v20H320z"/><path d="M45 205H455V220H45z"/></g>
+<g fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M575 120v285M500 180h150M575 135l-75 45M575 135l75 45"/>
+ <path d="M500 180l-55 125h110zM650 180l-55 125h110z"/>
+ <path d="M445 305q55 35 110 0M595 305q55 35 110 0"/>
+ <path d="M525 410h100M490 445h170"/>
+</g>
+<circle cx="575" cy="118" r="17" fill="#c5a46d"/><path d="M560 100l15-28 15 28" fill="none" stroke="#e0c18c" stroke-width="6"/>
+<g fill="none" stroke="#d8c39d" stroke-width="2" opacity=".55"><circle cx="575" cy="270" r="195"/><circle cx="575" cy="270" r="215"/></g>
+<path d="M745 80l12 23 25 4-18 17 4 25-23-12-22 12 4-25-18-17 25-4z" fill="#c5a46d" opacity=".7"/>
+</svg>

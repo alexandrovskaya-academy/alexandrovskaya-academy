@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 720" role="img" aria-labelledby="title">
+<title id="title">Неоклассический дворец и мраморная статуя в имперском стиле</title>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#172638"/><stop offset=".55" stop-color="#66707a"/><stop offset="1" stop-color="#c6a77d"/></linearGradient>
+  <linearGradient id="stone" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#786c5c"/><stop offset=".38" stop-color="#e6d6bc"/><stop offset=".72" stop-color="#c3b294"/><stop offset="1" stop-color="#766653"/></linearGradient>
+  <linearGradient id="cloth" x2="1" y2="1"><stop stop-color="#f0e3ca"/><stop offset=".45" stop-color="#b9aa91"/><stop offset="1" stop-color="#6f685e"/></linearGradient>
+  <linearGradient id="shade" x2="1"><stop stop-color="#071520" stop-opacity=".85"/><stop offset=".58" stop-color="#071520" stop-opacity=".22"/><stop offset="1" stop-color="#071520" stop-opacity="0"/></linearGradient>
+  <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+<rect width="1800" height="720" fill="url(#sky)"/>
+<circle cx="1390" cy="165" r="145" fill="#e7c89a" opacity=".34" filter="url(#soft)"/>
+<path d="M0 470Q270 380 520 470T1040 445T1800 430V720H0Z" fill="#17283a"/>
+<!-- distant trees -->
+<g fill="#152536" opacity=".9"><path d="M0 440q50-110 100 0 40-140 90 0 45-95 90 0v160H0zM540 445q40-115 80 0 40-90 80 0v120H540z"/></g>
+<!-- palace mass -->
+<path d="M850 160H1800V570H850Z" fill="#293849"/>
+<path d="M820 140H1800V190H820Z" fill="#d2c1a4"/>
+<path d="M790 120H1800V145H790Z" fill="#877864"/>
+<path d="M850 90H1800V120H850Z" fill="#e0cfb2"/>
+<path d="M880 75H1800V91H880Z" fill="#756a5b"/>
+<g fill="url(#stone)" stroke="#756957" stroke-width="4">
+  <path d="M950 190h115v38H950zM960 228h95v300h-95zM940 528h135v25H940z"/>
+  <path d="M1170 190h115v38h-115zM1180 228h95v300h-95zM1160 528h135v25h-135z"/>
+  <path d="M1390 190h115v38h-115zM1400 228h95v300h-95zM1380 528h135v25h-135z"/>
+  <path d="M1610 190h115v38h-115zM1620 228h95v300h-95zM1600 528h135v25h-135z"/>
+</g>
+<g fill="none" stroke="#f0e1c8" stroke-width="4" opacity=".55">
+  <path d="M980 255v250m25-250v250m25-250v250M1200 255v250m25-250v250m25-250v250M1420 255v250m25-250v250m25-250v250M1640 255v250m25-250v250m25-250v250"/>
+</g>
+<g fill="#b9a98e"><path d="M930 180h155v14H930zM1150 180h155v14h-155zM1370 180h155v14h-155zM1590 180h155v14h-155z"/></g>
+<!-- statue pedestal -->
+<path d="M620 590h410v130H620z" fill="#8f806b"/>
+<path d="M590 575h470v30H590zM640 550h370v25H640z" fill="#d5c4a6"/>
+<!-- draped shoulders and torso -->
+<path d="M590 720Q610 590 690 525Q740 480 820 470Q920 485 978 560Q1020 620 1045 720Z" fill="url(#cloth)" stroke="#716859" stroke-width="5"/>
+<path d="M700 520Q745 565 770 720M810 478Q840 565 870 720M930 520Q890 600 910 720" fill="none" stroke="#746d62" stroke-width="12" opacity=".55"/>
+<path d="M705 530Q770 570 830 570Q900 570 980 620" fill="none" stroke="#f6ead4" stroke-width="13" opacity=".6"/>
+<!-- neck -->
+<path d="M755 430Q770 485 750 520Q805 560 870 515Q835 480 850 420Z" fill="url(#stone)" stroke="#766b5c" stroke-width="5"/>
+<!-- head profile -->
+<path d="M720 250Q705 195 755 145Q810 95 875 132Q935 164 927 235Q922 270 950 302L925 325Q930 355 900 372Q880 414 825 424Q770 415 744 380Q710 330 720 250Z" fill="url(#stone)" stroke="#716758" stroke-width="6"/>
+<!-- facial features -->
+<path d="M900 258Q925 267 947 285Q930 299 907 296M902 320Q880 336 850 326M870 355Q840 372 807 357" fill="none" stroke="#746957" stroke-width="7" stroke-linecap="round"/>
+<path d="M890 239Q915 226 929 244M824 241Q850 224 873 241" fill="none" stroke="#655d51" stroke-width="8" stroke-linecap="round"/>
+<path d="M903 300Q922 305 929 318" fill="none" stroke="#a08f77" stroke-width="5"/>
+<!-- curls / laurel hair -->
+<g fill="#c6b89e" stroke="#756a5b" stroke-width="4">
+  <circle cx="745" cy="178" r="30"/><circle cx="775" cy="145" r="31"/><circle cx="812" cy="132" r="28"/>
+  <circle cx="849" cy="139" r="31"/><circle cx="884" cy="160" r="29"/><circle cx="911" cy="194" r="25"/>
+  <circle cx="733" cy="218" r="25"/><circle cx="770" cy="204" r="22"/><circle cx="807" cy="185" r="22"/>
+  <circle cx="846" cy="185" r="23"/><circle cx="880" cy="207" r="21"/>
+</g>
+<g fill="none" stroke="#f0e3ca" stroke-width="5" opacity=".65"><path d="M736 178q15-24 30 0M775 145q15-24 30 0M812 132q15-22 28 0M849 139q15-22 28 0M884 160q15-20 27 0"/></g>
+<!-- cloak fold / brooch -->
+<circle cx="865" cy="526" r="23" fill="#b28d57" stroke="#e4cb9b" stroke-width="5"/>
+<circle cx="865" cy="526" r="9" fill="#172638"/>
+<path d="M0 630Q400 550 650 620T1200 620T1800 600V720H0Z" fill="#0b1b28" opacity=".55"/>
+<rect width="1800" height="720" fill="url(#shade)"/>
+</svg>

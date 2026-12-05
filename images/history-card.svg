@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title">
+<title id="title">Античный бюст и раскрытая книга — история</title>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#26354a"/><stop offset="1" stop-color="#101b2c"/></linearGradient><linearGradient id="marble" x2="1"><stop stop-color="#9d927f"/><stop offset=".5" stop-color="#eee0c6"/><stop offset="1" stop-color="#8d806c"/></linearGradient></defs>
+<rect width="900" height="560" fill="url(#bg)"/>
+<circle cx="650" cy="180" r="180" fill="none" stroke="#c5a46d" stroke-width="2" opacity=".25"/><circle cx="650" cy="180" r="150" fill="none" stroke="#c5a46d" opacity=".25"/>
+<path d="M0 470H900V560H0Z" fill="#0b1422"/><path d="M110 445Q260 400 420 450L440 490H90Z" fill="#bba98b"/>
+<path d="M130 430Q250 380 385 430L410 470Q260 440 110 470Z" fill="#e9dec9"/><path d="M250 425Q300 385 390 425L420 470Q335 440 250 470Z" fill="#c9b99d"/>
+<g fill="url(#marble)" stroke="#786d5c" stroke-width="4">
+ <path d="M510 365Q485 310 520 260Q500 215 525 170Q550 125 605 130Q665 130 685 185Q700 235 670 270Q690 315 675 365L720 420H475Z"/>
+ <path d="M530 365Q595 390 680 360L710 450H480Z"/>
+ <path d="M485 445H710V485H485Z"/>
+</g>
+<path d="M548 208Q590 185 638 210M565 270Q600 286 636 267" fill="none" stroke="#756957" stroke-width="5" stroke-linecap="round"/>
+<path d="M565 145Q585 105 640 133" fill="none" stroke="#f3e7d0" stroke-width="7" opacity=".45"/>
+<path d="M470 430Q520 390 585 430Q650 390 720 430V490Q640 455 585 490Q520 455 470 490Z" fill="#eee3cf" stroke="#a48c65" stroke-width="4"/>
+<path d="M585 430V490M490 448q40-20 75 0M600 448q45-20 90 0" fill="none" stroke="#b39a70" stroke-width="3"/>
+<g fill="#c5a46d"><path d="M120 150l12 22 24 4-18 17 4 24-22-12-22 12 4-24-18-17 24-4z" opacity=".8"/></g>
+</svg>
