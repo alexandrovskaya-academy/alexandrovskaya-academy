@@ -31,7 +31,7 @@ body.home-page{margin:0;background:var(--paper);color:var(--ink);font-family:var
 /* Hero */
 .hero{height:355px;min-height:355px;position:relative;overflow:hidden;display:flex;align-items:center;background:var(--navy-deep);color:var(--ivory)}
 .hero-art,.hero-overlay{position:absolute;inset:0}
-.hero-art{background-image:url('images/academy-hero.svg');background-repeat:no-repeat;background-position:right center;background-size:auto 112%}
+.hero-art{background-image:url('images/academy-hero-approved.webp');background-repeat:no-repeat;background-position:right center;background-size:auto 150%}
 .hero-overlay{background:linear-gradient(90deg,#071824 0%,rgba(7,24,36,.98) 24%,rgba(7,24,36,.83) 39%,rgba(7,24,36,.22) 62%,rgba(7,24,36,.02) 100%),linear-gradient(0deg,rgba(7,24,36,.12),transparent 40%)}
 .hero-inner{position:relative;z-index:1;width:min(1255px,calc(100% - 72px));height:100%;margin:0 auto;display:flex;align-items:center}
 .hero-copy{position:relative;max-width:620px;padding:20px 0 24px 48px}
