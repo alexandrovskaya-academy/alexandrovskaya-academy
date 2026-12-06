@@ -1,0 +1,66 @@
+.reading .lesson-data {
+    margin: 1.6rem 0 2rem;
+    padding: 0;
+    max-width: 100%;
+    border: 0;
+    color: #242f38;
+    font: .95rem/1.45 system-ui, sans-serif;
+}
+
+.lesson-data-scroll {
+    overflow-x: auto;
+    border: 1px solid #d6cbb7;
+    border-radius: .6rem;
+    background: #fffdf8;
+}
+
+.lesson-data-scroll:focus-visible {
+    outline: 2px solid #3c6175;
+    outline-offset: 3px;
+}
+
+.lesson-data table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.lesson-data caption {
+    padding: .8rem 1rem;
+    text-align: left;
+    font-weight: 720;
+    background: #ede3ce;
+}
+
+.lesson-data th, .lesson-data td {
+    padding: .55rem .7rem;
+    border-top: 1px solid #e6dece;
+    text-align: left;
+    vertical-align: top;
+}
+
+.lesson-data thead th {
+    background: #f5eee0;
+}
+
+.lesson-data tbody th {
+    font-weight: 560;
+}
+
+.lesson-data tbody tr:nth-child(even) {
+    background: #f9f5eb;
+}
+
+.lesson-data td {
+    font-variant-numeric: tabular-nums;
+}
+
+.reading .lesson-data-note,
+.reading .lesson-data-source {
+    margin: .55rem .15rem 0;
+    color: #53473a;
+    font-size: .9rem;
+}
+
+.lesson-data-source summary {
+    cursor: pointer;
+}

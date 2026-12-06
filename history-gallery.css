@@ -1,0 +1,36 @@
+.course-volume .block-header {
+    min-height: 104px;
+    padding: .5rem 1rem .5rem .5rem;
+    gap: .9rem;
+}
+
+.course-volume .chapter-thumbnail {
+    width: clamp(84px, 17vw, 172px);
+    height: auto;
+    aspect-ratio: 1.65;
+    object-fit: cover;
+    object-position: center 40%;
+    border-radius: 6px;
+}
+
+.course-volume .article-thumbnail {
+    object-position: center 39%;
+}
+
+.course-volume .block-header:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+}
+
+@media (max-width: 540px) {
+    .course-volume .block-header {
+        min-height: 76px;
+        padding: .35rem .7rem .35rem .35rem;
+        gap: .55rem;
+    }
+
+    .course-volume .chapter-thumbnail {
+        width: clamp(72px, 21vw, 106px);
+        aspect-ratio: 1.4;
+    }
+}

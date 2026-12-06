@@ -1,0 +1,148 @@
+/* Shared reading layout for the advanced history course. */
+html {
+    scroll-padding-top: 1.5rem;
+}
+
+main.wrap {
+    width: min(94%, 960px);
+}
+
+main.wrap .reading {
+    max-width: 760px;
+    margin-inline: auto;
+    font-size: clamp(1.05rem, .98rem + .25vw, 1.18rem);
+    line-height: 1.72;
+    overflow-wrap: break-word;
+}
+
+.reading > h2 {
+    padding-bottom: .45rem;
+    border-bottom: 1px solid #d5c6a9;
+}
+
+.reading > section[id^="detail-"] {
+    padding-block: .2rem .7rem;
+    margin-block: 1.65rem 2.15rem;
+    border-top: 1px solid #e1d7c3;
+}
+
+.reading > section[id^="detail-"] > h3 {
+    color: #233949;
+    font-size: clamp(1.3rem, 1rem + 1vw, 1.85rem);
+    margin-block: .65rem .8rem;
+    line-height: 1.25;
+}
+
+.reading > section[id^="detail-"] > p {
+    max-width: 67ch;
+    margin-block: .75rem;
+}
+
+.reading .reading-signpost {
+    color: #253e4d;
+    font: 680 1.02em/1.35 system-ui, sans-serif;
+    margin-block: 1.3rem .55rem;
+}
+
+.reading strong.history-term {
+    color: #213c50;
+    font-weight: 700;
+}
+
+.reading .history-date {
+    background: #f0e2bf;
+    color: #51391d;
+    padding-inline: .12em;
+    border-radius: .2em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+.reading .reading-provenance {
+    margin: -0.3rem 0 1.1rem;
+    color: #594f43;
+    font: .9rem/1.5 system-ui, sans-serif;
+}
+
+.reading-provenance summary,
+.image-credit summary {
+    cursor: pointer;
+    width: fit-content;
+}
+
+.reading-provenance ul {
+    padding-inline-start: 1.3rem;
+}
+
+.reading .reading-illustration,
+.reading .historical-illustration {
+    max-width: 100%;
+    margin: 1.65rem 0 2.1rem;
+    padding: 0;
+    border: 0;
+    border-radius: .65rem;
+    overflow: hidden;
+    background: #ece5d7;
+}
+
+.reading .reading-illustration img,
+.reading .historical-illustration img {
+    width: 100%;
+    height: auto;
+    max-height: min(60vh, 500px);
+    object-fit: contain;
+    object-position: center;
+    background: #211e1a;
+}
+
+.reading .reading-illustration figcaption,
+.reading .historical-illustration figcaption {
+    margin: 0;
+    padding: .7rem 1rem .85rem;
+    color: #41382e;
+    font: .92rem/1.48 system-ui, sans-serif;
+}
+
+.image-credit {
+    margin-top: .35rem;
+    color: #604f40;
+    font-size: .83rem;
+}
+
+.history-milestones {
+    background: #f3ead7;
+    border: 1px solid #dfcfad;
+    padding: .85rem 1rem;
+    margin-block: 1.25rem 1.5rem;
+    border-radius: .55rem;
+}
+
+.reading .history-milestones h3 {
+    margin: 0 0 .45rem;
+    font: 700 .9rem/1.3 system-ui, sans-serif;
+    color: #58442f;
+}
+
+.history-milestones dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+    gap: .75rem 1rem;
+    margin: 0;
+}
+
+.history-milestones dt {
+    font: 700 1rem/1.4 system-ui, sans-serif;
+    color: #563c24;
+}
+
+.history-milestones dd {
+    margin: 0;
+    font: .88rem/1.45 system-ui, sans-serif;
+    color: #42382f;
+}
+
+@media (max-width: 540px) {
+    main.wrap { width: 91%; }
+    .reading .reading-illustration img,
+    .reading .historical-illustration img { max-height: 370px; }
+}

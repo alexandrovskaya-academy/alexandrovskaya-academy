@@ -1,10 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>История PRO | Александровская Академия</title>
-    <link rel="stylesheet" href="style.css">
     <style>
         :root {
             --bg-color: #f8fafc;
@@ -28,92 +27,139 @@
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
+        :root {
+            --bg-color: #faf8f2;
+            --text-color: #152c43;
+            --text-muted: #506070;
+            --accent: #214766;
+            --accent-light: #edf3f7;
+            --border-color: #dfd9cb;
+        }
+        * { box-sizing: border-box; }
+        a:focus-visible, button:focus-visible, summary:focus-visible {
+            outline: 2px solid #956c25;
+            outline-offset: 3px;
+        }
+        .site-bar {
+            background: #152c43;
+            color: #fff;
+            border-bottom: 3px solid #b3985e;
+        }
+        .site-bar .content-container { padding-block: 14px; font-weight: 650; }
         .pro-hero {
-            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
-            color: white;
-            padding: 60px 20px;
-            text-align: center;
-            border-radius: 0 0 20px 20px;
-            margin-bottom: 40px;
-            position: relative;
-        }
-        .pro-hero::after {
-            content: '★';
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            font-size: 2em;
-            color: var(--gold);
-        }
-        .pro-hero h1 { margin: 0; font-size: 2.5em; }
-        .pro-hero .subtitle { margin-top: 10px; opacity: 0.95; font-size: 1.15em; max-width: 800px; margin-left: auto; margin-right: auto; }
-        .pro-hero .badge-pro {
-            display: inline-block;
-            background: var(--gold);
-            color: #1a1a1a;
-            padding: 6px 18px;
-            border-radius: 20px;
-            font-size: 0.85em;
-            font-weight: 700;
-            margin-top: 15px;
-            letter-spacing: 1px;
-        }
-
-        .stats-banner {
-            max-width: 1000px;
-            margin: -30px auto 30px auto;
-            padding: 25px;
-            background: white;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(250px, 40%);
+            margin: 20px 0 16px;
+            overflow: hidden;
+            border: 1px solid #243b52;
             border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            color: #fffaf0;
+            background: linear-gradient(120deg, #152c43, #27445a);
+        }
+        .pro-hero-copy {
+            align-self: center;
+            padding: clamp(18px, 4vw, 36px);
+        }
+        .pro-hero h1 {
+            margin: 0;
+            font: 500 clamp(2.35rem, 6vw, 4.1rem)/1.07 Georgia, serif;
+            letter-spacing: -.035em;
+        }
+        .pro-hero p { margin: 8px 0 0; color: #e6e1d5; max-width: 34ch; line-height: 1.5; }
+        .pro-hero-art {
+            display: grid;
+            grid-template-rows: 1fr auto;
+            margin: 0;
+            min-width: 0;
+            background: #302c27;
+        }
+        .pro-hero-art img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 145px;
+            max-height: 180px;
+            object-fit: cover;
+            object-position: center 45%;
+        }
+        .pro-hero-art figcaption {
+            padding: 6px 12px;
+            background: #192f43;
+            color: #f0dfb8;
+            font-size: .73rem;
+            line-height: 1.45;
+        }
+        .article-thumbnail {
+            width: 84px;
+            height: 56px;
+            flex: 0 0 84px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .block-accordion[open] .block-header {
+            background: #f3ecdc;
+            box-shadow: inset 3px 0 #b3985e;
+        }
+        .block-accordion[open] > .articles-list {
+            animation: reveal-topics 260ms ease-out both;
+        }
+        @keyframes reveal-topics {
+            from { opacity: .35; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 600px) {
+            .pro-hero { grid-template-columns: 1fr; margin-top: 12px; }
+            .pro-hero-art img { min-height: 0; height: clamp(92px, 27vw, 140px); }
+            .article-thumbnail { width: 63px; height: 46px; flex-basis: 63px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .block-accordion[open] > .articles-list { animation: none; }
+            .block-header::after, .article-card, .checkmark { transition: none; }
+            .article-card:hover { transform: none; }
+        }
+        .content-container {
+            width: min(100% - 32px, 1000px);
+            margin: 0 auto;
+            padding-bottom: 36px;
+        }
+        .course-tools {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 20px;
-            position: relative;
-            z-index: 10;
+            column-gap: 22px;
+            row-gap: 12px;
+            margin-bottom: 22px;
+            padding: 12px 0;
+            border-block: 1px solid var(--border-color);
         }
-        .stats-info { flex: 1; }
-        .stats-info h2 { margin: 0 0 5px 0; font-size: 1.5em; color: var(--text-color); }
-        .stats-info p { margin: 0; color: var(--text-muted); font-size: 0.95em; }
-        .stats-progress { flex: 2; min-width: 300px; }
-        .progress-bar-bg {
-            background: #e5e7eb;
-            border-radius: 10px;
-            height: 20px;
-            overflow: hidden;
-        }
-        .progress-bar-fill {
-            background: linear-gradient(90deg, var(--gold) 0%, #f59e0b 100%);
-            height: 100%;
-            border-radius: 10px;
-            transition: width 0.5s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            font-size: 0.85em;
-            min-width: 40px;
-        }
+        .stats-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+        .stats-banner p { margin: 0; font-size: .9rem; }
+        .stats-banner progress { width: min(26vw, 120px); height: 7px; accent-color: var(--accent); }
         .stats-reset {
-            background: #fee2e2;
-            color: #991b1b;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 6px;
+            padding: 4px 0;
+            border: 0;
+            background: transparent;
+            color: var(--text-muted);
+            text-decoration: underline;
             cursor: pointer;
-            font-size: 0.9em;
-            transition: background 0.2s;
+            font: inherit;
+            font-size: .8rem;
         }
-        .stats-reset:hover { background: #fecaca; }
-
-        .content-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 0 20px 60px;
+        .continue-reading {
+            max-width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #c5b68f;
+            border-radius: 6px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: .9rem;
+            font-weight: 650;
+            overflow-wrap: anywhere;
         }
+        .continue-reading:hover { background: #f0eadc; }
+        .site-footer { color: var(--text-muted); font-size: .85rem; }
+        .site-footer p { margin: 0; }
 
         .block-accordion {
             background: var(--card-bg);
@@ -147,21 +193,25 @@
         }
         details[open] .block-header::after { transform: rotate(180deg); }
 
-        .block-title { flex: 1; }
-        .block-count {
-            color: var(--text-muted);
-            font-weight: normal;
-            margin-left: 8px;
-            font-size: 0.9em;
-        }
+        .block-title { flex: 1 1 18rem; }
         .block-progress {
-            background: var(--gold-light);
-            color: #92400e;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 0.85em;
-            font-weight: 600;
-            margin-left: 15px;
+            margin-left: auto;
+            color: var(--text-muted);
+            font-size: .8rem;
+            font-weight: 500;
+        }
+        .block-header { flex-wrap: wrap; gap: 6px 12px; }
+        .block-header::after { margin-left: auto; }
+        .article-status {
+            color: var(--text-muted);
+            font-size: .85rem;
+            flex-shrink: 0;
+        }
+        .article-card[data-url="#"] { cursor: default; }
+        .article-card[data-url="#"]:hover {
+            box-shadow: none;
+            border-color: var(--border-color);
+            transform: none;
         }
 
         .articles-list {
@@ -294,833 +344,1083 @@
         }
 
         @media (max-width: 768px) {
-            .pro-hero h1 { font-size: 1.8em; }
             .article-card { flex-direction: column; align-items: flex-start; }
             .article-link { align-self: flex-end; }
-            .stats-banner { flex-direction: column; align-items: flex-start; }
+            .block-header { padding: 15px; }
+            .block-progress { margin-left: 0; }
         }
     </style>
-</head>
-<body>
-    <header>
-        <div class="container">
-            <h1>Александровская Академия</h1>
-            <p class="subtitle">Подготовка к ОГЭ и ЕГЭ</p>
-            <nav>
-                <a href="index.html">Главная</a>
-                <a href="history.html">История (база)</a>
-                <a href="history-pro.html" style="text-decoration: underline;">История PRO</a>
-                <a href="social-studies.html">Обществознание</a>
-                <a href="russian.html">Русский язык</a>
-                <a href="tests.html">Тесты</a>
-                <a href="index.html#contact">Контакты</a>
-            </nav>
+    <style>
+        body.reading > :not(.lesson-view) { display:none !important; }
+        .lesson-view { background:#faf8f2; }
+        .lesson-bar { padding: .65rem max(5%, 16px); background:#152c43; }
+        .lesson-bar button { border:1px solid #e4d7b4; border-radius:6px; padding:.5rem .85rem; background:transparent; color:white; font:inherit; cursor:pointer; }
+        .lesson-view iframe { border:0; width:100%; height:calc(100dvh - 60px); display:block; }
+    </style>
+    <style>
+        body { --paper: #f7f2e7; --ink: #271f1c; --subtle: #655650; --surface: #fffcf5; --line: #ded0bc; --accent: #783e35; --accent-light: #eee1d3; --open: #f0e5d6; --brand: #332420; --gold: #a87949; }
+        body[data-style="gallery"] { --paper: #141d23; --ink: #f5ebd7; --subtle: #c3b9a7; --surface: #1c282f; --line: #3a474c; --accent: #e6bf82; --accent-light: #2a3840; --open: #26363e; --brand: #10191e; --gold: #b99057; }
+        body[data-style="atlas"] { --paper: #eef4f1; --ink: #183833; --subtle: #48635e; --surface: #fbfdfa; --line: #c7d7d0; --accent: #236357; --accent-light: #dcece5; --open: #dfede7; --brand: #183b35; --gold: #668f7a; }
+        body { background: var(--paper); color: var(--ink); --text-color: var(--ink); --text-muted: var(--subtle); --border-color: var(--line); --card-bg: var(--surface); --accent-dark: var(--ink); }
+        .site-bar { background: var(--brand); border-color: var(--gold); }
+        .site-bar .content-container { display: flex; gap: 12px 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+        .style-picker { display: flex; align-items: center; gap: 8px; font-size: .82rem; font-weight: 500; }
+        .style-picker select { padding: .32rem .45rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; font: inherit; }
+        .pro-hero { position: relative; border-color: var(--line); background: var(--surface); color: var(--ink); min-height: 220px; }
+        .pro-hero-copy { position: relative; z-index: 1; padding-inline: clamp(20px, 5vw, 46px); }
+        .pro-hero h1 { font-size: clamp(2.3rem, 6vw, 4.35rem); }
+        .pro-hero p { color: var(--subtle); }
+        .pro-hero-art { display: none; background: var(--surface); }
+        body[data-style="archive"] .art-archive,
+        body[data-style="gallery"] .art-gallery,
+        body[data-style="atlas"] .art-atlas { display: grid; }
+        .pro-hero-art img { max-height: 230px; }
+        .pro-hero-art figcaption { background: var(--surface); color: var(--subtle); }
+        .pro-hero-art figcaption a { color: inherit; text-underline-offset: .15em; }
+        body[data-style="archive"] .pro-hero { border-radius: 5px; }
+        .art-archive img { object-position: center 42%; }
+        body[data-style="gallery"] .pro-hero {
+            grid-template-columns: 1fr;
+            --gallery-height: clamp(240px, 30vw, 320px);
+            min-height: var(--gallery-height);
+            border-radius: 10px;
+            background: #121c23;
+        }
+        body[data-style="gallery"] .pro-hero-copy { align-self: center; max-width: 470px; }
+        .art-gallery {
+            position: absolute;
+            inset: 0 0 0 auto;
+            width: calc(var(--gallery-height) * 4000 / 2600);
+            background: transparent;
+        }
+        .art-gallery img {
+            display: block;
+            height: 100%;
+            width: 100%;
+            min-height: 0;
+            max-height: none;
+            object-fit: contain;
+            mask-image: linear-gradient(90deg, transparent, #000 24%, #000);
+        }
+        body[data-style="atlas"] .pro-hero { border-radius: 14px; border-color: #b6d2c7; background: #dceae3; }
+        body[data-style="atlas"] .pro-hero h1 { font: 730 clamp(2.25rem, 6vw, 4.1rem)/1.07 system-ui, sans-serif; letter-spacing: -.06em; }
+        .art-atlas img { object-position: 50% 34%; }
+        .course-tools { border-color: var(--line); }
+        .continue-reading { border-color: var(--line); }
+        .continue-reading:hover { background: var(--accent-light); }
+        .block-accordion { border-color: var(--line); box-shadow: none; }
+        .block-header { background: var(--surface); }
+        .block-accordion[open] .block-header { background: var(--open); box-shadow: inset 3px 0 var(--gold); }
+        .article-card:hover { box-shadow: 0 2px 9px #111e2420; }
+        .article-card.completed { background: var(--open); border-color: var(--gold); }
+        .article-card.completed .article-title { color: var(--ink); }
+        .checkmark { background: var(--surface); }
+        body[data-style="atlas"] .chapter-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+        body[data-style="atlas"] .block-accordion { margin: 0; }
+        body[data-style="atlas"] .block-header { min-height: 98px; align-content: center; padding: 14px 18px; }
+        body[data-style="atlas"] .block-title { flex-basis: 100%; }
+        body[data-style="atlas"] .block-progress { margin-left: 0; }
+        @media (max-width: 690px) {
+            body[data-style="atlas"] .chapter-list { grid-template-columns: 1fr; }
+            body[data-style="atlas"] .block-header { min-height: auto; }
+        }
+        @media (max-width: 760px) {
+            body[data-style="gallery"] .pro-hero { min-height: 0; }
+            body[data-style="gallery"] .pro-hero-copy { padding-bottom: 12px; }
+            .art-gallery { position: static; width: 100%; }
+            .art-gallery img { width: 100%; height: auto; }
+        }
+        @media (max-width: 600px) {
+            .pro-hero { min-height: 0; }
+        }
+    </style>
+<style>
+.course-volume { scroll-margin-top: 12px; margin: 24px 0 32px; }
+.course-volume h2 { font: 500 clamp(1.45rem,4vw,2.15rem)/1.16 Georgia,serif; margin: 0 0 14px; }
+.volume-nav { display:flex; flex-wrap:wrap; gap: 7px; margin-bottom: 12px; }
+.volume-nav a { padding:.48rem .7rem; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:5px; font-size:.87rem; text-decoration:none; }
+.volume-nav a:hover { background:var(--open); }
+.chapter-thumbnail { width:114px; height:68px; object-fit:cover; border-radius:5px; flex:none; }
+.chapter-list .block-header { padding: 11px 16px; flex-wrap:nowrap; gap:10px 15px; }
+.chapter-list .block-title { flex:1 1 auto; min-width:0; }
+.chapter-list .block-progress { margin:0; white-space:nowrap; }
+.chapter-list .block-header::after { margin-left:5px; }
+.article-thumbnail { width:70px; height:48px; flex-basis:70px; }
+.course-links { display:flex; flex-wrap:wrap; gap:.35rem 1rem; }
+.course-links a { color:inherit; font-size:.86rem; }
+@media (max-width:640px) {
+    .chapter-thumbnail { width:70px; height:52px; }
+    .chapter-list .block-header { padding:9px 10px; gap:7px; }
+    .chapter-list .block-title { font-size:.96rem; }
+    .chapter-list .block-progress { font-size:.72rem; }
+    .article-thumbnail { width:57px; height:41px; flex-basis:57px; }
+}
+</style><link rel="stylesheet" href="history-gallery.css"></head>
+<body data-style="gallery">
+<header class="site-bar">
+        <div class="content-container">
+            <div><a href="index.html" style="color:inherit;text-decoration:none">Александровская академия</a><nav class="course-links" aria-label="Разделы истории"><a href="history.html">История База</a><a href="history-practice.html">Практика</a></nav></div>
+            <label class="style-picker">Оформление
+                <select id="theme" aria-label="Оформление">
+                    <option value="archive">Летописный кабинет</option>
+                    <option value="gallery" selected>Вечерняя галерея</option>
+                    <option value="atlas">Учебный атлас</option>
+                </select>
+            </label>
         </div>
     </header>
 
-    <section class="pro-hero">
-        <h1>📚 История PRO</h1>
-        <p class="subtitle">Углублённый курс истории России на основе академических учебников. Для подготовки к олимпиадам, поступлению в топ-вузы и глубокого понимания исторических процессов</p>
-        <span class="badge-pro">★ УГЛУБЛЁННЫЙ УРОВЕНЬ</span>
-    </section>
-
-    <div class="stats-banner">
-        <div class="stats-info">
-            <h2>📊 Твой прогресс</h2>
-            <p id="statsText">Изучено 0 из 58 тем</p>
-        </div>
-        <div class="stats-progress">
-            <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="totalProgressBar" style="width: 0%;">0%</div>
-            </div>
-        </div>
-        <button class="stats-reset" onclick="resetProgress()">Сбросить прогресс</button>
-    </div>
-
     <main class="content-container">
-
-        <!-- ГЛАВА 1 -->
-        <details class="block-accordion" open>
-            <summary class="block-header">
-                <div class="block-title">Глава 1. Территория России от доисторической эпохи до конца I тысячелетия <span class="block-count">2</span></div>
-                <div class="block-progress" id="block1Progress">0/2</div>
-            </summary>
-            <div class="articles-list">
-                <div class="article-card ready" data-topic="pro_ch1_velikoe_pereselenie" data-url="history-pro-velikoe-pereselenie.html">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Великое переселение народов. Восточная Европа и Северная Азия в I тыс.</h3>
-                    </div>
-                    <a href="history-pro-velikoe-pereselenie.html" class="article-link" onclick="event.stopPropagation()">Читать →</a>
-                </div>
-
-                <div class="article-card" data-topic="pro_ch1_vostochnye_slavyane" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Восточные славяне и их соседи в VII–IX вв.</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
-                </div>
+        <section class="pro-hero" aria-labelledby="course-title">
+            <div class="pro-hero-copy">
+                <h1 id="course-title">История Про</h1>
+                <p>История России от древнейших времён до 2000 года. Углублённая теория и разбор исторических источников.</p>
             </div>
-        </details>
+<figure class="pro-hero-art art-archive"><img width="700" height="410" alt="Священнослужитель совершает крещение Ольги" src="images/b9cc35dc08c7327e5e29b9c6.webp"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Radziwi%C5%82%C5%82_Chronicle_(miniature_of_Olga_of_Kiev_baptized_in_Constantinople).jpg">Крещение Ольги · Радзивилловская летопись</a></figcaption></figure>
+<figure class="pro-hero-art art-gallery"><img width="1280" height="832" alt="Добрыня Никитич, Илья Муромец и Алёша Попович на конях, картина «Богатыри» Виктора Васнецова" src="images/4f212294c27bed6640169ced.webp"></figure>
+<figure class="pro-hero-art art-atlas"><img width="700" height="410" alt="Софийский собор в Киеве" src="images/a1d68dece5f22bf326e44c01.webp"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Saint_Sophia%27s_Cathedral,_Kiev_(8756193847).jpg">Софийский собор в Киеве · фото А. Зыкова</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></figcaption></figure>
+        </section>
 
-        <!-- ГЛАВА 2 -->
-        <details class="block-accordion">
-            <summary class="block-header">
-                <div class="block-title">Глава 2. Древняя Русь <span class="block-count">6</span></div>
-                <div class="block-progress" id="block2Progress">0/6</div>
-            </summary>
-            <div class="articles-list">
-                <div class="article-card" data-topic="pro_ch2_obrazovanie" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Образование Древнерусского государства. Русь при первых князьях</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
-                </div>
-
-                <div class="article-card" data-topic="pro_ch2_normannskaya" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Норманнская теория и споры вокруг неё</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
-                </div>
-
-                <div class="article-card" data-topic="pro_ch2_vladimir" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Русь в княжение Владимира Святославича</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
-                </div>
-
-                <div class="article-card" data-topic="pro_ch2_yaroslav" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Русь при Ярославе Мудром</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
-                </div>
-
-                <div class="article-card" data-topic="pro_ch2_gosudarstvo_1054" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Древнерусское государство и общество в 1054–1132 гг.</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
-                </div>
-
-                <div class="article-card" data-topic="pro_ch2_yaroslavichi" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Русь при Ярославичах. Владимир Мономах</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
-                </div>
+        <div class="course-tools">
+            <div class="stats-banner">
+                <p id="statsText">Изучено 0 из 3 доступных тем</p>
+                <progress id="totalProgressBar" value="0" max="3" aria-labelledby="statsText"></progress>
+                <button class="stats-reset" type="button" onclick="resetProgress()">Сбросить прогресс</button>
             </div>
-        </details>
+            <a class="continue-reading" id="continueReading" hidden="hidden"></a>
+        </div>
 
-        <!-- ГЛАВА 3 -->
-        <details class="block-accordion">
+<nav aria-label="Тома курса" class="volume-nav"><a href="#volume-1">Том 1 · Древность — XVIII век</a><a href="#volume-2">Том 2 · XIX век — 1914</a><a href="#volume-3">Том 3 · 1914–1945</a><a href="#volume-4">Том 4 · 1945–2000</a></nav><section class="course-volume" id="volume-1"><h2>Том 1. Древность — XVIII век</h2><div class="chapter-list"><details class="block-accordion" id="volume-1-chapter-1">
             <summary class="block-header">
-                <div class="block-title">Глава 3. Древнерусские земли в 1132–1237 годах <span class="block-count">4</span></div>
-                <div class="block-progress" id="block3Progress">0/4</div>
+                <img class="chapter-thumbnail" width="466" height="1000" loading="lazy" src="images/course-gallery/kostenki.webp" alt="" title="Палеолитическая статуэтка из Костёнок, вырезанная из бивня мамонта.">
+                <span class="block-title">Территория России от доисторической эпохи до конца I тысячелетия</span>
+                <span class="block-progress">5 тем</span>
             </summary>
-            <div class="articles-list">
-                <div class="article-card" data-topic="pro_ch3_razdroblennost" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Древнерусские земли в период политической раздробленности</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+            <div class="articles-list"><div class="article-card" data-topic="pro_ch1_paragraph_1" data-url="lessons/topic-1.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="466" height="1000" loading="lazy" src="images/course-gallery/kostenki.webp" alt="" title="Палеолитическая статуэтка из Костёнок, вырезанная из бивня мамонта."><h3 class="article-title">Палеолит и мезолит в Северной Евразии</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch3_vladimir_suzdal" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Владимиро-Суздальское княжество в XII – начале XIII в.</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-1.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch1_paragraph_2" data-url="lessons/topic-2.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/a92e843be681c9a8fa703275.webp" alt="" title="Каменные орудия и керамика неолитических культур"><h3 class="article-title">Новый каменный век в Северной Евразии</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch3_novgorod" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Господин Великий Новгород</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-2.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch1_paragraph_3" data-url="lessons/topic-3.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/85669c75d5d27ecef3f0ab1d.webp" alt="" title="Иллюстрации к раннему железному веку"><h3 class="article-title">Начало века металлов. Оседлые и кочевые племена и народы на территории России</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch3_galich_volyn" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Галицкая и Волынская земли</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-3.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch1_paragraph_4" data-url="lessons/topic-4.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/0ec10b861d0e1a2ea0a6dd11.webp" alt="" title="Иллюстрации к античной культуре Северного Причерноморья"><h3 class="article-title">Государства Северного Причерноморья в древности</h3>
                 </div>
-            </div>
-        </details>
-
-        <!-- ГЛАВА 4 -->
-        <details class="block-accordion">
+                <a class="article-link" href="lessons/topic-4.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch1_velikoe_pereselenie" data-url="lessons/velikoe-pereselenie.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="663" height="1000" loading="lazy" src="images/course-gallery/migration.webp" alt="" title="Гунны в битве на Каталаунских полях. Историческая иллюстрация XIX века."><h3 class="article-title">Великое переселение народов. Восточная Европа и Северная Азия в I тыс.</h3>
+                </div>
+                <a class="article-link" href="lessons/velikoe-pereselenie.html">Читать →</a>
+            </div></div>
+        </details><details class="block-accordion" id="volume-1-chapter-2">
             <summary class="block-header">
-                <div class="block-title">Глава 4. Русские земли в период ордынской зависимости <span class="block-count">7</span></div>
-                <div class="block-progress" id="block4Progress">0/7</div>
+                <img class="chapter-thumbnail" width="960" height="684" loading="lazy" src="images/course-gallery/vladimir.webp" alt="" title="«Великий князь Владимир избирает религию». Картина 1822 года.">
+                <span class="block-title">Древняя Русь</span>
+                <span class="block-progress">7 тем</span>
             </summary>
-            <div class="articles-list">
-                <div class="article-card" data-topic="pro_ch4_chingiz" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">«Сотрясатель вселенной» Чингисхан и его империя</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+            <div class="articles-list"><div class="article-card" data-topic="pro_ch1_vostochnye_slavyane" data-url="lessons/topic-6.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/6e57aa0248d46bf39ffd8b94.webp" alt="" title="Книжная иллюстрация к становлению княжеских центров"><h3 class="article-title">Восточные славяне и их соседи в VII–IX вв.</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch4_batyy" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Батыево нашествие</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-6.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch2_obrazovanie" data-url="lessons/topic-7.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="707" loading="lazy" src="images/course-gallery/svyatoslav.webp" alt="" title="«Возвращение Святослава с Дуная». Историческая картина XVIII века."><h3 class="article-title">Образование Древнерусского государства. Русь при первых князьях</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch4_ordynskaya" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Русские земли под ордынской зависимостью в XIII в.</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-7.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch2_normannskaya" data-url="lessons/topic-8.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/6af002976eb50b7e861c1d12.webp" alt="" title="Археологические материалы из раздела о русско-скандинавских контактах"><h3 class="article-title">Норманнская теория и споры вокруг неё</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch4_nevskiy" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Западноевропейский «натиск на Восток» и Русь</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-8.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch2_vladimir" data-url="lessons/baptism.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="684" loading="lazy" src="images/course-gallery/vladimir.webp" alt="" title="«Великий князь Владимир избирает религию». Картина 1822 года."><h3 class="article-title">Русь в княжение Владимира Святославича</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch4_obedinenie" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Начало объединения и центры объединения Руси</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/baptism.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch2_yaroslav" data-url="lessons/yaroslav.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="758" height="1000" loading="lazy" src="images/course-gallery/yaroslav.webp" alt="" title="Ярослав Мудрый и Ингигерда. Историческая картина XIX века."><h3 class="article-title">Русь при Ярославе Мудром</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch4_dmitriy_donskoy" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Русь в княжение Дмитрия Донского</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/yaroslav.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch2_gosudarstvo_1054" data-url="lessons/topic-11.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="794" height="1000" loading="lazy" src="images/course-gallery/monomakh.webp" alt="" title="Владимир Мономах на киевском престоле. Миниатюра из Лицевого летописного свода XVI века."><h3 class="article-title">Древнерусское государство и общество в 1054–1132 гг.</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch4_moskovskie_knyazya" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Борьба князей московского дома за великокняжеский престол во второй четверти XV в.</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-11.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch2_yaroslavichi" data-url="lessons/topic-12.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="794" height="1000" loading="lazy" src="images/course-gallery/monomakh.webp" alt="" title="Владимир Мономах на киевском престоле. Миниатюра из Лицевого летописного свода XVI века."><h3 class="article-title">Русь при Ярославичах. Владимир Мономах</h3>
                 </div>
-            </div>
-        </details>
-
-        <!-- ГЛАВА 5 -->
-        <details class="block-accordion">
+                <a class="article-link" href="lessons/topic-12.html">Читать →</a>
+            </div></div>
+        </details><details class="block-accordion" id="volume-1-chapter-3">
             <summary class="block-header">
-                <div class="block-title">Глава 5. Россия в XV–XVI веках <span class="block-count">7</span></div>
-                <div class="block-progress" id="block5Progress">0/7</div>
+                <img class="chapter-thumbnail" width="663" height="1000" loading="lazy" src="images/course-gallery/nerl.webp" alt="" title="Церковь Покрова на Нерли. Памятник белокаменной архитектуры XII века.">
+                <span class="block-title">Древнерусские земли в 1132–1237 годах</span>
+                <span class="block-progress">4 темы</span>
             </summary>
-            <div class="articles-list">
-                <div class="article-card" data-topic="pro_ch5_ivan3" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Образование и политика единого Московского государства при Иване III и Василии III</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+            <div class="articles-list"><div class="article-card" data-topic="pro_ch3_razdroblennost" data-url="lessons/topic-13.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="663" height="1000" loading="lazy" src="images/course-gallery/nerl.webp" alt="" title="Церковь Покрова на Нерли. Памятник белокаменной архитектуры XII века."><h3 class="article-title">Древнерусские земли в период политической раздробленности</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch5_obschestvo" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Общество Московской Руси в XV – начале XVI в.</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-13.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch3_vladimir_suzdal" data-url="lessons/topic-14.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="663" height="1000" loading="lazy" src="images/course-gallery/nerl.webp" alt="" title="Церковь Покрова на Нерли. Памятник белокаменной архитектуры XII века."><h3 class="article-title">Владимиро-Суздальское княжество в XII – начале XIII в.</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch5_elena_glinskaya" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Русь в 1533–1549 гг. Регентство и реформы Елены Глинской</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-14.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch3_novgorod" data-url="lessons/topic-15.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/5ab6a32e9aa42cfe454bd84a.webp" alt="" title="Иллюстрация к хозяйству и материальной культуре Новгородской земли"><h3 class="article-title">Господин Великий Новгород</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch5_ivan4_nachalo" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Начало самостоятельного царствования Ивана IV. Политика Избранной Рады</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-15.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch3_galich_volyn" data-url="lessons/topic-16.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="336" height="612" loading="lazy" src="images/756a43d5658d6e2069bd7d6d.webp" alt="" title="Радзивилловская миниатюра к рассказу о борьбе за Киев"><h3 class="article-title">Галицкая и Волынская земли</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch5_vneshnyaya_1550" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Внешняя политика Ивана IV и Избранной Рады в 1550-е годы</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
-                </div>
-
-                <div class="article-card" data-topic="pro_ch5_oprichnina" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Опричнина и окончание царствования Ивана Грозного</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
-                </div>
-
-                <div class="article-card" data-topic="pro_ch5_vneshnyaya_posle" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Внешняя политика Ивана Грозного после падения Избранной Рады (1560–1584). Последние годы царствования Ивана Грозного</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
-                </div>
-            </div>
-        </details>
-
-        <!-- ГЛАВА 6 -->
-        <details class="block-accordion">
+                <a class="article-link" href="lessons/topic-16.html">Читать →</a>
+            </div></div>
+        </details><details class="block-accordion" id="volume-1-chapter-4">
             <summary class="block-header">
-                <div class="block-title">Глава 6. Смутное время <span class="block-count">5</span></div>
-                <div class="block-progress" id="block6Progress">0/5</div>
+                <img class="chapter-thumbnail" width="960" height="603" loading="lazy" src="images/course-gallery/nevsky.webp" alt="" title="«Въезд Александра Невского во Псков». Художественное изображение событий XIII века.">
+                <span class="block-title">Русские земли в период ордынской зависимости</span>
+                <span class="block-progress">7 тем</span>
             </summary>
-            <div class="articles-list">
-                <div class="article-card" data-topic="pro_ch6_smuta" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Внутреннее содержание, хронология и причины Смуты</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+            <div class="articles-list"><div class="article-card" data-topic="pro_ch4_chingiz" data-url="lessons/topic-17.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="674" height="1000" loading="lazy" src="images/course-gallery/genghis.webp" alt="" title="Чингисхан. Портрет XIV века из альбома правителей династии Юань."><h3 class="article-title">«Сотрясатель вселенной» Чингисхан и его империя</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch6_godunov" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Русь в конце XVI в. Борис Годунов</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-17.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch4_batyy" data-url="lessons/topic-18.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/6a702ce497f2deddc23ff3a1.webp" alt="" title="Иллюстрация к рассказу о нашествии Батыя"><h3 class="article-title">Батыево нашествие</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch6_samozvanec" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Гражданская война в России. Дмитрий Самозванец</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-18.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch4_ordynskaya" data-url="lessons/topic-19.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/7032f74e46d2c80f378c3f65.webp" alt="" title="Иллюстрация к разделу об ордынской зависимости"><h3 class="article-title">Русские земли под ордынской зависимостью в XIII в.</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch6_shuyskiy" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Царствование Василия Шуйского — апогей Смуты. События 1606–1610 гг.</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-19.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch4_nevskiy" data-url="lessons/topic-20.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="603" loading="lazy" src="images/course-gallery/nevsky.webp" alt="" title="«Въезд Александра Невского во Псков». Художественное изображение событий XIII века."><h3 class="article-title">Западноевропейский «натиск на Восток» и Русь</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch6_konec_smuty" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Перерастание гражданской войны в России в освободительную. Конец Смуты</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-20.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch4_obedinenie" data-url="lessons/topic-21.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="674" loading="lazy" src="images/course-gallery/kalita.webp" alt="" title="Московский Кремль при Иване Калите. Поздняя художественная реконструкция."><h3 class="article-title">Начало объединения и центры объединения Руси</h3>
                 </div>
-            </div>
-        </details>
-
-        <!-- ГЛАВА 7 -->
-        <details class="block-accordion">
+                <a class="article-link" href="lessons/topic-21.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch4_dmitriy_donskoy" data-url="lessons/topic-22.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="848" height="1000" loading="lazy" src="images/course-gallery/kulikovo.webp" alt="" title="Куликовская битва 1380 года в миниатюре XVII века."><h3 class="article-title">Русь в княжение Дмитрия Донского</h3>
+                </div>
+                <a class="article-link" href="lessons/topic-22.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch4_moskovskie_knyazya" data-url="lessons/topic-23.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="753" height="1000" loading="lazy" src="images/course-gallery/vasily2.webp" alt="" title="Василий II Тёмный. Изображение в «Царском титулярнике» XVII века."><h3 class="article-title">Борьба князей московского дома за великокняжеский престол во второй четверти XV в.</h3>
+                </div>
+                <a class="article-link" href="lessons/topic-23.html">Читать →</a>
+            </div></div>
+        </details><details class="block-accordion" id="volume-1-chapter-5">
             <summary class="block-header">
-                <div class="block-title">Глава 7. Московское царство в XVII веке <span class="block-count">6</span></div>
-                <div class="block-progress" id="block7Progress">0/6</div>
+                <img class="chapter-thumbnail" width="791" height="1000" loading="lazy" src="images/course-gallery/kazan.webp" alt="" title="«Взятие Казани Иваном Грозным». Художественное изображение событий 1552 года.">
+                <span class="block-title">Россия в XV–XVI веках</span>
+                <span class="block-progress">7 тем</span>
             </summary>
-            <div class="articles-list">
-                <div class="article-card" data-topic="pro_ch7_posle_smuty" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Русское хозяйство, общество и государство после Смуты</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+            <div class="articles-list"><div class="article-card" data-topic="pro_ch5_ivan3" data-url="lessons/topic-24.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="676" loading="lazy" src="images/course-gallery/vasili.webp" alt="" title="Василий III принимает послов императора Карла V. Историческое изображение."><h3 class="article-title">Образование и политика единого Московского государства при Иване III и Василии III</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch7_mikhail" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Царствование Михаила Романова</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-24.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch5_obschestvo" data-url="lessons/topic-25.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/c18105ceac9877d1d3dfe380.webp" alt="" title="Миниатюра к рассказу о церковном соборе"><h3 class="article-title">Общество Московской Руси в XV – начале XVI в.</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch7_aleksey" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Внутренняя жизнь России при царе Алексее Михайловиче (1645–1676)</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-25.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch5_elena_glinskaya" data-url="lessons/topic-26.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/f61d296f5323e797bfc8f33f.webp" alt="" title="Казнь сторонников Андрея Старицкого, летописная миниатюра"><h3 class="article-title">Русь в 1533–1549 гг. Регентство и реформы Елены Глинской</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch7_raskol" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Церковные реформы Никона. Раскол</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-26.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch5_ivan4_nachalo" data-url="lessons/topic-27.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/f3d93b916c6ca0cf3d144a2c.webp" alt="" title="Изображение регалий к теме венчания на царство"><h3 class="article-title">Начало самостоятельного царствования Ивана IV. Политика Избранной Рады</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch7_bunty" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">«Бунташный век». Народные восстания в России</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-27.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch5_vneshnyaya_1550" data-url="lessons/topic-28.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="791" height="1000" loading="lazy" src="images/course-gallery/kazan.webp" alt="" title="«Взятие Казани Иваном Грозным». Художественное изображение событий 1552 года."><h3 class="article-title">Внешняя политика Ивана IV и Избранной Рады в 1550-е годы</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch7_vneshnyaya_17" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Внешняя политика России во второй половине XVII в.</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-28.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch5_oprichnina" data-url="lessons/topic-29.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/f0e102db8050594642ff6a08.webp" alt="" title="Книжные иллюстрации к разделу об опричнине"><h3 class="article-title">Опричнина и окончание царствования Ивана Грозного</h3>
                 </div>
-            </div>
-        </details>
-
-        <!-- ГЛАВА 8 -->
-        <details class="block-accordion">
+                <a class="article-link" href="lessons/topic-29.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch5_vneshnyaya_posle" data-url="lessons/topic-30.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/5172c2ca71f0ca7f8c597d1f.webp" alt="" title="Изображения к заключительным годам царствования Ивана IV"><h3 class="article-title">Внешняя политика Ивана Грозного после падения Избранной Рады (1560–1584). Последние годы царствования Ивана Грозного</h3>
+                </div>
+                <a class="article-link" href="lessons/topic-30.html">Читать →</a>
+            </div></div>
+        </details><details class="block-accordion" id="volume-1-chapter-6">
             <summary class="block-header">
-                <div class="block-title">Глава 8. Создание Российской империи <span class="block-count">7</span></div>
-                <div class="block-progress" id="block8Progress">0/7</div>
+                <img class="chapter-thumbnail" width="960" height="704" loading="lazy" src="images/course-gallery/minin.webp" alt="" title="«Воззвание Минина к князю Пожарскому». Историческая картина о событиях Смуты.">
+                <span class="block-title">Смутное время</span>
+                <span class="block-progress">5 тем</span>
             </summary>
-            <div class="articles-list">
-                <div class="article-card" data-topic="pro_ch8_petr_nachalo" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Борьба дворцовых группировок в конце XVII в. Начало царствования Петра I</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+            <div class="articles-list"><div class="article-card" data-topic="pro_ch6_smuta" data-url="lessons/topic-31.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="704" loading="lazy" src="images/course-gallery/minin.webp" alt="" title="«Воззвание Минина к князю Пожарскому». Историческая картина о событиях Смуты."><h3 class="article-title">Внутреннее содержание, хронология и причины Смуты</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch8_severnaya" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Начало Северной войны и реформ Петра I</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-31.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch6_godunov" data-url="lessons/topic-32.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/83a8fff605e8b2752d7ffcf2.webp" alt="" title="Портрет Бориса Годунова"><h3 class="article-title">Русь в конце XVI в. Борис Годунов</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch8_vosstaniya" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Народные восстания в петровское время</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-32.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch6_samozvanec" data-url="lessons/topic-33.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/6248bd201190e00600a8fe7b.webp" alt="" title="Книжная иллюстрация к походу Дмитрия Самозванца"><h3 class="article-title">Гражданская война в России. Дмитрий Самозванец</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch8_vneshnyaya_petr" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Внешняя политика России в 1705–1725 гг.</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-33.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch6_shuyskiy" data-url="lessons/topic-34.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/7a575205b2610ceb2882ff07.webp" alt="" title="Портрет Михаила Скопина-Шуйского"><h3 class="article-title">Царствование Василия Шуйского — апогей Смуты. События 1606–1610 гг.</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch8_reformy_petr" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Реформы Петра I в 1708–1725 гг.</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-34.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch6_konec_smuty" data-url="lessons/topic-35.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="704" loading="lazy" src="images/course-gallery/minin.webp" alt="" title="«Воззвание Минина к князю Пожарскому». Историческая картина о событиях Смуты."><h3 class="article-title">Перерастание гражданской войны в России в освободительную. Конец Смуты</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch8_kultura" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Преобразования в области культуры и быта</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
-                </div>
-
-                <div class="article-card" data-topic="pro_ch8_znachenie" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Значение петровской эпохи в российской истории</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
-                </div>
-            </div>
-        </details>
-
-        <!-- ГЛАВА 9 -->
-        <details class="block-accordion">
+                <a class="article-link" href="lessons/topic-35.html">Читать →</a>
+            </div></div>
+        </details><details class="block-accordion" id="volume-1-chapter-7">
             <summary class="block-header">
-                <div class="block-title">Глава 9. Российская империя в 1725–1796 годах <span class="block-count">10</span></div>
-                <div class="block-progress" id="block9Progress">0/10</div>
+                <img class="chapter-thumbnail" width="960" height="673" loading="lazy" src="images/course-gallery/moscow.webp" alt="" title="«Вьюжит. Метель. Старая Москва». Исторический городской пейзаж.">
+                <span class="block-title">Московское царство в XVII веке</span>
+                <span class="block-progress">6 тем</span>
             </summary>
-            <div class="articles-list">
-                <div class="article-card" data-topic="pro_ch9_harakteristika" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Общая характеристика развития России в 1725–1762 гг.</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+            <div class="articles-list"><div class="article-card" data-topic="pro_ch7_posle_smuty" data-url="lessons/topic-36.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="767" loading="lazy" src="images/course-gallery/kremlin.webp" alt="" title="«У стен Московского Кремля в XVII веке». Исторический городской пейзаж."><h3 class="article-title">Русское хозяйство, общество и государство после Смуты</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch9_borba_tron" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Борьба вокруг трона в 1725–1730 гг.</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-36.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch7_mikhail" data-url="lessons/topic-37.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="673" loading="lazy" src="images/course-gallery/moscow.webp" alt="" title="«Вьюжит. Метель. Старая Москва». Исторический городской пейзаж."><h3 class="article-title">Царствование Михаила Романова</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch9_1730_1761" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Россия в 1730–1761 гг.</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-37.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch7_aleksey" data-url="lessons/topic-38.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="767" loading="lazy" src="images/course-gallery/kremlin.webp" alt="" title="«У стен Московского Кремля в XVII веке». Исторический городской пейзаж."><h3 class="article-title">Внутренняя жизнь России при царе Алексее Михайловиче (1645–1676)</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch9_vneshnyaya_1730" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Внешняя политика России в 1730–1761 гг.</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-38.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch7_raskol" data-url="lessons/topic-39.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/44082ba2e82eb7cf7fb9e8b8.webp" alt="" title="Протопоп Аввакум на старообрядческой иконе"><h3 class="article-title">Церковные реформы Никона. Раскол</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch9_petr3" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Царствование Петра III</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-39.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch7_bunty" data-url="lessons/topic-40.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="529" loading="lazy" src="images/course-gallery/razin.webp" alt="" title="«Степан Разин». Картина 1906 года."><h3 class="article-title">«Бунташный век». Народные восстания в России</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch9_ekaterina_nachalo" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Начало царствования Екатерины II</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-40.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch7_vneshnyaya_17" data-url="lessons/topic-41.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="734" loading="lazy" src="images/course-gallery/cossacks.webp" alt="" title="«Запорожцы пишут письмо турецкому султану». Художественное воплощение исторического предания."><h3 class="article-title">Внешняя политика России во второй половине XVII в.</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch9_pugachev" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Пугачёвщина</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-41.html">Читать →</a>
+            </div></div>
+        </details><details class="block-accordion" id="volume-1-chapter-8">
+            <summary class="block-header">
+                <img class="chapter-thumbnail" width="960" height="603" loading="lazy" src="images/course-gallery/poltava.webp" alt="" title="Полтавская битва 1709 года. Историческое полотно.">
+                <span class="block-title">Создание Российской империи</span>
+                <span class="block-progress">7 тем</span>
+            </summary>
+            <div class="articles-list"><div class="article-card" data-topic="pro_ch8_petr_nachalo" data-url="lessons/topic-42.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="745" height="1000" loading="lazy" src="images/course-gallery/peter.webp" alt="" title="Пётр I. Парадный портрет."><h3 class="article-title">Борьба дворцовых группировок в конце XVII в. Начало царствования Петра I</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch9_ekaterina_posle" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Внутренняя политика Екатерины II после Пугачёвщины</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-42.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch8_severnaya" data-url="lessons/topic-43.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="745" height="1000" loading="lazy" src="images/course-gallery/peter.webp" alt="" title="Пётр I. Парадный портрет."><h3 class="article-title">Начало Северной войны и реформ Петра I</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch9_vneshnyaya_ekaterina" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Внешняя политика России при Екатерине II. Войны с Османской империей</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-43.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch8_vosstaniya" data-url="lessons/topic-44.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="648" height="1000" loading="lazy" src="images/course-gallery/bulavin.webp" alt="" title="Кондратий Булавин. Историческое изображение предводителя восстания."><h3 class="article-title">Народные восстания в петровское время</h3>
                 </div>
-
-                <div class="article-card" data-topic="pro_ch9_shved_polsha" data-url="#">
-                    <div class="article-left">
-                        <label class="custom-checkbox" onclick="event.stopPropagation()">
-                            <input type="checkbox" onchange="toggleTopic(this)">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="article-title">Отношения России со Швецией и с Речью Посполитой. Подготовка к войне с революционной Францией</h3>
-                    </div>
-                    <a href="#" class="article-link" onclick="event.stopPropagation()">Скоро →</a>
+                <a class="article-link" href="lessons/topic-44.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch8_vneshnyaya_petr" data-url="lessons/topic-45.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="603" loading="lazy" src="images/course-gallery/poltava.webp" alt="" title="Полтавская битва 1709 года. Историческое полотно."><h3 class="article-title">Внешняя политика России в 1705–1725 гг.</h3>
                 </div>
-            </div>
-        </details>
-
+                <a class="article-link" href="lessons/topic-45.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch8_reformy_petr" data-url="lessons/topic-46.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="745" height="1000" loading="lazy" src="images/course-gallery/peter.webp" alt="" title="Пётр I. Парадный портрет."><h3 class="article-title">Реформы Петра I в 1708–1725 гг.</h3>
+                </div>
+                <a class="article-link" href="lessons/topic-46.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch8_kultura" data-url="lessons/topic-47.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/66c0421557aaac9cc11f6b83.webp" alt="" title="Изображение к переменам культуры и быта при Петре I"><h3 class="article-title">Преобразования в области культуры и быта</h3>
+                </div>
+                <a class="article-link" href="lessons/topic-47.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch8_znachenie" data-url="lessons/topic-48.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="745" height="1000" loading="lazy" src="images/course-gallery/peter.webp" alt="" title="Пётр I. Парадный портрет."><h3 class="article-title">Значение петровской эпохи в российской истории</h3>
+                </div>
+                <a class="article-link" href="lessons/topic-48.html">Читать →</a>
+            </div></div>
+        </details><details class="block-accordion" id="volume-1-chapter-9">
+            <summary class="block-header">
+                <img class="chapter-thumbnail" width="803" height="1000" loading="lazy" src="images/course-gallery/catherine.webp" alt="" title="Екатерина II. Парадный портрет 1782 года.">
+                <span class="block-title">Российская империя в 1725–1796 годах</span>
+                <span class="block-progress">10 тем</span>
+            </summary>
+            <div class="articles-list"><div class="article-card" data-topic="pro_ch9_harakteristika" data-url="lessons/topic-49.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="733" height="1000" loading="lazy" src="images/course-gallery/menshikov.webp" alt="" title="Александр Данилович Меншиков. Исторический портрет."><h3 class="article-title">Общая характеристика развития России в 1725–1762 гг.</h3>
+                </div>
+                <a class="article-link" href="lessons/topic-49.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch9_borba_tron" data-url="lessons/topic-50.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="733" height="1000" loading="lazy" src="images/course-gallery/menshikov.webp" alt="" title="Александр Данилович Меншиков. Исторический портрет."><h3 class="article-title">Борьба вокруг трона в 1725–1730 гг.</h3>
+                </div>
+                <a class="article-link" href="lessons/topic-50.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch9_1730_1761" data-url="lessons/topic-51.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/b75dd0597b1d2edcda4d4779.webp" alt="" title="Книжный портрет к истории царствования Елизаветы Петровны"><h3 class="article-title">Россия в 1730–1761 гг.</h3>
+                </div>
+                <a class="article-link" href="lessons/topic-51.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch9_vneshnyaya_1730" data-url="lessons/topic-52.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="566" height="522" loading="lazy" src="images/fdbe0b5988024976f0d4a594.webp" alt="" title="Книжная иллюстрация к Семилетней войне"><h3 class="article-title">Внешняя политика России в 1730–1761 гг.</h3>
+                </div>
+                <a class="article-link" href="lessons/topic-52.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch9_petr3" data-url="lessons/topic-53.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="786" height="1000" loading="lazy" src="images/course-gallery/peter3.webp" alt="" title="Император Пётр III. Парадный портрет."><h3 class="article-title">Царствование Петра III</h3>
+                </div>
+                <a class="article-link" href="lessons/topic-53.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch9_ekaterina_nachalo" data-url="lessons/topic-54.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="803" height="1000" loading="lazy" src="images/course-gallery/catherine.webp" alt="" title="Екатерина II. Парадный портрет 1782 года."><h3 class="article-title">Начало царствования Екатерины II</h3>
+                </div>
+                <a class="article-link" href="lessons/topic-54.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch9_pugachev" data-url="lessons/topic-55.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="773" height="1000" loading="lazy" src="images/course-gallery/pugachev.webp" alt="" title="Емельян Пугачёв. Портрет 1773 года."><h3 class="article-title">Пугачёвщина</h3>
+                </div>
+                <a class="article-link" href="lessons/topic-55.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch9_ekaterina_posle" data-url="lessons/topic-56.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="803" height="1000" loading="lazy" src="images/course-gallery/catherine.webp" alt="" title="Екатерина II. Парадный портрет 1782 года."><h3 class="article-title">Внутренняя политика Екатерины II после Пугачёвщины</h3>
+                </div>
+                <a class="article-link" href="lessons/topic-56.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch9_vneshnyaya_ekaterina" data-url="lessons/topic-57.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/ba0f46968bf3008ff4be0f26.webp" alt="" title="Светлейший князь Григорий Потёмкин"><h3 class="article-title">Внешняя политика России при Екатерине II. Войны с Османской империей</h3>
+                </div>
+                <a class="article-link" href="lessons/topic-57.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_ch9_shved_polsha" data-url="lessons/topic-58.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="803" height="1000" loading="lazy" src="images/course-gallery/catherine.webp" alt="" title="Екатерина II. Парадный портрет 1782 года."><h3 class="article-title">Отношения России со Швецией и с Речью Посполитой. Подготовка к войне с революционной Францией</h3>
+                </div>
+                <a class="article-link" href="lessons/topic-58.html">Читать →</a>
+            </div></div>
+        </details></div></section><section class="course-volume" id="volume-2"><h2>Том 2. XIX век — 1914</h2><div class="chapter-list"><details class="block-accordion" id="volume-2-chapter-1">
+            <summary class="block-header">
+                <img class="chapter-thumbnail" width="960" height="310" loading="lazy" src="images/course-gallery/borodino.webp" alt="" title="Батарея Раевского в Бородинском сражении. Фрагмент панорамы.">
+                <span class="block-title">Россия в 1796–1825 годах</span>
+                <span class="block-progress">7 тем</span>
+            </summary>
+            <div class="articles-list"><div class="article-card" data-topic="pro_v2_s1" data-url="lessons/v2-1.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="775" height="1000" loading="lazy" src="images/course-gallery/paul.webp" alt="" title="Император Павел I. Парадный портрет."><h3 class="article-title">Павел I. Внутренняя и внешняя политика в 1796–1801 годах</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-1.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v2_s2" data-url="lessons/v2-2.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/26a999271ed71ca20a56032e.webp" alt="" title="Павел Александрович Строганов, член Негласного комитета"><h3 class="article-title">Внутренняя политика Александра I в 1801–1812 годах</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-2.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v2_s3" data-url="lessons/v2-3.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="747" loading="lazy" src="images/course-gallery/tilsit.webp" alt="" title="Встреча Александра I и Наполеона в Тильзите, 1807 год. Историческое изображение."><h3 class="article-title">Внешняя политика России в 1801–1812 годах</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-3.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v2_s4" data-url="lessons/v2-4.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="310" loading="lazy" src="images/course-gallery/borodino.webp" alt="" title="Батарея Раевского в Бородинском сражении. Фрагмент панорамы."><h3 class="article-title">Отечественная война 1812 года</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-4.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v2_s5" data-url="lessons/v2-5.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="709" loading="lazy" src="images/course-gallery/paris.webp" alt="" title="Вступление русских войск в Париж в 1814 году. Историческое изображение."><h3 class="article-title">Внешняя политика России в 1813–1825 годах</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-5.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v2_s6" data-url="lessons/v2-6.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/523d7eccb6a063ae322882ba.webp" alt="" title="Граф Алексей Андреевич Аракчеев"><h3 class="article-title">Внутренняя политика Александра I в 1815–1825 годах</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-6.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v2_s7" data-url="lessons/v2-7.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="633" loading="lazy" src="images/course-gallery/decembrists.webp" alt="" title="Восстание декабристов на Сенатской площади, 14 декабря 1825 года. Историческое изображение."><h3 class="article-title">Движение декабристов</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-7.html">Читать →</a>
+            </div></div>
+        </details><details class="block-accordion" id="volume-2-chapter-2">
+            <summary class="block-header">
+                <img class="chapter-thumbnail" width="960" height="702" loading="lazy" src="images/course-gallery/sevastopol.webp" alt="" title="«Оборона Севастополя». Историческая картина 1910 года.">
+                <span class="block-title">Россия при Николае I</span>
+                <span class="block-progress">5 тем</span>
+            </summary>
+            <div class="articles-list"><div class="article-card" data-topic="pro_v2_s8" data-url="lessons/v2-8.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="714" height="1000" loading="lazy" src="images/course-gallery/nicholas.webp" alt="" title="Николай I. Парадный портрет."><h3 class="article-title">Внутренняя политика Николая I</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-8.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v2_s9" data-url="lessons/v2-9.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/d6f9f69b86dafb198213b6a7.webp" alt="" title="Иллюстрация к разделу об общественной мысли николаевской эпохи"><h3 class="article-title">Общественно-политическая мысль николаевской России</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-9.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v2_s10" data-url="lessons/v2-10.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="714" height="1000" loading="lazy" src="images/course-gallery/nicholas.webp" alt="" title="Николай I. Парадный портрет."><h3 class="article-title">Внешняя политика Николая I до Крымской войны</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-10.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v2_s11" data-url="lessons/v2-11.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="702" loading="lazy" src="images/course-gallery/sevastopol.webp" alt="" title="«Оборона Севастополя». Историческая картина 1910 года."><h3 class="article-title">Крымская война</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-11.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v2_s12" data-url="lessons/v2-12.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="705" height="1000" loading="lazy" src="images/course-gallery/shamil.webp" alt="" title="Имам Шамиль. Архивный портрет."><h3 class="article-title">Россия, Кавказ и Казахстан в первой половине XIX века</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-12.html">Читать →</a>
+            </div></div>
+        </details><details class="block-accordion" id="volume-2-chapter-3">
+            <summary class="block-header">
+                <img class="chapter-thumbnail" width="960" height="626" loading="lazy" src="images/course-gallery/reform.webp" alt="" title="«Чтение Положения 19 февраля 1861 года». Картина 1873 года.">
+                <span class="block-title">Россия второй половины XIX века</span>
+                <span class="block-progress">3 темы</span>
+            </summary>
+            <div class="articles-list"><div class="article-card" data-topic="pro_v2_s13" data-url="lessons/v2-13.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="626" loading="lazy" src="images/course-gallery/reform.webp" alt="" title="«Чтение Положения 19 февраля 1861 года». Картина 1873 года."><h3 class="article-title">Отмена крепостного права и Великие реформы</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-13.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v2_s14" data-url="lessons/v2-14.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="621" loading="lazy" src="images/course-gallery/repin.webp" alt="" title="«Арест пропагандиста». Живопись о судьбе революционеров-народников."><h3 class="article-title">Общественные и революционные движения 1860–1880-х годов</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-14.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v2_s15" data-url="lessons/v2-15.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="482" loading="lazy" src="images/course-gallery/shipka.webp" alt="" title="«Шипка-Шейново. Скобелев под Шипкой». Картина о Русско-турецкой войне 1877–1878 годов."><h3 class="article-title">Внешняя политика России после Крымской войны</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-15.html">Читать →</a>
+            </div></div>
+        </details><details class="block-accordion" id="volume-2-chapter-4">
+            <summary class="block-header">
+                <img class="chapter-thumbnail" width="960" height="645" loading="lazy" src="images/course-gallery/revolution.webp" alt="" title="События революции 1905 года. Архивное изображение.">
+                <span class="block-title">Россия в конце XIX — начале XX века</span>
+                <span class="block-progress">9 тем</span>
+            </summary>
+            <div class="articles-list"><div class="article-card" data-topic="pro_v2_s16" data-url="lessons/v2-16.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/206ced5e9dc20cbcb60dac3c.webp" alt="" title="Иллюстрация к разделу о революционном движении при Александре III"><h3 class="article-title">Александр III. Внутренняя политика и контрреформы</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-16.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v2_s17" data-url="lessons/v2-17.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="769" height="1000" loading="lazy" src="images/course-gallery/alex3.webp" alt="" title="Император Александр III. Архивный портрет."><h3 class="article-title">Внешняя политика России в конце XIX века</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-17.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v2_s18" data-url="lessons/v2-18.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/a538e5375cb05b3382c5dff2.webp" alt="" title="Транссибирская магистраль"><h3 class="article-title">Экономическое развитие России второй половины XIX века</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-18.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v2_s19" data-url="lessons/v2-19.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="658" height="1000" loading="lazy" src="images/course-gallery/nicholas2.webp" alt="" title="Император Николай II. Фотопортрет около 1909 года."><h3 class="article-title">Россия в конце XIX — начале XX века. Экономика и политика Николая II</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-19.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v2_s20" data-url="lessons/v2-20.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/a93bbeb8c5e6b925929d86f1.webp" alt="" title="Владимир Ильич Ульянов, иллюстрация к истории социал-демократии"><h3 class="article-title">Общественное движение и становление политических партий</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-20.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v2_s21" data-url="lessons/v2-21.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="645" loading="lazy" src="images/course-gallery/revolution.webp" alt="" title="События революции 1905 года. Архивное изображение."><h3 class="article-title">Революция 1905–1907 годов</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-21.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v2_s22" data-url="lessons/v2-22.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/b321c67cf21a0431bba663c1.webp" alt="" title="Иллюстрация к разделу о Государственной думе"><h3 class="article-title">Внутренняя политика России в 1907–1914 годах</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-22.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v2_s23" data-url="lessons/v2-23.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="695" loading="lazy" src="images/course-gallery/tsushima.webp" alt="" title="Цусимское сражение 1905 года. Японское историческое изображение."><h3 class="article-title">Дальний Восток и Русско-японская война</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-23.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v2_s24" data-url="lessons/v2-24.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="658" height="1000" loading="lazy" src="images/course-gallery/nicholas2.webp" alt="" title="Император Николай II. Фотопортрет около 1909 года."><h3 class="article-title">Отношения с европейскими государствами в 1905–1914 годах</h3>
+                </div>
+                <a class="article-link" href="lessons/v2-24.html">Читать →</a>
+            </div></div>
+        </details></div></section><section class="course-volume" id="volume-3"><h2>Том 3. 1914–1945</h2><div class="chapter-list"><details class="block-accordion" id="volume-3-chapter-1">
+            <summary class="block-header">
+                <img class="chapter-thumbnail" width="960" height="705" loading="lazy" src="images/course-gallery/wwi.webp" alt="" title="Николай II среди российских военных. Архивная фотография.">
+                <span class="block-title">Первая мировая война и революция 1917 года</span>
+                <span class="block-progress">4 темы</span>
+            </summary>
+            <div class="articles-list"><div class="article-card" data-topic="pro_v3_s1" data-url="lessons/v3-1.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="705" loading="lazy" src="images/course-gallery/wwi.webp" alt="" title="Николай II среди российских военных. Архивная фотография."><h3 class="article-title">Россия в Первой мировой войне</h3>
+                </div>
+                <a class="article-link" href="lessons/v3-1.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v3_s2" data-url="lessons/v3-2.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="642" height="499" loading="lazy" src="images/31518a9de75bb5f0db8fda08.webp" alt="" title="Петроград в дни Февральской революции"><h3 class="article-title">Февральская революция 1917 года</h3>
+                </div>
+                <a class="article-link" href="lessons/v3-2.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v3_s3" data-url="lessons/v3-3.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/bc884c8152b72c31042b1c80.webp" alt="" title="Заседание Временного правительства, 1917 год"><h3 class="article-title">Политическая борьба весной и летом 1917 года</h3>
+                </div>
+                <a class="article-link" href="lessons/v3-3.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v3_s4" data-url="lessons/v3-4.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/3c635cf731388b47d4dd231f.webp" alt="" title="Картина «Штурм Зимнего дворца большевиками»"><h3 class="article-title">Октябрьские события 1917 года</h3>
+                </div>
+                <a class="article-link" href="lessons/v3-4.html">Читать →</a>
+            </div></div>
+        </details><details class="block-accordion" id="volume-3-chapter-2">
+            <summary class="block-header">
+                <img class="chapter-thumbnail" width="156" height="104" loading="lazy" src="images/65f1af0b49b7e94e414a0e28.webp" alt="" title="Агитационный плакат «Идите на командные курсы»">
+                <span class="block-title">Становление Советской России и Гражданская война</span>
+                <span class="block-progress">2 темы</span>
+            </summary>
+            <div class="articles-list"><div class="article-card" data-topic="pro_v3_s5" data-url="lessons/v3-5.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/6460d928fcd4e52e3a363818.webp" alt="" title="Продовольственный отряд отправляется в деревню, 1918 год"><h3 class="article-title">Первый год советской власти</h3>
+                </div>
+                <a class="article-link" href="lessons/v3-5.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v3_s6" data-url="lessons/v3-6.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/65f1af0b49b7e94e414a0e28.webp" alt="" title="Агитационный плакат «Идите на командные курсы»"><h3 class="article-title">Гражданская война и иностранная интервенция</h3>
+                </div>
+                <a class="article-link" href="lessons/v3-6.html">Читать →</a>
+            </div></div>
+        </details><details class="block-accordion" id="volume-3-chapter-3">
+            <summary class="block-header">
+                <img class="chapter-thumbnail" width="156" height="104" loading="lazy" src="images/f1b291266bdf211b4c5387ad.webp" alt="" title="Картина «Штурм Кронштадта»">
+                <span class="block-title">Восстановление страны в 1920-е годы</span>
+                <span class="block-progress">3 темы</span>
+            </summary>
+            <div class="articles-list"><div class="article-card" data-topic="pro_v3_s7" data-url="lessons/v3-7.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/f1b291266bdf211b4c5387ad.webp" alt="" title="Картина «Штурм Кронштадта»"><h3 class="article-title">Новая экономическая политика</h3>
+                </div>
+                <a class="article-link" href="lessons/v3-7.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v3_s8" data-url="lessons/v3-8.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="734" height="1000" loading="lazy" src="images/course-gallery/lenin.webp" alt="" title="Владимир Ленин. Архивный портрет 1920 года."><h3 class="article-title">Образование СССР</h3>
+                </div>
+                <a class="article-link" href="lessons/v3-8.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v3_s9" data-url="lessons/v3-9.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/1954a9275be433161e284bd8.webp" alt="" title="Иллюстрация к дальневосточному направлению советской дипломатии"><h3 class="article-title">Внешняя политика Советского государства в 1920-е годы</h3>
+                </div>
+                <a class="article-link" href="lessons/v3-9.html">Читать →</a>
+            </div></div>
+        </details><details class="block-accordion" id="volume-3-chapter-4">
+            <summary class="block-header">
+                <img class="chapter-thumbnail" width="156" height="104" loading="lazy" src="images/e8a67ad6ef228a980c6e197b.webp" alt="" title="Политический плакат конца 1920-х годов">
+                <span class="block-title">СССР в период социалистической реконструкции</span>
+                <span class="block-progress">4 темы</span>
+            </summary>
+            <div class="articles-list"><div class="article-card" data-topic="pro_v3_s10" data-url="lessons/v3-10.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/e8a67ad6ef228a980c6e197b.webp" alt="" title="Политический плакат конца 1920-х годов"><h3 class="article-title">Индустриализация и коллективизация</h3>
+                </div>
+                <a class="article-link" href="lessons/v3-10.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v3_s11" data-url="lessons/v3-11.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/30da11a169f09322a3d02872.webp" alt="" title="Обложка журнала «Безбожник»"><h3 class="article-title">Культурная революция в СССР</h3>
+                </div>
+                <a class="article-link" href="lessons/v3-11.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v3_s12" data-url="lessons/v3-12.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="741" height="1000" loading="lazy" src="images/course-gallery/stalin.webp" alt="" title="Иосиф Сталин. Официальный портрет."><h3 class="article-title">Политический строй СССР в 1930-е годы</h3>
+                </div>
+                <a class="article-link" href="lessons/v3-12.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v3_s13" data-url="lessons/v3-13.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/dfdec3b221de762ab9f46908.webp" alt="" title="Иллюстрация к разделу о Мюнхенском соглашении 1938 года"><h3 class="article-title">Внешняя политика СССР в 1930-е годы</h3>
+                </div>
+                <a class="article-link" href="lessons/v3-13.html">Читать →</a>
+            </div></div>
+        </details><details class="block-accordion" id="volume-3-chapter-5">
+            <summary class="block-header">
+                <img class="chapter-thumbnail" width="960" height="596" loading="lazy" src="images/course-gallery/khalkhin.webp" alt="" title="Танки Красной армии на Халхин-Голе, 1939 год. Архивная фотография.">
+                <span class="block-title">СССР накануне Великой Отечественной войны</span>
+                <span class="block-progress">1 тема</span>
+            </summary>
+            <div class="articles-list"><div class="article-card" data-topic="pro_v3_s14" data-url="lessons/v3-14.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="596" loading="lazy" src="images/course-gallery/khalkhin.webp" alt="" title="Танки Красной армии на Халхин-Голе, 1939 год. Архивная фотография."><h3 class="article-title">СССР накануне Великой Отечественной войны</h3>
+                </div>
+                <a class="article-link" href="lessons/v3-14.html">Читать →</a>
+            </div></div>
+        </details><details class="block-accordion" id="volume-3-chapter-6">
+            <summary class="block-header">
+                <img class="chapter-thumbnail" width="960" height="674" loading="lazy" src="images/course-gallery/stalingrad.webp" alt="" title="Советские бойцы среди руин Сталинграда. Архивная фотография.">
+                <span class="block-title">Великая Отечественная война</span>
+                <span class="block-progress">4 темы</span>
+            </summary>
+            <div class="articles-list"><div class="article-card" data-topic="pro_v3_s15" data-url="lessons/v3-15.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="674" loading="lazy" src="images/course-gallery/stalingrad.webp" alt="" title="Советские бойцы среди руин Сталинграда. Архивная фотография."><h3 class="article-title">Великая Отечественная война. Основные этапы и итоги кампаний</h3>
+                </div>
+                <a class="article-link" href="lessons/v3-15.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v3_s16" data-url="lessons/v3-16.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/67408f3b501380aa614fbca3.webp" alt="" title="Плакат «Народное ополчение», 1941 год"><h3 class="article-title">Война, экономика и общество</h3>
+                </div>
+                <a class="article-link" href="lessons/v3-16.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v3_s17" data-url="lessons/v3-17.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/ebc4577af80896a25b4f3f03.webp" alt="" title="Фотография к разделу о Тегеранской конференции"><h3 class="article-title">СССР и Антигитлеровская коалиция</h3>
+                </div>
+                <a class="article-link" href="lessons/v3-17.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v3_s18" data-url="lessons/v3-18.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="799" height="1000" loading="lazy" src="images/course-gallery/potsdam.webp" alt="" title="Потсдамская конференция, 1945 год. Архивная фотография."><h3 class="article-title">Итоги Второй мировой и Великой Отечественной войн</h3>
+                </div>
+                <a class="article-link" href="lessons/v3-18.html">Читать →</a>
+            </div></div>
+        </details></div></section><section class="course-volume" id="volume-4"><h2>Том 4. 1945–2000</h2><div class="chapter-list"><details class="block-accordion" id="volume-4-chapter-1">
+            <summary class="block-header">
+                <img class="chapter-thumbnail" width="156" height="104" loading="lazy" src="images/00ba7c8cac47be21420a1ff2.webp" alt="" title="Плакат «Отстроим Ленинград», 1945–1946 годы">
+                <span class="block-title">СССР в 1945–1953 годах</span>
+                <span class="block-progress">2 темы</span>
+            </summary>
+            <div class="articles-list"><div class="article-card" data-topic="pro_v4_s1" data-url="lessons/v4-1.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/00ba7c8cac47be21420a1ff2.webp" alt="" title="Плакат «Отстроим Ленинград», 1945–1946 годы"><h3 class="article-title">Внутренняя политика СССР в 1945–1953 годах</h3>
+                </div>
+                <a class="article-link" href="lessons/v4-1.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v4_s2" data-url="lessons/v4-2.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="780" height="403" loading="lazy" src="images/ba85f0c806be9d540e31cbe5.webp" alt="" title="Советский плакат о Совете экономической взаимопомощи"><h3 class="article-title">Внешняя политика СССР в 1945–1953 годах</h3>
+                </div>
+                <a class="article-link" href="lessons/v4-2.html">Читать →</a>
+            </div></div>
+        </details><details class="block-accordion" id="volume-4-chapter-2">
+            <summary class="block-header">
+                <img class="chapter-thumbnail" width="800" height="1000" loading="lazy" src="images/course-gallery/gagarin.webp" alt="" title="Юрий Гагарин в 1961 году. Фотография с пресс-конференции в Финляндии.">
+                <span class="block-title">СССР в 1953–1964 годах</span>
+                <span class="block-progress">2 темы</span>
+            </summary>
+            <div class="articles-list"><div class="article-card" data-topic="pro_v4_s3" data-url="lessons/v4-3.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="800" height="1000" loading="lazy" src="images/course-gallery/gagarin.webp" alt="" title="Юрий Гагарин в 1961 году. Фотография с пресс-конференции в Финляндии."><h3 class="article-title">Внутренняя политика СССР в 1953–1964 годах</h3>
+                </div>
+                <a class="article-link" href="lessons/v4-3.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v4_s4" data-url="lessons/v4-4.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/ac8f30bf51556a70350e2e84.webp" alt="" title="Никита Хрущёв и Иосип Броз Тито в Югославии"><h3 class="article-title">Внешняя политика СССР в 1953–1964 годах</h3>
+                </div>
+                <a class="article-link" href="lessons/v4-4.html">Читать →</a>
+            </div></div>
+        </details><details class="block-accordion" id="volume-4-chapter-3">
+            <summary class="block-header">
+                <img class="chapter-thumbnail" width="156" height="104" loading="lazy" src="images/cf6aca2e9e8864216ff74ff5.webp" alt="" title="Леонид Ильич Брежнев">
+                <span class="block-title">СССР в 1964–1985 годах</span>
+                <span class="block-progress">2 темы</span>
+            </summary>
+            <div class="articles-list"><div class="article-card" data-topic="pro_v4_s5" data-url="lessons/v4-5.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/cf6aca2e9e8864216ff74ff5.webp" alt="" title="Леонид Ильич Брежнев"><h3 class="article-title">Внутренняя политика СССР в 1964–1985 годах</h3>
+                </div>
+                <a class="article-link" href="lessons/v4-5.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v4_s6" data-url="lessons/v4-6.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/1597ffd31c72d0529368e0f4.webp" alt="" title="Переговоры в Чиерне-над-Тиссой, 1968 год"><h3 class="article-title">Внешняя политика СССР в 1964–1985 годах</h3>
+                </div>
+                <a class="article-link" href="lessons/v4-6.html">Читать →</a>
+            </div></div>
+        </details><details class="block-accordion" id="volume-4-chapter-4">
+            <summary class="block-header">
+                <img class="chapter-thumbnail" width="156" height="104" loading="lazy" src="images/d45d121e3e678571e4ff13c8.webp" alt="" title="Михаил Сергеевич Горбачёв">
+                <span class="block-title">Перестройка и распад СССР</span>
+                <span class="block-progress">3 темы</span>
+            </summary>
+            <div class="articles-list"><div class="article-card" data-topic="pro_v4_s7" data-url="lessons/v4-7.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/d45d121e3e678571e4ff13c8.webp" alt="" title="Михаил Сергеевич Горбачёв"><h3 class="article-title">Перестройка</h3>
+                </div>
+                <a class="article-link" href="lessons/v4-7.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v4_s8" data-url="lessons/v4-8.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/d42d49cf36ce7ed50a17d7f7.webp" alt="" title="Михаил Горбачёв и Борис Ельцин"><h3 class="article-title">Распад СССР</h3>
+                </div>
+                <a class="article-link" href="lessons/v4-8.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v4_s9" data-url="lessons/v4-9.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/bc611a975c71664efebcc484.webp" alt="" title="Фотография к разделу о советско-американском диалоге"><h3 class="article-title">Внешняя политика в годы перестройки</h3>
+                </div>
+                <a class="article-link" href="lessons/v4-9.html">Читать →</a>
+            </div></div>
+        </details><details class="block-accordion" id="volume-4-chapter-5">
+            <summary class="block-header">
+                <img class="chapter-thumbnail" width="156" height="104" loading="lazy" src="images/c95179194f76c6211dcf1995.webp" alt="" title="Фотография к разделу об экономических реформах 1990-х годов">
+                <span class="block-title">Российская Федерация в 1991–2000 годах</span>
+                <span class="block-progress">2 темы</span>
+            </summary>
+            <div class="articles-list"><div class="article-card" data-topic="pro_v4_s10" data-url="lessons/v4-10.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="156" height="104" loading="lazy" src="images/c95179194f76c6211dcf1995.webp" alt="" title="Фотография к разделу об экономических реформах 1990-х годов"><h3 class="article-title">Внутренняя политика России в 1991–2000 годах</h3>
+                </div>
+                <a class="article-link" href="lessons/v4-10.html">Читать →</a>
+            </div><div class="article-card" data-topic="pro_v4_s11" data-url="lessons/v4-11.html">
+                <div class="article-left">
+                    <label class="custom-checkbox" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleTopic(this)" aria-label="Отметить тему изученной"><span class="checkmark"></span></label>
+                    <img class="article-thumbnail" width="960" height="645" loading="lazy" src="images/course-gallery/yeltsin.webp" alt="" title="Встреча президентов России и США Бориса Ельцина и Билла Клинтона. Архивная фотография."><h3 class="article-title">Внешняя политика России в 1991–2000 годах</h3>
+                </div>
+                <a class="article-link" href="lessons/v4-11.html">Читать →</a>
+            </div></div>
+        </details></div></section>
     </main>
 
-    <div class="back-link">
-        <a href="history.html">← Вернуться к базовому курсу истории</a>
-    </div>
 
-    <footer>
-        <div class="container"><p>&copy; 2026 Александровская Академия. Все права защищены.</p></div>
+
+    <footer class="content-container site-footer">
+        <div><p>© 2026 Александровская Академия. Все права защищены.</p></div>
     </footer>
 
-    <script>
+<script>
+        const themePicker = document.getElementById('theme');
+        themePicker.addEventListener('change', () => {
+            document.body.dataset.style = themePicker.value;
+        });
         const STORAGE_KEY = 'history_pro_progress';
+        const LAST_LESSON_KEY = 'history_pro_last_lesson';
+        const availableCards = Array.from(document.querySelectorAll('.article-card'))
+            .filter(card => card.dataset.url !== '#');
+        let savedTopics = [];
 
         function loadProgress() {
-            const saved = localStorage.getItem(STORAGE_KEY);
-            const completed = saved ? JSON.parse(saved) : [];
-            
-            document.querySelectorAll('.article-card').forEach(card => {
-                const topic = card.dataset.topic;
-                const checkbox = card.querySelector('input[type="checkbox"]');
-                
-                if (completed.includes(topic)) {
-                    checkbox.checked = true;
-                    card.classList.add('completed');
-                }
-            });
-            
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+                if (Array.isArray(saved)) savedTopics = saved;
+            } catch {}
+            for (const card of availableCards) {
+                const completed = savedTopics.includes(card.dataset.topic);
+                card.querySelector('input').checked = completed;
+                card.classList.toggle('completed', completed);
+            }
             updateAllProgress();
         }
 
         function toggleTopic(checkbox) {
             const card = checkbox.closest('.article-card');
             const topic = card.dataset.topic;
-            
-            if (checkbox.checked) {
-                card.classList.add('completed');
-            } else {
-                card.classList.remove('completed');
-            }
-            
+            card.classList.toggle('completed', checkbox.checked);
+            savedTopics = savedTopics.filter(savedTopic => savedTopic !== topic);
+            if (checkbox.checked) savedTopics.push(topic);
             saveProgress();
             updateAllProgress();
         }
 
         function saveProgress() {
-            const completed = [];
-            document.querySelectorAll('.article-card.completed').forEach(card => {
-                completed.push(card.dataset.topic);
-            });
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedTopics)); } catch {}
         }
 
         function updateAllProgress() {
-            const totalCards = document.querySelectorAll('.article-card').length;
-            const totalCompleted = document.querySelectorAll('.article-card.completed').length;
-            const totalPercent = Math.round((totalCompleted / totalCards) * 100);
-            
-            document.getElementById('statsText').textContent = `Изучено ${totalCompleted} из ${totalCards} тем`;
-            document.getElementById('totalProgressBar').style.width = totalPercent + '%';
-            document.getElementById('totalProgressBar').textContent = totalPercent + '%';
-            
-            updateBlockProgress('block1Progress', 0, 2);
-            updateBlockProgress('block2Progress', 2, 6);
-            updateBlockProgress('block3Progress', 8, 4);
-            updateBlockProgress('block4Progress', 12, 7);
-            updateBlockProgress('block5Progress', 19, 7);
-            updateBlockProgress('block6Progress', 26, 5);
-            updateBlockProgress('block7Progress', 31, 6);
-            updateBlockProgress('block8Progress', 37, 7);
-            updateBlockProgress('block9Progress', 44, 10);
-        }
-
-        function updateBlockProgress(elementId, startIndex, count) {
-            const cards = document.querySelectorAll('.article-card');
-            let completed = 0;
-            for (let i = startIndex; i < startIndex + count; i++) {
-                if (cards[i] && cards[i].classList.contains('completed')) {
-                    completed++;
-                }
-            }
-            document.getElementById(elementId).textContent = `${completed}/${count}`;
+            const completed = availableCards.filter(card => card.classList.contains('completed')).length;
+            document.getElementById('statsText').textContent =
+                `Изучено ${completed} из ${availableCards.length} доступных тем`;
+            const bar = document.getElementById('totalProgressBar');
+            bar.max = availableCards.length || 1;
+            bar.value = completed;
         }
 
         function resetProgress() {
-            if (confirm('Ты уверен, что хочешь сбросить весь прогресс? Это действие нельзя отменить.')) {
-                localStorage.removeItem(STORAGE_KEY);
-                document.querySelectorAll('.article-card').forEach(card => {
-                    card.classList.remove('completed');
-                    card.querySelector('input[type="checkbox"]').checked = false;
-                });
-                updateAllProgress();
+            if (!confirm('Сбросить отметки об изученных темах?')) return;
+            savedTopics = [];
+            for (const card of availableCards) {
+                card.classList.remove('completed');
+                card.querySelector('input').checked = false;
             }
+            saveProgress();
+            updateAllProgress();
         }
 
-        document.querySelectorAll('.article-card').forEach(card => {
-            card.addEventListener('click', function(e) {
-                if (e.target.closest('.custom-checkbox') || e.target.closest('.article-link')) {
-                    return;
-                }
-                const url = this.dataset.url;
-                if (url && url !== '#') {
-                    window.location.href = url;
-                }
-            });
-        });
+        const continueReading = document.getElementById('continueReading');
 
+        function updateContinueLink() {
+            let recent;
+            try { recent = localStorage.getItem(LAST_LESSON_KEY); } catch {}
+            const card = availableCards.find(item => item.dataset.url === recent);
+            if (!card) return;
+            continueReading.href = recent;
+            continueReading.textContent = 'Продолжить чтение · ' + card.querySelector('h3').textContent;
+            continueReading.hidden = false;
+        }
+
+        for (const card of availableCards) {
+            const link = card.querySelector('.article-link');
+            link.addEventListener('click', () => {
+                try { localStorage.setItem(LAST_LESSON_KEY, card.dataset.url); } catch {}
+            });
+            card.addEventListener('click', event => {
+                if (!event.target.closest('.custom-checkbox, .article-link')) link.click();
+            });
+        }
+
+        function openLinkedChapter() {
+            const chapter = document.getElementById(location.hash.slice(1));
+            if (chapter?.matches('details.block-accordion')) chapter.open = true;
+        }
+
+        window.addEventListener('hashchange', openLinkedChapter);
+        window.addEventListener('pageshow', updateContinueLink);
+        openLinkedChapter();
         loadProgress();
-    </script>
-</body>
-</html>
+        updateContinueLink();
+</script></body></html>
