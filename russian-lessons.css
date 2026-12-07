@@ -1,0 +1,7 @@
+article.article-content{overflow-wrap:break-word}
+.article-content .kodif-box{background:#f0f7fc;border-left:4px solid #1976d2;padding:1rem 1.25rem;margin:0 0 2rem;border-radius:.35rem}
+.article-content .kodif-box p:last-child{margin-bottom:0}
+.article-content details summary{cursor:pointer;font-weight:700;min-height:44px;display:list-item;padding:.4rem 0}
+.article-content details p{margin-bottom:.3rem}
+.article-content .nav-buttons a{max-width:100%;overflow-wrap:break-word}
+@media(max-width:600px){.article-content table{display:block;max-width:100%;overflow-x:auto}.article-content .nav-buttons{display:grid}.article-content .nav-buttons a{text-align:left}}
