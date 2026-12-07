@@ -1,0 +1,60 @@
+/* The public History Base course uses the approved museum layout. */
+.history-base-page .base-eras{grid-template-columns:repeat(5,minmax(0,1fr))}
+.history-base-page .base-utilities{display:flex;flex-wrap:wrap;gap:.55rem .8rem;align-items:end;margin:.9rem 0 0;padding:.65rem .8rem;border:1px solid var(--gallery-line);border-radius:.7rem;background:var(--gallery-panel)}
+.history-base-page .base-utilities[hidden],.history-base-page .base-results[hidden],.history-base-page .gallery-card[hidden]{display:none}
+.base-utilities label{min-width:min(100%,14rem);flex:1;font-size:.92rem;font-weight:650;color:var(--gallery-ink)}
+.base-utilities input{display:block;width:100%;margin-top:.22rem}
+.base-utilities button,.base-utilities input{background:#fffaf0;color:#4c1722;border:1px solid #bca296;min-height:2.55rem;padding:.38rem .56rem;border-radius:.45rem;font:inherit}
+.base-utilities button{cursor:pointer;font-weight:640}
+.base-utilities button:hover{background:#f3dec2}
+.base-results{margin-top:.75rem;color:var(--gallery-ink);font-weight:700}
+.base-legacy-anchor{position:absolute;width:0;height:0}
+.base-eras a{font-size:clamp(1.05rem,2vw,1.76rem)}
+.history-base-page .gallery-card-copy p{color:#5f3b3e;font-weight:670;font-size:.84rem;margin:0 0 .25rem}
+.history-base-page .gallery-card .card-art{aspect-ratio:1.55}
+.base-companions{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.75rem 0 1.25rem}
+.base-companions section{border:1px solid var(--gallery-line);background:var(--gallery-panel);border-radius:.82rem;padding:clamp(.85rem,2.4vw,1.5rem)}
+.base-companions h2{color:var(--gallery-ink);font-weight:700;font-size:clamp(1.4rem,3vw,2.15rem)}
+.base-companions p{margin:.45rem 0 .7rem}
+.base-companions a{display:inline-block;background:#601b25;color:#fff4e8;font-weight:700;border-radius:.45rem;padding:.5rem .7rem;text-decoration:none}
+.base-credits{margin:0 0 1.65rem;font-size:.94rem;color:var(--gallery-ink)}
+.base-credits summary{cursor:pointer;font-weight:700}
+.history-base-page.base-dark{--gallery-paper:#261518;--gallery-panel:#392327;--gallery-line:#76515a;--gallery-ink:#ffdfbd;--ink:#ffead7;--muted:#e5bfa9}
+.history-base-page.base-dark .gallery-eras{background:#392327}
+.history-base-page.base-dark .gallery-card-copy p,.history-base-page.base-dark .footer{color:#f3c7b5}
+.history-base-page.base-dark .gallery-toc a:hover,.history-base-page.base-dark .gallery-toc .gallery-featured{color:#48141d}
+body.history-museum-lesson{background:#faf6ef;color:#302423;--base-wine:#621b26;--base-deep:#430b10;--base-light:#fff9ef;--base-panel:#f3e8da;--base-line:#dfcdba;--base-serif:Georgia,"Times New Roman",serif}
+.history-museum-lesson .base-top{position:relative;background:linear-gradient(100deg,#481015,#520b11);border-bottom:1px solid #9c6657;margin:0;padding:0;color:#fff3e5;text-align:left}
+.history-museum-lesson .base-top .top-inner{width:min(99rem,calc(100% - clamp(1.4rem,6.5vw,7rem)));margin:auto;min-height:4.7rem;padding:.5rem 0;display:flex;align-items:center;justify-content:space-between;gap:.75rem 1rem}
+.history-museum-lesson .base-top .brand{color:#fff3e5;font:700 clamp(1.38rem,3.2vw,2.65rem)/1.07 var(--base-serif);text-decoration:none}
+.history-museum-lesson .base-top nav{display:flex;flex-wrap:wrap;gap:.25rem .4rem;margin:0}
+.history-museum-lesson .base-top nav a{margin:0;color:#fff3e5;font:clamp(1rem,1.46vw,1.3rem)/1.18 var(--base-serif);text-decoration:none;padding:.48rem .6rem;border-radius:.4rem}
+.history-museum-lesson .base-top nav a:hover{background:#71303a}
+.history-museum-lesson .base-top nav a:first-child{background:#efb75c;color:#430b10;font-weight:700}
+.base-lesson-skip{position:absolute;top:-6rem;left:.75rem;z-index:10;background:#fff9ef;padding:.55rem .8rem;color:#430b10}
+.base-lesson-skip:focus{top:.55rem}
+.history-museum-lesson .article-header{position:relative;isolation:isolate;overflow:hidden;text-align:left;display:grid;align-content:center;min-height:clamp(15rem,25vw,23rem);margin:0;padding:clamp(1.5rem,5vw,4.2rem) max(1.15rem,calc((100vw - 72rem)/2));background:#430b10;color:#fff5e7}
+.history-museum-lesson .article-header .breadcrumb{position:relative;z-index:1;display:flex;justify-content:flex-start;flex-wrap:wrap;gap:.35rem;color:#fff5e7;margin:0 0 .65rem}
+.history-museum-lesson .article-header .breadcrumb a{color:#fff5e7}
+.history-museum-lesson .base-lesson-period{position:relative;z-index:1;font:650 clamp(.9rem,1.65vw,1.15rem)/1.4 system-ui,sans-serif;letter-spacing:.025em;margin:.22rem 0 .6rem;color:#efbc69}
+.history-museum-lesson .article-header h1{position:relative;z-index:1;max-width:23ch;margin:0;color:#fff5e7;font:700 clamp(2.2rem,5.2vw,5.25rem)/1.01 var(--base-serif);letter-spacing:-.02em;overflow-wrap:break-word}
+.base-lesson-painting{position:absolute;z-index:-1;inset:0 0 0 29%}
+.base-lesson-painting img{height:100%;width:100%;object-fit:cover;object-position:center 42%;display:block}
+.base-lesson-painting::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#430b10 1%,rgb(67 11 16 / 88%) 31%,rgb(67 11 16 / 26%) 76%,rgb(67 11 16 / 20%) 100%)}
+.history-museum-lesson .article-content{margin:0 auto;padding:clamp(1.2rem,3.5vw,2.5rem) 1rem 2.45rem;color:#302423;font:clamp(1.05rem,2vw,1.22rem)/1.66 var(--base-serif);overflow-wrap:break-word}
+.history-museum-lesson .article-content :is(h2,h3,h4,.term){color:var(--base-wine);border-color:#b58467}
+.history-museum-lesson .article-content :is(.highlight-box,.example-box,.device-card,.note,.warning-box,.event-box,.image-container,.timeline-item,.table-card,.figure-card,th){background:var(--base-panel);border-color:#b58467;color:#3c2925}
+.history-museum-lesson .article-content :is(table,.table-wrap,.table-container){max-width:100%}
+.history-museum-lesson .article-content img{max-width:100%;height:auto}
+.history-museum-lesson .article-content .nav-button{background:var(--base-wine);color:#fffaf0}
+.history-museum-lesson .article-content .nav-button:hover{background:var(--base-deep)}
+.history-museum-lesson footer{background:#f0e2d2;color:#532f31;border-color:#ccae96}
+@media(max-width:54rem){.history-base-page .base-eras{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:42rem){
+ .history-base-page .base-eras{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .base-companions{grid-template-columns:1fr}
+ .history-museum-lesson .base-top .top-inner{flex-wrap:wrap;justify-content:center;text-align:center}
+ .history-museum-lesson .base-top nav{justify-content:center}
+ .history-museum-lesson .article-content table{display:block;max-width:100%;overflow-x:auto}
+ .base-lesson-painting{left:16%}
+}
