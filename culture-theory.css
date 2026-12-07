@@ -1,0 +1,16 @@
+/* Illustrated theory: each figure stays with the paragraph that explains it. */
+.theory-media{margin:1rem 0 1.65rem;min-width:0}
+.theory-media>p{margin:.5rem 0 .85rem}
+.theory-figure{margin:.65rem 0 0;padding:clamp(.65rem,1.8vw,1.12rem);border:1px solid #dcc9b6;border-radius:.68rem;background:#fff9ef}
+.theory-figure>a{display:block;color:inherit;text-decoration:none}
+.theory-figure img{display:block;width:100%;height:auto;max-height:34rem;object-fit:contain;background:#f3e8da;border-radius:.3rem}
+.theory-figure figcaption{font:400 .94rem/1.44 system-ui,sans-serif;color:#553b35;margin:.72rem .05rem .08rem}
+.theory-figure figcaption>*{display:block}
+.theory-figure figcaption strong{font:700 clamp(1.12rem,2.4vw,1.43rem)/1.18 Georgia,serif;color:#5d1721;margin:0 0 .36rem}
+.theory-figure figcaption small{margin-top:.45rem;color:#6b5047;font-size:.81rem}
+.theory-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.75rem,2vw,1.25rem);margin:.55rem 0 1rem}
+.theory-pair .theory-media{margin:0;display:flex;flex-direction:column}
+.theory-pair .theory-figure{margin-top:auto}
+.theory-pair .theory-figure img{max-height:23rem;height:clamp(10rem,21vw,19rem)}
+.theory-extra{margin:1.55rem 0 .8rem;font:650 .96rem/1.3 system-ui,sans-serif;color:#601b25;text-underline-offset:.2em}
+@media(max-width:42rem){.theory-pair{grid-template-columns:1fr}.theory-pair .theory-figure img{height:auto}.theory-figure img{max-height:26rem}}
