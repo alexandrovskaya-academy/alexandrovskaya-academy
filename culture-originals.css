@@ -1,0 +1,13 @@
+/* Original illustrations supplied in the course PDFs. */
+.source-gallery{margin:clamp(1.45rem,3vw,2.4rem) 0}
+.source-gallery h2{color:#5d1721;font-weight:700}
+.source-gallery>p{margin:.5rem 0 1.15rem;color:#674b49}
+.source-gallery>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem}
+.source-gallery figure{min-width:0;margin:0;padding:clamp(.65rem,1.7vw,1.1rem);background:#fffaf0;border:1px solid #e2d5c6;border-radius:.75rem}
+.source-gallery figure>a{display:flex;align-items:flex-start;justify-content:center;min-height:8rem;border-radius:.35rem;background:#f4eadc}
+.source-gallery img{width:100%;height:auto;max-height:34rem;object-fit:contain;display:block;margin:auto}
+.source-gallery figcaption{font-size:.96rem;line-height:1.45;margin:.8rem .25rem .25rem;color:#382923}
+.source-gallery figcaption strong,.source-gallery figcaption span,.source-gallery figcaption small{display:block}
+.source-gallery figcaption strong{font:700 1.32rem/1.18 Georgia,serif;color:#5d1721;margin-bottom:.3rem}
+.source-gallery figcaption small{margin-top:.4rem;color:#674b49;font-size:.85rem}
+@media(max-width:42rem){.source-gallery>div{grid-template-columns:1fr}}
