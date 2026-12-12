@@ -94,7 +94,8 @@ body.home-page{margin:0;background:var(--paper);color:var(--ink);font-family:var
 .join-copy h2{margin:0;color:#f0e4d1;font:600 29px/1.1 var(--serif);letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
 .join-copy p{margin:9px 0 0;color:#d7c8b3;font:italic 21px var(--serif)}
 .join-rule{height:1px;width:60px;flex:0 1 60px;background:var(--gold)}
-.join .button{margin-left:12px;white-space:nowrap}
+.join-actions{display:flex;flex:none;justify-content:center;gap:12px}
+.join-actions .button{white-space:nowrap;min-height:44px}
 .join-ornament{display:none}
 .site-footer{padding:20px 32px;background:#06121c;color:#bfb4a4;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .site-footer a{display:flex;align-items:center;gap:10px;color:var(--ivory);text-decoration:none;font:18px var(--serif)}
@@ -174,7 +175,7 @@ body.home-page{margin:0;background:var(--paper);color:var(--ink);font-family:var
  .join-copy{flex:1 1 100%;order:1}
  .join-inner>.join-rule:first-child{order:0}
  .join-inner>.join-rule:nth-child(3){display:none}
- .join .button{order:2;margin:10px auto 0}
+ .join-actions{order:2;width:100%;flex-wrap:wrap;margin:10px auto 0}
  .join-copy h2{font-size:19px;letter-spacing:.08em;white-space:normal}
  .join-copy p{font-size:17px}
  .site-footer{flex-direction:column;align-items:flex-start;padding:18px;gap:7px}
