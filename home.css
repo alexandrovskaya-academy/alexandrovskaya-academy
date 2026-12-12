@@ -50,11 +50,71 @@ body.home-page{margin:0;background:var(--paper);color:var(--ink);font-family:var
 .hero-laurel{position:absolute;bottom:-22px;left:50%;color:var(--gold);font:48px var(--serif);transform:translateX(-50%);opacity:.9}
 
 /* Free library */
-.library{padding:34px 16px 38px;text-align:center}
-.library h2{margin:0 0 16px;font:600 clamp(26px,4vw,36px)/1.1 var(--serif)}
-.library-links{margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none}
-.library-links a{display:block;padding:8px 14px;border:1px solid #aa8b5f;border-radius:4px;font-size:18px;text-decoration:none}
-.library-links a:hover{background:#e8d6b8}
+.library {
+  padding: clamp(2.1rem, 5vw, 4.65rem) clamp(1rem, 4vw, 3.75rem);
+  text-align: center;
+}
+.library h2 {
+  margin: 0 0 clamp(1.2rem, 3vw, 2rem);
+  font: 600 clamp(1.8rem, 4vw, 3rem)/1.08 var(--serif);
+}
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+  gap: clamp(.85rem, 1.65vw, 1.55rem);
+  width: min(100%, 87rem);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.subject-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #b69a72;
+  border-radius: .65rem;
+  background: #faf2e6;
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 5px 16px #2c201414;
+}
+.subject-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.51;
+  object-fit: cover;
+  background: var(--navy);
+}
+.subject-copy {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .28rem;
+  min-height: 5.35rem;
+  padding: .85rem .55rem;
+  border-top: 1px solid #c5a06a;
+}
+.subject-copy h3 {
+  margin: 0;
+  font: 700 clamp(1.38rem, 2.08vw, 2rem)/1.12 var(--serif);
+  overflow-wrap: anywhere;
+}
+.subject-status { font: .9rem/1.35 system-ui, sans-serif; color: #665443; }
+a.subject-card { transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease; }
+a.subject-card:focus-visible { outline-offset: 3px; }
+@media (hover: hover) {
+  a.subject-card:hover {
+    transform: translateY(-4px);
+    border-color: #957446;
+    box-shadow: 0 10px 24px #2c201429;
+  }
+}
+@media (max-width: 32rem) {
+  .subject-grid { max-width: 26rem; grid-template-columns: minmax(0, 1fr); }
+  .subject-copy { min-height: 4.6rem; }
+}
 .home-page a:focus-visible{outline:2px solid #a47731;outline-offset:3px}
 
 /* Advantages */
