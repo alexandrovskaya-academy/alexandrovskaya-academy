@@ -51,7 +51,7 @@ body.home-page{margin:0;background:var(--paper);color:var(--ink);font-family:var
 
 /* Free library */
 .library {
-  padding: clamp(2.1rem, 5vw, 4.65rem) clamp(1rem, 4vw, 3.75rem);
+  padding: clamp(1.7rem, 3.5vw, 3.25rem) clamp(1rem, 4vw, 3.75rem);
   text-align: center;
 }
 .library h2 {
@@ -60,9 +60,9 @@ body.home-page{margin:0;background:var(--paper);color:var(--ink);font-family:var
 }
 .subject-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
-  gap: clamp(.85rem, 1.65vw, 1.55rem);
-  width: min(100%, 87rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.75rem), 1fr));
+  gap: clamp(.7rem, 1.25vw, 1rem);
+  width: min(100%, 66rem);
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -82,8 +82,7 @@ body.home-page{margin:0;background:var(--paper);color:var(--ink);font-family:var
 .subject-art {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1.51;
+  height: clamp(5.5rem, 9.5vw, 7.5rem);
   object-fit: cover;
   background: var(--navy);
 }
@@ -91,14 +90,14 @@ body.home-page{margin:0;background:var(--paper);color:var(--ink);font-family:var
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: .28rem;
-  min-height: 5.35rem;
-  padding: .85rem .55rem;
+  gap: .2rem;
+  min-height: 4.3rem;
+  padding: .65rem .45rem;
   border-top: 1px solid #c5a06a;
 }
 .subject-copy h3 {
   margin: 0;
-  font: 700 clamp(1.38rem, 2.08vw, 2rem)/1.12 var(--serif);
+  font: 700 clamp(1.2rem, 1.85vw, 1.65rem)/1.12 var(--serif);
   overflow-wrap: anywhere;
 }
 .subject-status { font: .9rem/1.35 system-ui, sans-serif; color: #665443; }
@@ -112,8 +111,9 @@ a.subject-card:focus-visible { outline-offset: 3px; }
   }
 }
 @media (max-width: 32rem) {
-  .subject-grid { max-width: 26rem; grid-template-columns: minmax(0, 1fr); }
-  .subject-copy { min-height: 4.6rem; }
+  .subject-grid { max-width: 23rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .subject-art { height: clamp(5.5rem, 26vw, 7rem); }
+  .subject-copy { min-height: 4.1rem; }
 }
 .home-page a:focus-visible{outline:2px solid #a47731;outline-offset:3px}
 
