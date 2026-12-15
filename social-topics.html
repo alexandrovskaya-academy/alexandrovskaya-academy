@@ -1,679 +1,252 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Обществознание | Александровская Академия</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        :root {
-            --bg-color: #f8fafc;
-            --card-bg: #ffffff;
-            --text-color: #333;
-            --text-muted: #666;
-            --border-color: #eef2f6;
-            --hover-bg: #f0fdf4;
-            --accent: #11998e;
-            --accent-dark: #0e7a72;
-        }
-
-        body.dark-theme {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-color: #e2e8f0;
-            --text-muted: #94a3b8;
-            --border-color: #334155;
-            --hover-bg: #1e3a3a;
-            --accent: #38ef7d;
-            --accent-dark: #11998e;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        .social-hero { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white; padding: 60px 20px; text-align: center; border-radius: 0 0 20px 20px; margin-bottom: 40px; }
-        .social-hero h1 { margin: 0; font-size: 2.5em; }
-        .social-hero p { margin-top: 10px; opacity: 0.9; font-size: 1.2em; }
-        .content-container { max-width: 1100px; margin: 0 auto; padding: 0 20px 60px; }
-
-        .control-panel {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .search-box { flex: 1; min-width: 250px; position: relative; }
-        .search-box input {
-            width: 100%;
-            padding: 12px 15px 12px 40px;
-            border: 2px solid var(--border-color);
-            border-radius: 8px;
-            font-size: 1em;
-            background: var(--bg-color);
-            color: var(--text-color);
-            transition: border-color 0.3s;
-        }
-        .search-box input:focus { outline: none; border-color: var(--accent); }
-        .search-box::before {
-            content: '🔍';
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 1.1em;
-        }
-
-        .control-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
-        .control-btn {
-            background: var(--accent);
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.95em;
-            font-weight: 500;
-            transition: background 0.3s, transform 0.2s;
-        }
-        .control-btn:hover { background: var(--accent-dark); transform: translateY(-2px); }
-
-        .quick-nav {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 15px 20px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            align-items: center;
-        }
-        .quick-nav-label { font-weight: bold; color: var(--accent); margin-right: 10px; }
-        .quick-nav a {
-            background: var(--bg-color);
-            color: var(--text-color);
-            padding: 8px 14px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-size: 0.9em;
-            border: 1px solid var(--border-color);
-            transition: all 0.3s;
-        }
-        .quick-nav a:hover { background: var(--accent); color: white; border-color: var(--accent); }
-
-        .block-accordion {
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            margin-bottom: 25px;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            scroll-margin-top: 20px;
-        }
-        .block-header {
-            padding: 25px 30px;
-            font-size: 1.4em;
-            font-weight: bold;
-            color: var(--accent);
-            cursor: pointer;
-            list-style: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: background 0.3s;
-        }
-        .block-header::-webkit-details-marker { display: none; }
-        .block-header:hover { background: var(--hover-bg); }
-        .block-header::after {
-            content: '+';
-            font-size: 1.5em;
-            font-weight: bold;
-            transition: transform 0.3s;
-        }
-        details[open] .block-header::after { content: '−'; }
-
-        .block-description {
-            padding: 0 30px 15px 30px;
-            color: var(--text-muted);
-            font-size: 0.95em;
-            font-style: italic;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .block-counter {
-            display: inline-block;
-            background: var(--accent);
-            color: white;
-            padding: 3px 10px;
-            border-radius: 12px;
-            font-size: 0.7em;
-            margin-left: 10px;
-            font-weight: normal;
-        }
-
-        .topics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
-            padding: 25px 30px 30px 30px;
-        }
-
-        .topic-card {
-            background: var(--bg-color);
-            padding: 22px;
-            border-radius: 10px;
-            border-left: 5px solid var(--accent);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        .topic-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(17, 153, 142, 0.2);
-            border-left-width: 8px;
-        }
-        .topic-card.hidden { display: none; }
-
-        .topic-icon { font-size: 1.5em; margin-bottom: 8px; }
-        .topic-card h3 { margin: 0 0 10px 0; color: var(--text-color); font-size: 1.1em; }
-        .topic-card p { color: var(--text-muted); margin: 0 0 15px 0; line-height: 1.5; font-size: 0.9em; }
-        .topic-card a {
-            display: inline-block;
-            background: var(--accent);
-            color: white;
-            padding: 9px 18px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-size: 0.9em;
-            transition: all 0.3s;
-        }
-        .topic-card a:hover { background: var(--accent-dark); transform: translateX(3px); }
-
-        .scroll-top {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: var(--accent);
-            color: white;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            border: none;
-            cursor: pointer;
-            font-size: 1.5em;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s;
-            z-index: 1000;
-        }
-        .scroll-top.visible { opacity: 1; visibility: visible; }
-        .scroll-top:hover { background: var(--accent-dark); transform: translateY(-3px); }
-
-        .no-results {
-            text-align: center;
-            padding: 40px;
-            color: var(--text-muted);
-            font-size: 1.1em;
-            display: none;
-        }
-        .no-results.visible { display: block; }
-
-        @media (max-width: 768px) {
-            .social-hero h1 { font-size: 1.8em; }
-            .topics-grid { grid-template-columns: 1fr; }
-            .block-header { font-size: 1.1em; padding: 20px; }
-            .control-panel { flex-direction: column; }
-            .search-box { width: 100%; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Все темы обществознания | Александровская академия</title>
+<link rel="stylesheet" href="social-agora.css">
 </head>
 <body>
-    <header>
-        <div class="container">
-            <h1>Александровская Академия</h1>
-            <p class="subtitle">История и обществознание для подготовки к экзаменам</p>
-            <nav>
-                <a href="index.html">Главная</a>
-                <a href="history.html">История</a>
-                <a href="social-studies.html" style="text-decoration: underline;">Обществознание</a>
-                <a href="tests.html">Тесты</a>
-                <a href="index.html#contacts">Контакты</a>
-            </nav>
-        </div>
-    </header>
+<a class="skip" href="#main">К содержанию</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="images/academy-emblem.svg" width="39" height="39" alt=""><span>Александровская академия</span></a>
+    <nav aria-label="Основное меню">
+      <a href="social-studies.html">Обществознание</a>
+      <a href="social-topics.html">Все темы</a>
+      <a href="tests.html">Тесты</a>
+    </nav>
+  </div>
+</header>
 
-    <section class="social-hero">
-        <h1>🧠 Курс Обществознания</h1>
-        <p>Все 5 блоков кодификатора ЕГЭ и ОГЭ • Поиск, фильтры и удобная навигация</p>
+<main id="main">
+  <div class="chapter-hero"><div class="wrap chapter-inner catalog-intro">
+    <div><a class="back" href="social-studies.html#blocks">← Блоки курса</a>
+      <h1>Все темы обществознания</h1>
+    </div>
+  </div></div>
+  <div class="wrap catalog">
+    <nav class="course-links" aria-label="Блоки курса">
+      <a href="#block-1">Человек и общество</a>
+      <a href="#block-2">Экономика</a>
+      <a href="#block-3">Социальные отношения</a>
+      <a href="#block-4">Политика</a>
+      <a href="#block-5">Право</a>
+    </nav>
+    <div class="catalog-tools" hidden>
+      <label for="searchInput">Поиск по темам</label>
+      <div class="catalog-actions">
+        <input id="searchInput" type="search" placeholder="Например, фондовый рынок">
+        <button type="button" id="random-topic">Случайная тема</button>
+        <button type="button" id="theme-switch" aria-pressed="false">Тёмная тема</button>
+      </div>
+      <p class="search-status" id="search-status" role="status"></p>
+    </div>
+    <section class="catalog-group" id="block-1" style="--course-accent:#284761" aria-labelledby="block-title-1">
+      <h2 id="block-title-1"><a href="social-human.html">Человек и общество</a></h2>
+      <ul class="topic-list">
+      <li class="topic"><a href="social-priroda-cheloveka.html">
+        <div><h3>Человек как биосоциальное существо</h3><p>Биологическое и социальное в человеке. Индивид, индивидуальность, личность. Социализация.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-soznanie.html">
+        <div><h3>Сознание и самосознание</h3><p>Индивидуальное и общественное сознание. Самосознание. Социальное поведение.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-poznanie-myshlenie.html">
+        <div><h3>Познание, мышление и истина</h3><p>Чувственное и рациональное познание. Мышление. Истина и её критерии.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-obschestvo-sistema.html">
+        <div><h3>Общество как система и социальные институты</h3><p>Сферы жизни общества. Общественные отношения. Социальные институты.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-tipy-obschestv.html">
+        <div><h3>Типы обществ. Массовая коммуникация</h3><p>Традиционное, индустриальное, постиндустриальное общество. Массовая коммуникация.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-progress.html">
+        <div><h3>Общественный прогресс. Глобализация</h3><p>Прогресс, регресс, стагнация. Реформа, эволюция, революция. Глобальные проблемы.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-dukhnost-tsennosti.html">
+        <div><h3>Духовные ценности российского общества</h3><p>Традиционные ценности. Вклад российской культуры. Указ Президента № 400.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-kultura.html">
+        <div><h3>Культура: формы, функции, виды</h3><p>Материальная и духовная культура. Элитарная, народная, массовая. Функции культуры.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-moral.html">
+        <div><h3>Мораль и нравственность</h3><p>Категории морали. Функции морали. Патриотизм и гражданственность.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-nauka.html">
+        <div><h3>Наука и научное познание</h3><p>Критерии научности. Функции науки. Уровни и методы научного познания.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-obrazovanie.html">
+        <div><h3>Образование в современном обществе</h3><p>Функции образования. Тенденции развития. Самообразование. ЦОР.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-religiya-iskusstvo.html">
+        <div><h3>Религия и искусство</h3><p>Виды религий. Функции религии. Свобода совести. Искусство и его функции.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-chelovek-lichnost.html">
+        <div><h3>Человек, индивид, личность. Деятельность</h3></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-poznanie.html">
+        <div><h3>Мировоззрение. Деятельность. Потребности</h3></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+    </ul>
     </section>
-
-    <main class="content-container">
-
-        <div class="control-panel">
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="Поиск темы (например: мораль, рынок, право)...">
-            </div>
-            <div class="control-buttons">
-                <button class="control-btn" onclick="randomTopic()">🎲 Случайная тема</button>
-                <button class="control-btn" onclick="toggleTheme()">🌙 Тёмная тема</button>
-            </div>
-        </div>
-
-        <div class="quick-nav">
-            <span class="quick-nav-label">📌 Быстрый переход:</span>
-            <a href="#block-1">1. Человек и общество</a>
-            <a href="#block-2">2. Экономика</a>
-            <a href="#block-3">3. Социальная сфера</a>
-            <a href="#block-4">4. Политика</a>
-            <a href="#block-5">5. Право</a>
-        </div>
-
-        <div class="no-results" id="noResults">
-            🔍 По вашему запросу ничего не найдено. Попробуйте изменить запрос.
-        </div>
-
-        <!-- БЛОК 1: ЧЕЛОВЕК И ОБЩЕСТВО -->
-        <details class="block-accordion" id="block-1">
-            <summary class="block-header">
-                <span>📚 1. Человек и общество. Духовная культура <span class="block-counter">12 тем</span></span>
-            </summary>
-            <div class="block-description">
-                Базовый блок о человеке как биосоциальном существе, его деятельности, познании, культуре, морали, науке, образовании и религии. Фундамент для понимания всего курса.
-            </div>
-            <div class="topics-grid">
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Человек как биосоциальное существо</h3>
-                    <p>Биологическое и социальное в человеке. Индивид, индивидуальность, личность. Социализация.</p>
-                    <a href="social-priroda-cheloveka.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Сознание и самосознание</h3>
-                    <p>Индивидуальное и общественное сознание. Самосознание. Социальное поведение.</p>
-                    <a href="social-soznanie.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Познание, мышление и истина</h3>
-                    <p>Чувственное и рациональное познание. Мышление. Истина и её критерии.</p>
-                    <a href="social-poznanie-myshlenie.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Общество как система и социальные институты</h3>
-                    <p>Сферы жизни общества. Общественные отношения. Социальные институты.</p>
-                    <a href="social-obschestvo-sistema.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Типы обществ. Массовая коммуникация</h3>
-                    <p>Традиционное, индустриальное, постиндустриальное общество. Массовая коммуникация.</p>
-                    <a href="social-tipy-obschestv.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Общественный прогресс. Глобализация</h3>
-                    <p>Прогресс, регресс, стагнация. Реформа, эволюция, революция. Глобальные проблемы.</p>
-                    <a href="social-progress.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Духовные ценности российского общества</h3>
-                    <p>Традиционные ценности. Вклад российской культуры. Указ Президента № 400.</p>
-                    <a href="social-dukhnost-tsennosti.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Культура: формы, функции, виды</h3>
-                    <p>Материальная и духовная культура. Элитарная, народная, массовая. Функции культуры.</p>
-                    <a href="social-kultura.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Мораль и нравственность</h3>
-                    <p>Категории морали. Функции морали. Патриотизм и гражданственность.</p>
-                    <a href="social-moral.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Наука и научное познание</h3>
-                    <p>Критерии научности. Функции науки. Уровни и методы научного познания.</p>
-                    <a href="social-nauka.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Образование в современном обществе</h3>
-                    <p>Функции образования. Тенденции развития. Самообразование. ЦОР.</p>
-                    <a href="social-obrazovanie.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Религия и искусство</h3>
-                    <p>Виды религий. Функции религии. Свобода совести. Искусство и его функции.</p>
-                    <a href="social-religiya-iskusstvo.html">Читать тему →</a>
-                </div>
-            </div>
-        </details>
-
-        <!-- БЛОК 2: ЭКОНОМИКА -->
-        <details class="block-accordion" id="block-2">
-            <summary class="block-header">
-                <span>💰 2. Экономическая жизнь общества <span class="block-counter">10 тем</span></span>
-            </summary>
-            <div class="block-description">
-                Изучаем экономику как науку и хозяйство: от основ и рыночных механизмов до роли государства, финансов, банков и мировой экономики.
-            </div>
-            <div class="topics-grid">
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Основы экономической науки</h3>
-                    <p>Экономика как наука и хозяйство. Экономические институты. Собственность. Главные вопросы экономики.</p>
-                    <a href="social-ekonomika-osnovy.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Экономические системы и КПВ</h3>
-                    <p>Традиционная, рыночная, плановая, смешанная системы. Ограниченность ресурсов. Кривая производственных возможностей.</p>
-                    <a href="social-ekonomicheskie-sistemy.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Рынок и конкуренция</h3>
-                    <p>Типы рынков. Совершенная и несовершенная конкуренция. Монополия, олигополия. Защита конкуренции.</p>
-                    <a href="social-rynok-i-konkurenciya.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Рынок труда и безработица</h3>
-                    <p>Спрос и предложение на рынке труда. Зарплата. Виды безработицы. Профсоюзы.</p>
-                    <a href="social-rynok-truda.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Предприятие и издержки</h3>
-                    <p>Функции фирмы. Факторы производства. Издержки. Выручка и прибыль. Импортозамещение.</p>
-                    <a href="social-predpriyatie-i-izderzhki.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Предпринимательство и его формы</h3>
-                    <p>Признаки и виды предпринимательства. ИП, ООО, АО, кооперативы, унитарные предприятия.</p>
-                    <a href="social-predprinimatelstvo.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Фондовый рынок и ценные бумаги</h3>
-                    <p>Акция, облигация, вексель, чек. Свойства и функции ценных бумаг.</p>
-                    <a href="social-fondovyi-rynok.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Банки, инфляция и финансовые услуги</h3>
-                    <p>Банковская система. ЦБ РФ. Монетарная политика. Инфляция. Вклады и кредиты.</p>
-                    <a href="social-banki-i-inflyaciya.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Государство в экономике. Бюджет и налоги</h3>
-                    <p>Экономические функции государства. Общественные блага. Бюджет. Налоги. Фискальная политика.</p>
-                    <a href="social-gosudarstvo-v-ekonomike.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Макроэкономика и мировая экономика</h3>
-                    <p>ВВП и ВНП. Экономический рост и циклы. Мировая экономика. Международная торговля.</p>
-                    <a href="social-makroekonomika.html">Читать тему →</a>
-                </div>
-            </div>
-        </details>
-
-        <!-- БЛОК 3: СОЦИАЛЬНЫЕ ОТНОШЕНИЯ -->
-        <details class="block-accordion" id="block-3">
-            <summary class="block-header">
-                <span>👥 3. Социальная сфера <span class="block-counter">4 темы</span></span>
-            </summary>
-            <div class="block-description">
-                Социальная структура и стратификация, этносы и молодёжь, социальные статусы и роли, семья, социализация, нормы, девиантное поведение и конфликты.
-            </div>
-            <div class="topics-grid">
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Социальные группы и стратификация</h3>
-                    <p>Социальные общности и группы. Социальная стратификация. Неравенство. Структура российского общества.</p>
-                    <a href="social-groups-stratification.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Этносы и молодёжь</h3>
-                    <p>Этнические общности. Межнациональные отношения. Молодёжь как социальная группа. Молодёжная субкультура.</p>
-                    <a href="social-etnos-molodezh.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Статусы, роли, мобильность и семья</h3>
-                    <p>Социальный статус и роль. Социальная мобильность. Семья и брак. Функции и типы семьи.</p>
-                    <a href="social-status-semya.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Социализация, нормы и конфликты</h3>
-                    <p>Социализация. Социальные нормы и контроль. Девиантное поведение. Социальные конфликты.</p>
-                    <a href="social-sotsializaciya-konflikt.html">Читать тему →</a>
-                </div>
-            </div>
-        </details>
-
-        <!-- БЛОК 4: ПОЛИТИКА -->
-        <details class="block-accordion" id="block-4">
-            <summary class="block-header">
-                <span>🏛️ 4. Политическая сфера <span class="block-counter">8 тем</span></span>
-            </summary>
-            <div class="block-description">
-                Политическая власть, государство и его формы, политические режимы, федерализм в РФ, политическая культура, идеологии, партии, избирательная система, лидерство, элита и СМИ.
-            </div>
-            <div class="topics-grid">
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Власть, политическая система и государство</h3>
-                    <p>Политическая власть и её ресурсы. Признаки и функции государства. Суверенитет.</p>
-                    <a href="social-vlast-i-sistema.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Форма государства и политические режимы</h3>
-                    <p>Формы правления и устройства. Демократия, авторитаризм, тоталитаризм. Гражданское общество.</p>
-                    <a href="social-forma-gosudarstva-i-rezhimy.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Государственное устройство и власть в РФ</h3>
-                    <p>Федерализм в РФ. Разделение властей. Президент, Правительство, Парламент. Нацбезопасность.</p>
-                    <a href="social-gosudarstvo-rf.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Политическая культура и процесс</h3>
-                    <p>Политическая культура, поведение, участие, абсентеизм. Политический процесс и его стадии.</p>
-                    <a href="social-polit-kultura-i-process.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Политическая идеология и партии</h3>
-                    <p>Либерализм, консерватизм, социал-демократия, коммунизм. Признаки, функции и типы партий.</p>
-                    <a href="social-ideologii-i-partii.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Избирательная система и процесс</h3>
-                    <p>Мажоритарная, пропорциональная, смешанная системы. Принципы, цензы и стадии выборов в РФ.</p>
-                    <a href="social-izbiratelnoe-pravo.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Политическое лидерство и элита</h3>
-                    <p>Типы лидерства по М. Веберу. Политическая элита: функции, типология и системы рекрутирования.</p>
-                    <a href="social-liderstvo-i-elita.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>СМИ и интернет в политической коммуникации</h3>
-                    <p>Функции СМИ. Свобода слова в разных режимах. Интернет, социальные сети и риски дезинформации.</p>
-                    <a href="social-smi-i-internet.html">Читать тему →</a>
-                </div>
-            </div>
-        </details>
-
-        <!-- БЛОК 5: ПРАВО -->
-        <details class="block-accordion" id="block-5">
-            <summary class="block-header">
-                <span>⚖️ 5. Правовое регулирование <span class="block-counter">8 тем</span></span>
-            </summary>
-            <div class="block-description">
-                Основы права, источники и система права, правоотношения и ответственность, Конституция и права человека, гражданское, семейное, трудовое, административное, уголовное право.
-            </div>
-            <div class="topics-grid">
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Основы права, источники и система права</h3>
-                    <p>Право как социальный институт. Источники права: обычай, прецедент, НПА. Система права и отрасли.</p>
-                    <a href="law-osnovy-i-istochniki.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Правоотношения и юридическая ответственность</h3>
-                    <p>Правоотношения и их состав. Правомерное поведение и правонарушение. Виды юридической ответственности.</p>
-                    <a href="law-pravootnosheniya-i-otvetstvennost.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Конституция и права человека</h3>
-                    <p>Конституция РФ и основы конституционного строя. Гражданство. Права, свободы и обязанности граждан.</p>
-                    <a href="law-konstituciya-i-prava.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Гражданское, семейное и трудовое право</h3>
-                    <p>Гражданская дееспособность. Брак и брачный договор. Трудовой договор и особенности труда несовершеннолетних.</p>
-                    <a href="law-otrasli-prava.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Налоговое и образовательное право</h3>
-                    <p>Налоги и налоговая система. Права и обязанности налогоплательщиков. Образовательное право.</p>
-                    <a href="law-nalogi-i-obrazovanie.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Административное и экологическое право</h3>
-                    <p>Административные правонарушения и наказания. Экологическое право и ответственность.</p>
-                    <a href="law-admin-eco.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Уголовное право</h3>
-                    <p>Преступления и наказания. Возраст уголовной ответственности. Особенности ответственности несовершеннолетних.</p>
-                    <a href="law-ugolovnoe.html">Читать тему →</a>
-                </div>
-                <div class="topic-card">
-                    <div class="topic-icon">📚</div>
-                    <h3>Процессуальное право и правоохранительные органы</h3>
-                    <p>Гражданский, арбитражный, административный, уголовный процесс. Правоохранительные органы РФ.</p>
-                    <a href="law-processual.html">Читать тему →</a>
-                </div>
-            </div>
-        </details>
-
-    </main>
-
-    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">↑</button>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Александровская Академия. Все права защищены.</p>
-        </div>
-    </footer>
-
-    <script>
-        const searchInput = document.getElementById('searchInput');
-        const topicCards = document.querySelectorAll('.topic-card');
-        const blockAccordions = document.querySelectorAll('.block-accordion');
-        function openLinkedBlock() {
-            const block = document.getElementById(location.hash.slice(1));
-            if (block?.matches('.block-accordion')) block.open = true;
-        }
-        openLinkedBlock();
-        window.addEventListener('hashchange', openLinkedBlock);
-        const noResults = document.getElementById('noResults');
-
-        searchInput.addEventListener('input', function() {
-            const query = this.value.toLowerCase().trim();
-            let visibleCount = 0;
-
-            topicCards.forEach(card => {
-                const text = card.textContent.toLowerCase();
-                if (text.includes(query)) {
-                    card.classList.remove('hidden');
-                    visibleCount++;
-                } else {
-                    card.classList.add('hidden');
-                }
-            });
-
-            blockAccordions.forEach(block => {
-                const visibleCards = block.querySelectorAll('.topic-card:not(.hidden)');
-                if (visibleCards.length > 0 && query !== '') {
-                    block.setAttribute('open', '');
-                }
-            });
-
-            if (visibleCount === 0 && query !== '') {
-                noResults.classList.add('visible');
-            } else {
-                noResults.classList.remove('visible');
-            }
-        });
-
-        function randomTopic() {
-            const links = Array.from(document.querySelectorAll('.topic-card a[href]:not([href="#"])'));
-            if (links.length === 0) return;
-            const randomLink = links[Math.floor(Math.random() * links.length)];
-            window.location.href = randomLink.href;
-        }
-
-        function toggleTheme() {
-            document.body.classList.toggle('dark-theme');
-            const isDark = document.body.classList.contains('dark-theme');
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-        }
-
-        if (localStorage.getItem('theme') === 'dark') {
-            document.body.classList.add('dark-theme');
-        }
-
-        const scrollTopBtn = document.getElementById('scrollTop');
-        window.addEventListener('scroll', () => {
-            if (window.pageYOffset > 300) {
-                scrollTopBtn.classList.add('visible');
-            } else {
-                scrollTopBtn.classList.remove('visible');
-            }
-        });
-
-        function scrollToTop() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    </script>
+    <section class="catalog-group" id="block-2" style="--course-accent:#4b5831" aria-labelledby="block-title-2">
+      <h2 id="block-title-2"><a href="economics.html">Экономика</a></h2>
+      <ul class="topic-list">
+      <li class="topic"><a href="social-ekonomika-osnovy.html">
+        <div><h3>Основы экономической науки</h3><p>Экономика как наука и хозяйство. Экономические институты. Собственность. Главные вопросы экономики.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-ekonomicheskie-sistemy.html">
+        <div><h3>Экономические системы и КПВ</h3><p>Традиционная, рыночная, плановая, смешанная системы. Ограниченность ресурсов. Кривая производственных возможностей.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-rynok-i-konkurenciya.html">
+        <div><h3>Рынок и конкуренция</h3><p>Типы рынков. Совершенная и несовершенная конкуренция. Монополия, олигополия. Защита конкуренции.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-rynok-truda.html">
+        <div><h3>Рынок труда и безработица</h3><p>Спрос и предложение на рынке труда. Зарплата. Виды безработицы. Профсоюзы.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-predpriyatie-i-izderzhki.html">
+        <div><h3>Предприятие и издержки</h3><p>Функции фирмы. Факторы производства. Издержки. Выручка и прибыль. Импортозамещение.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-predprinimatelstvo.html">
+        <div><h3>Предпринимательство и его формы</h3><p>Признаки и виды предпринимательства. ИП, ООО, АО, кооперативы, унитарные предприятия.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-fondovyi-rynok.html">
+        <div><h3>Фондовый рынок и ценные бумаги</h3><p>Акция, облигация, вексель, чек. Свойства и функции ценных бумаг.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-banki-i-inflyaciya.html">
+        <div><h3>Банки, инфляция и финансовые услуги</h3><p>Банковская система. ЦБ РФ. Монетарная политика. Инфляция. Вклады и кредиты.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-gosudarstvo-v-ekonomike.html">
+        <div><h3>Государство в экономике. Бюджет и налоги</h3><p>Экономические функции государства. Общественные блага. Бюджет. Налоги. Фискальная политика.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-makroekonomika.html">
+        <div><h3>Макроэкономика и мировая экономика</h3><p>ВВП и ВНП. Экономический рост и циклы. Мировая экономика. Международная торговля.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+    </ul>
+    </section>
+    <section class="catalog-group" id="block-3" style="--course-accent:#903d29" aria-labelledby="block-title-3">
+      <h2 id="block-title-3"><a href="social-relations.html">Социальные отношения</a></h2>
+      <ul class="topic-list">
+      <li class="topic"><a href="social-groups-stratification.html">
+        <div><h3>Социальные группы и стратификация</h3><p>Социальные общности и группы. Социальная стратификация. Неравенство. Структура российского общества.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-etnos-molodezh.html">
+        <div><h3>Этносы и молодёжь</h3><p>Этнические общности. Межнациональные отношения. Молодёжь как социальная группа. Молодёжная субкультура.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-status-semya.html">
+        <div><h3>Статусы, роли, мобильность и семья</h3><p>Социальный статус и роль. Социальная мобильность. Семья и брак. Функции и типы семьи.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-sotsializaciya-konflikt.html">
+        <div><h3>Социализация, нормы и конфликты</h3><p>Социализация. Социальные нормы и контроль. Девиантное поведение. Социальные конфликты.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+    </ul>
+    </section>
+    <section class="catalog-group" id="block-4" style="--course-accent:#672f3a" aria-labelledby="block-title-4">
+      <h2 id="block-title-4"><a href="social-politics.html">Политика</a></h2>
+      <ul class="topic-list">
+      <li class="topic"><a href="social-vlast-i-sistema.html">
+        <div><h3>Власть, политическая система и государство</h3><p>Политическая власть и её ресурсы. Признаки и функции государства. Суверенитет.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-forma-gosudarstva-i-rezhimy.html">
+        <div><h3>Форма государства и политические режимы</h3><p>Формы правления и устройства. Демократия, авторитаризм, тоталитаризм. Гражданское общество.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-gosudarstvo-rf.html">
+        <div><h3>Государственное устройство и власть в РФ</h3><p>Федерализм в РФ. Разделение властей. Президент, Правительство, Парламент. Нацбезопасность.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-polit-kultura-i-process.html">
+        <div><h3>Политическая культура и процесс</h3><p>Политическая культура, поведение, участие, абсентеизм. Политический процесс и его стадии.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-ideologii-i-partii.html">
+        <div><h3>Политическая идеология и партии</h3><p>Либерализм, консерватизм, социал-демократия, коммунизм. Признаки, функции и типы партий.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-izbiratelnoe-pravo.html">
+        <div><h3>Избирательная система и процесс</h3><p>Мажоритарная, пропорциональная, смешанная системы. Принципы, цензы и стадии выборов в РФ.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-liderstvo-i-elita.html">
+        <div><h3>Политическое лидерство и элита</h3><p>Типы лидерства по М. Веберу. Политическая элита: функции, типология и системы рекрутирования.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="social-smi-i-internet.html">
+        <div><h3>СМИ и интернет в политической коммуникации</h3><p>Функции СМИ. Свобода слова в разных режимах. Интернет, социальные сети и риски дезинформации.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+    </ul>
+    </section>
+    <section class="catalog-group" id="block-5" style="--course-accent:#142d3e" aria-labelledby="block-title-5">
+      <h2 id="block-title-5"><a href="social-law.html">Право</a></h2>
+      <ul class="topic-list">
+      <li class="topic"><a href="law-osnovy-i-istochniki.html">
+        <div><h3>Основы права, источники и система права</h3><p>Право как социальный институт. Источники права: обычай, прецедент, НПА. Система права и отрасли.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="law-pravootnosheniya-i-otvetstvennost.html">
+        <div><h3>Правоотношения и юридическая ответственность</h3><p>Правоотношения и их состав. Правомерное поведение и правонарушение. Виды юридической ответственности.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="law-konstituciya-i-prava.html">
+        <div><h3>Конституция и права человека</h3><p>Конституция РФ и основы конституционного строя. Гражданство. Права, свободы и обязанности граждан.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="law-otrasli-prava.html">
+        <div><h3>Гражданское, семейное и трудовое право</h3><p>Гражданская дееспособность. Брак и брачный договор. Трудовой договор и особенности труда несовершеннолетних.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="law-nalogi-i-obrazovanie.html">
+        <div><h3>Налоговое и образовательное право</h3><p>Налоги и налоговая система. Права и обязанности налогоплательщиков. Образовательное право.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="law-admin-eco.html">
+        <div><h3>Административное и экологическое право</h3><p>Административные правонарушения и наказания. Экологическое право и ответственность.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="law-ugolovnoe.html">
+        <div><h3>Уголовное право</h3><p>Преступления и наказания. Возраст уголовной ответственности. Особенности ответственности несовершеннолетних.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+      <li class="topic"><a href="law-processual.html">
+        <div><h3>Процессуальное право и правоохранительные органы</h3><p>Гражданский, арбитражный, административный, уголовный процесс. Правоохранительные органы РФ.</p></div>
+        <span class="topic-arrow" aria-hidden="true">→</span>
+      </a></li>
+    </ul>
+    </section>
+    <a class="back" href="#main">↑ К началу каталога</a>
+  </div>
+</main>
+<script defer src="social-catalog.js"></script>
+<footer class="site-footer"><div class="wrap"><a href="social-studies.html">К разделу «Обществознание»</a><span>Знание — основа величия</span></div></footer>
 </body>
 </html>
