@@ -1,0 +1,27 @@
+[hidden]{display:none!important}
+.practice-crumbs{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:1rem}
+.practice-crumbs a{color:inherit;text-underline-offset:.2em}
+.practice-content{max-width:1100px}
+.practice-jump{margin-bottom:1.5rem}
+.practice-filter:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:.75rem;align-items:end;padding:1rem;background:var(--cream);border:1px solid var(--line);border-radius:12px}
+.practice-filter label{display:grid;gap:.3rem;font-weight:650;font-size:.95rem;min-width:0}
+.practice-filter input,.practice-filter select,.practice-filter button{font:inherit;min-height:44px;width:100%;border:1px solid var(--line);border-radius:6px;padding:.5rem .65rem;background:var(--ivory,#fff);color:var(--ink,#16233a)}
+.practice-filter :focus-visible,.practice-card summary:focus-visible{outline:3px solid #947020;outline-offset:3px}
+.practice-filter button{cursor:pointer}
+#practice-count{grid-column:1/-1;margin:0;font-size:.9rem}
+.practice-notice{margin:1rem 0 2rem;max-width:74ch}
+.practice-block{margin:2.4rem 0;scroll-margin-top:2rem}
+.practice-block>h2{border-bottom:1px solid var(--line);padding-bottom:.6rem;font-size:clamp(1.7rem,4vw,2.4rem)}
+.practice-topic{margin:1.5rem 0 2.2rem}
+.practice-topic>h3{margin:0 0 .25rem;font-size:clamp(1.25rem,3vw,1.6rem)}
+.theory-return{display:inline-block;margin-bottom:.62rem;font-size:.9rem;text-underline-offset:.2em}
+.practice-card{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:1rem 1.15rem;margin:.75rem 0;overflow-wrap:anywhere;scroll-margin-top:1rem}
+.practice-card h4{margin:.25rem 0;font-size:1.15rem}.practice-card p{max-width:76ch}
+.practice-num{margin:0;text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:.8rem;color:#70432d}
+.practice-card summary{cursor:pointer;font-weight:680;min-height:44px;padding:.65rem .1rem;text-underline-offset:.2em;text-decoration:underline}
+.practice-answer{padding:.6rem .8rem;border-inline-start:3px solid #a87b46;background:var(--ivory,#fff);border-radius:0 6px 6px 0}
+.practice-answer>div>p:first-child{margin-top:0}
+.practice-card figure{margin:.75rem 0}
+.practice-card figcaption{font-size:.9rem}
+@media(max-width:700px){.practice-filter:not([hidden]){grid-template-columns:1fr 1fr}.practice-filter label:nth-child(3){grid-column:1/-1}}
+@media(max-width:420px){.practice-filter:not([hidden]){grid-template-columns:minmax(0,1fr)}.practice-card{padding:.8rem}}

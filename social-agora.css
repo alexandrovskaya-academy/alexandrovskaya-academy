@@ -202,3 +202,8 @@ h1 { margin: 0; font-size: clamp(2.4rem, 6.4vw, 6.35rem); font-weight: 500; lett
 @media (max-width: 520px) {
   .lesson-hero .wrap { padding-block: .9rem 1.4rem; }
 }
+
+/* Короткий пример рядом с правилом. */
+.article-content .inline-theory-example{padding:.75rem .95rem;border-inline-start:3px solid var(--course-accent,var(--gold));background:var(--cream);border-radius:0 6px 6px 0}
+.legacy-anchor{display:block;scroll-margin-top:6rem}
+.hero-copy .button + .button{margin-inline-start:.35rem}

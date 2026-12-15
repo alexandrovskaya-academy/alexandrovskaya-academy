@@ -206,3 +206,5 @@ a.subject-card:focus-visible { outline-offset: 3px; }
  html{scroll-behavior:auto}
  .home-page *,.home-page *:before,.home-page *:after{transition-duration:.01ms!important}
 }
+/* Вход в раздел практики с главной. */
+.practice-entry{text-decoration:none;color:inherit}.practice-entry:hover h3{text-decoration:underline;text-underline-offset:.2em}
