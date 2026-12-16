@@ -1,0 +1,18 @@
+.academy-russian {
+  --red-burgundy: #722e3d;
+  --red-paper: #fffaf1;
+  background: #fffaf1;
+}
+.academy-russian .red-layout { width: min(94%, 1260px); }
+.academy-russian.red-index .red-layout { display: block; width: auto; max-width: none; }
+.academy-russian.red-index .red-sidebar { display: none; }
+.academy-russian.red-index .red-layout main { min-width: 0; }
+.academy-russian.red-index :is(#red-topics,.stats-banner) { width: min(91%, 1200px); margin-inline: auto; }
+.academy-russian .red-hero { background: #f5e8d5; border-color: #e2cdb0; }
+.academy-russian .red-hero h1 { color: #36272a; font-family: var(--serif); }
+.academy-russian .article-content { overflow-wrap: anywhere; }
+.academy-russian .red-rule { background: #faeed7; border-color: #bc934d; }
+.academy-russian .red-rule h2 { color: #722e3d; }
+.academy-russian .example-box { background: #f6ecda; }
+.academy-russian .warning-box { background: #f4e4dc; }
+.academy-russian .article-content table { max-width: 100%; }
