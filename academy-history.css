@@ -7,7 +7,7 @@
 .academy-history-pro .pro-hero {
   min-height: clamp(240px, 30vw, 385px);
   padding-block: 0;
-  background: #faeedb url("images/academy/history-2.svg") no-repeat right center / auto 100%;
+  background: #faeedb url("images/academy-hd/history-2.webp") no-repeat right center / auto 100%;
 }
 .academy-history-pro .pro-hero::before {
   content: ""; position: absolute; inset: 0;
