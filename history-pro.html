@@ -1329,7 +1329,7 @@
 
 <script>
         const themePicker = document.getElementById('theme');
-        themePicker.addEventListener('change', () => {
+        themePicker?.addEventListener('change', () => {
             document.body.dataset.style = themePicker.value;
         });
         const STORAGE_KEY = 'history_pro_progress';
