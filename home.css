@@ -208,3 +208,10 @@ a.subject-card:focus-visible { outline-offset: 3px; }
 }
 /* Вход в раздел практики с главной. */
 .practice-entry{text-decoration:none;color:inherit}.practice-entry:hover h3{text-decoration:underline;text-underline-offset:.2em}
+
+@media (min-width: 900px) {
+  .subject-card[href="social-studies.html"] .subject-copy h3 {
+    white-space: nowrap;
+    font-size: clamp(.87rem, 1.33vw, 1.44rem);
+  }
+}
