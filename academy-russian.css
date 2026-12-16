@@ -16,3 +16,29 @@
 .academy-russian .example-box { background: #f6ecda; }
 .academy-russian .warning-box { background: #f4e4dc; }
 .academy-russian .article-content table { max-width: 100%; }
+
+/* Names have their own opaque, dark plaque; illustration colors do not affect contrast. */
+.academy-russian .block-card {
+  background: color-mix(in srgb, var(--accent) 56%, #171a24);
+}
+.academy-russian .block-card .block-copy h3 {
+  color: #fff;
+  font-weight: 650;
+  line-height: 1.16;
+}
+.academy-russian .block-card:focus-visible {
+  outline: 3px solid #722e3d;
+  outline-offset: 4px;
+}
+.academy-russian.red-section .red-layout main { min-width: 0; }
+.academy-russian.red-section .ru-section-hero { padding: clamp(1.25rem, 3.5vw, 2.4rem); }
+.academy-russian.red-section .ru-section-back { color: #722e3d; display: inline-block; margin-bottom: .85rem; text-underline-offset: .2em; }
+.academy-russian.red-section .ru-section-hero p { color: #5a4944; margin: .55rem 0 0; }
+.academy-russian.red-section .stats-banner { margin: 0 auto 1.35rem; box-sizing: border-box; }
+.academy-russian.red-section .stats-progress { min-width: min(250px, 100%); width: 100%; }
+.academy-russian.red-section .content-container { padding: 0 0 2rem; }
+.academy-russian.red-section .articles-list { padding: 0; }
+.academy-russian.red-section .article-card { gap: .75rem; background: #fffdf9; }
+.academy-russian.red-section .article-left { min-width: 0; }
+.academy-russian.red-section .article-title { overflow-wrap: anywhere; }
+.academy-russian.red-section .ru-topics-heading { color: #36272a; font-family: var(--serif); margin: 0 0 .85rem; }

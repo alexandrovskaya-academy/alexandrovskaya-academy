@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Орфография · Русский язык | Александровская Академия</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --text-muted: #666;
+            --accent: #2196F3;
+            --accent-dark: #1976D2;
+            --accent-light: #e3f2fd;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .rus-hero {
+            background: linear-gradient(135deg, #2196F3 0%, #00BCD4 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 40px;
+        }
+        .rus-hero h1 { margin: 0; font-size: 2.5em; }
+        .rus-hero p { margin-top: 10px; opacity: 0.95; font-size: 1.15em; max-width: 800px; margin-left: auto; margin-right: auto; }
+
+        .stats-banner {
+            max-width: 1000px;
+            margin: -30px auto 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        .stats-info { flex: 1; }
+        .stats-info h2 { margin: 0 0 5px 0; font-size: 1.5em; color: var(--text-color); }
+        .stats-info p { margin: 0; color: var(--text-muted); font-size: 0.95em; }
+        .stats-progress { flex: 2; min-width: 300px; }
+        .progress-bar-bg {
+            background: #e5e7eb;
+            border-radius: 10px;
+            height: 20px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            background: linear-gradient(90deg, var(--success) 0%, #34d399 100%);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85em;
+            min-width: 40px;
+        }
+        .stats-reset {
+            background: #fee2e2;
+            color: #991b1b;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background 0.2s;
+        }
+        .stats-reset:hover { background: #fecaca; }
+
+        .content-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        .block-accordion {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .block-header {
+            padding: 20px 25px;
+            font-size: 1.15em;
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+            background: #fafafa;
+        }
+        .block-header::-webkit-details-marker { display: none; }
+        .block-header:hover { background: var(--accent-light); }
+        .block-header::after {
+            content: '▼';
+            font-size: 0.9em;
+            color: var(--text-muted);
+            transition: transform 0.3s;
+        }
+        details[open] .block-header::after { transform: rotate(180deg); }
+
+        .block-title { flex: 1; }
+        .block-count {
+            color: var(--text-muted);
+            font-weight: normal;
+            margin-left: 8px;
+            font-size: 0.9em;
+        }
+        .block-progress {
+            background: var(--success-light);
+            color: var(--success);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 15px;
+        }
+
+        .articles-list {
+            padding: 15px;
+        }
+
+        .article-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            position: relative;
+        }
+        .article-card:hover {
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.15);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+        .article-card:last-child { margin-bottom: 0; }
+        .article-card.completed {
+            background: var(--success-light);
+            border-color: var(--success);
+        }
+        .article-card.completed .article-title {
+            color: var(--success);
+        }
+
+        .article-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+            pointer-events: none;
+        }
+
+        .custom-checkbox {
+            position: relative;
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            pointer-events: auto;
+        }
+        .custom-checkbox input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+        .checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .custom-checkbox:hover input ~ .checkmark {
+            border-color: var(--accent);
+        }
+        .custom-checkbox input:checked ~ .checkmark {
+            background: var(--success);
+            border-color: var(--success);
+        }
+        .checkmark:after {
+            content: '';
+            position: absolute;
+            display: none;
+            left: 7px;
+            top: 3px;
+            width: 6px;
+            height: 11px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        .custom-checkbox input:checked ~ .checkmark:after {
+            display: block;
+        }
+
+        .article-title {
+            font-size: 1.05em;
+            font-weight: 500;
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        .article-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95em;
+            white-space: nowrap;
+            transition: color 0.2s;
+            pointer-events: auto;
+        }
+        .article-link:hover { color: var(--accent-dark); }
+
+        @media (max-width: 768px) {
+            .rus-hero h1 { font-size: 1.8em; }
+            .article-card { flex-direction: column; align-items: flex-start; }
+            .article-link { align-self: flex-end; }
+            .stats-banner { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+<link rel="stylesheet" href="red-russian.css">
+<link rel="stylesheet" href="academy-course.css">
+<link rel="stylesheet" href="academy-russian.css?v=sections">
+<script defer src="russian-sections.js"></script>
+</head>
+<body class="academy-course academy-russian red-course red-section" data-subject="russian"><a class="red-skip" href="#red-main">К содержанию</a><header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="index.html"><img src="images/academy-emblem.svg" width="39" height="39" alt=""><span>Александровская академия</span></a>
+<nav aria-label="Основное меню"><a href="index.html#library">Библиотека</a><a href="russian.html">Русский язык</a></nav>
+</div></header><div class="red-layout"><aside class="red-sidebar"><nav aria-label="Разделы русского языка"><a href="russian-orfografiya.html" aria-current="page">Орфография</a><a href="russian-punktuatsiya.html">Пунктуация</a><a href="russian-rabota-s-tekstom.html">Работа с текстом</a><a href="russian-yazykovye-normy.html">Языковые нормы</a><a href="russian-sochinenie-ege.html">Сочинение</a><a href="russian-itogovoe-sochinenie.html">Итоговое сочинение</a></nav></aside><main id="red-main">
+<section class="red-hero ru-section-hero" aria-labelledby="course-title">
+  <div><a class="ru-section-back" href="russian.html#red-blocks">← Все блоки курса</a>
+  <h1 id="course-title">Орфография</h1><p>Задания №9–15</p></div>
+</section>
+<div class="stats-banner">
+        <div class="stats-info">
+            <h2>Прогресс в этом разделе</h2>
+            <p id="statsText">Изучено 0 из 7 тем</p>
+        </div>
+        <div class="stats-progress">
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="totalProgressBar" style="width: 0%;">0%</div>
+            </div>
+        </div>
+    </div>
+<section id="red-topics" class="content-container" aria-label="Темы раздела">
+<h2 class="ru-topics-heading">Задания и темы</h2>
+<div class="articles-list">
+                <div class="article-card" data-topic="russian_zadanie_9" data-url="russian-zadanie-9.html">
+                    <div class="article-left">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" aria-label="Отметить тему как изученную">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Задание 9. Правописание корней</h3>
+                    </div>
+                    <a href="russian-zadanie-9.html" class="article-link" aria-label="Задание 9. Правописание корней: читать">Читать →</a>
+                </div>
+
+                <div class="article-card" data-topic="russian_zadanie_10" data-url="russian-zadanie-10.html">
+                    <div class="article-left">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" aria-label="Отметить тему как изученную">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Задание 10. Приставки, И и Ы, разделительные Ъ и Ь</h3>
+                    </div>
+                    <a href="russian-zadanie-10.html" class="article-link" aria-label="Задание 10. Приставки, И и Ы, разделительные Ъ и Ь: читать">Читать →</a>
+                </div>
+
+                <div class="article-card" data-topic="russian_zadanie_11" data-url="russian-zadanie-11.html">
+                    <div class="article-left">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" aria-label="Отметить тему как изученную">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Задание 11. Правописание суффиксов</h3>
+                    </div>
+                    <a href="russian-zadanie-11.html" class="article-link" aria-label="Задание 11. Правописание суффиксов: читать">Читать →</a>
+                </div>
+
+                <div class="article-card" data-topic="russian_zadanie_12" data-url="russian-zadanie-12.html">
+                    <div class="article-left">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" aria-label="Отметить тему как изученную">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Задание 12. Окончания глаголов, суффиксы причастий и деепричастий</h3>
+                    </div>
+                    <a href="russian-zadanie-12.html" class="article-link" aria-label="Задание 12. Окончания глаголов, суффиксы причастий и деепричастий: читать">Читать →</a>
+                </div>
+
+                <div class="article-card" data-topic="russian_zadanie_13" data-url="russian-zadanie-13.html">
+                    <div class="article-left">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" aria-label="Отметить тему как изученную">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Задание 13. Правописание НЕ и НИ</h3>
+                    </div>
+                    <a href="russian-zadanie-13.html" class="article-link" aria-label="Задание 13. Правописание НЕ и НИ: читать">Читать →</a>
+                </div>
+
+                <div class="article-card" data-topic="russian_zadanie_14" data-url="russian-zadanie-14.html">
+                    <div class="article-left">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" aria-label="Отметить тему как изученную">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Задание 14. Слитное, дефисное, раздельное написание</h3>
+                    </div>
+                    <a href="russian-zadanie-14.html" class="article-link" aria-label="Задание 14. Слитное, дефисное, раздельное написание: читать">Читать →</a>
+                </div>
+
+                <div class="article-card" data-topic="russian_zadanie_15" data-url="russian-zadanie-15.html">
+                    <div class="article-left">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" aria-label="Отметить тему как изученную">
+                            <span class="checkmark"></span>
+                        </label>
+                        <h3 class="article-title">Задание 15. Правописание Н и НН</h3>
+                    </div>
+                    <a href="russian-zadanie-15.html" class="article-link" aria-label="Задание 15. Правописание Н и НН: читать">Читать →</a>
+                </div>
+            </div>
+</section></main></div>
+<footer>
+        <div class="container"><p>&copy; 2026 Александровская Академия. Все права защищены.</p></div>
+    </footer>
+</body>
+</html>
