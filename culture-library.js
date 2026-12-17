@@ -1,10 +1,9 @@
 'use strict';
 (async function () {
   const d=document, $=id=>d.getElementById(id), root=new URL(d.body.dataset.libraryRoot,location.href);
-  const search=$('search'),file=$('file'),era=$('era'),status=$('status'),grid=$('gallery'),pager=$('pager');
+  const file=$('file'),era=$('era'),status=$('status'),grid=$('gallery'),pager=$('pager');
   const prev=$('prev'),next=$('next'),pageDisplay=$('page'), clear=$('clear');
   const el=(tag,cls,value)=>{const x=d.createElement(tag);if(cls)x.className=cls;if(value)x.textContent=value;return x;};
-  const normalize=s=>s.toLocaleLowerCase('ru').replace(/ё/g,'е').trim();
   const url=new URL(location.href), n=30;
   let catalog, page=1;
   function figure(x) {
@@ -20,11 +19,10 @@
     fig.append(cap);return fig;
   }
   function render(jump=false) {
-    const terms=normalize(search.value).split(/\s+/).filter(Boolean);
-    const list=catalog.images.filter(x=>(!file.value||x.f===Number(file.value))&&(!era.value||x.e===era.value)&&terms.every(t=>normalize(x.t+' '+x.a+' '+x.c+' '+catalog.files[x.f-1]).includes(t)));
+    const list=catalog.images.filter(x=>(!file.value||x.f===Number(file.value))&&(!era.value||x.e===era.value));
     const pages=Math.max(1,Math.ceil(list.length/n));page=Math.max(1,Math.min(pages,page));
     const lo=(page-1)*n,hi=Math.min(page*n,list.length);
-    status.textContent=list.length?'Изображений: '+list.length+' из '+catalog.images.length+' · показаны '+(lo+1)+'–'+hi:'Совпадений нет. Измени поиск или сбрось фильтры.';
+    status.textContent=list.length?'Изображений: '+list.length+' из '+catalog.images.length+' · показаны '+(lo+1)+'–'+hi:'Совпадений нет. Измени или сбрось фильтры.';
     $('era-note').hidden=!era.value;
     const frag=d.createDocumentFragment();for(const x of list.slice(lo,hi))frag.append(figure(x));grid.replaceChildren(frag);
     pager.hidden=pages<2;prev.disabled=page<=1;next.disabled=page>=pages;pageDisplay.textContent='Страница '+page+' из '+pages;
@@ -37,8 +35,8 @@
     if([...era.options].some(o=>o.value===url.searchParams.get('era')))era.value=url.searchParams.get('era');
     if([...file.options].some(o=>o.value===url.searchParams.get('file')))file.value=url.searchParams.get('file');
     const changed=()=>{page=1;render();};
-    search.addEventListener('input',changed);file.addEventListener('change',changed);era.addEventListener('change',changed);
-    clear.addEventListener('click',()=>{search.value='';era.value='';file.value='';changed();search.focus();});
+    file.addEventListener('change',changed);era.addEventListener('change',changed);
+    clear.addEventListener('click',()=>{era.value='';file.value='';changed();file.focus();});
     prev.addEventListener('click',()=>{page--;render(true);});next.addEventListener('click',()=>{page++;render(true);});render();
   } catch(e) {status.textContent='Не удалось загрузить каталог. Обнови страницу или вернись к иллюстрациям в уроках.';}
 })();

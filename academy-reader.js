@@ -71,6 +71,7 @@ const academyReaderData =[{"s-person":["Человек и общество","soc
   let group = groups[groupId];
   const crumb = e('nav','reader-crumb');
   crumb.setAttribute('aria-label','Путь к теме');
+  if(gallery) crumb.append(link('history.html','История России'),e('span','reader-slash','/'));
   crumb.append(link(home,label));
   const sectionName = group?.[0] || q('.red-sidebar [aria-current]')?.textContent || (subject==='english'||subject==='math' ? legacyCrumb?.lastElementChild?.textContent : null);
   const sectionHref = subject==='culture' && group ? home+'#era-'+(Number(groupId.slice(home.length))+1) : group?.[1] || q('.red-sidebar [aria-current]')?.getAttribute('href') || legacyCrumb?.lastElementChild?.getAttribute('href');
@@ -107,8 +108,17 @@ const academyReaderData =[{"s-person":["Человек и общество","soc
     grid=e('div','');side=e('aside','');reading=head.parentElement;
     reading.before(grid);grid.append(side,reading);
     const menu=q('.base-eras,.volume-nav',reading) || sectionMenu([...reading.querySelectorAll('.era')]);
-    side.append(menu);
+    // Place the catalogue navigation below the illustrated introduction.
+    grid.classList.add('reader-grid','history-catalog-layout');
+    reading.classList.add('reader-main');
+    side.remove();side=null;
+    head.classList.add('history-catalog-hero');
+    const navigation = e('div','history-catalog-navigation');
+    const heading = e('h2','', 'Учебные материалы');
+    navigation.append(heading, menu);
+    head.after(navigation);
     if(!base)followSections(menu);
+    menu.classList.add('history-catalog-menu');
     for(const toc of reading.querySelectorAll('.gallery-toc'))toc.open=false;
     const painting=q('.gallery-painting',head);
     if(painting){head.append(painting);q('br',title)?.replaceWith(' ')}
