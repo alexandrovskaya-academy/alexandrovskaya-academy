@@ -288,7 +288,7 @@ const academyReaderData = [{"s-person":["Человек и общество","so
   }
   // Visual textbook components. Transform only explicit, structurally identifiable teaching material.
   // Move original DOM nodes, preserving inline markup, links, descriptions and full source wording.
-  if (!catalog && reading && ['history-first-knyazya.html','social-fondovyi-rynok.html','lessons/topic-7.html'].includes(file)) {
+  if (!catalog && reading) {
     page.classList.add('reader-study');
     const roots=[...reading.querySelectorAll('.theory-content,.rule-overview')];
     if(reading.matches('.theory-content')) roots.unshift(reading);
@@ -311,7 +311,8 @@ const academyReaderData = [{"s-person":["Человек и общество","so
     }
     function tableFromRows(container,rows,labels){
       const table=e('table','study-data-table');
-      const heading=container.previousElementSibling;
+      let heading=container.previousElementSibling;
+      while(heading&&!heading.matches('h2,h3,h4'))heading=heading.previousElementSibling;
       const name=heading?.matches('h2,h3,h4')?heading.textContent.trim():'Классификация';
       table.setAttribute('aria-label',name);
       const thead=table.createTHead(), header=thead.insertRow();
@@ -394,8 +395,9 @@ const academyReaderData = [{"s-person":["Человек и общество","so
     }
     for(const block of [...reading.querySelectorAll('.highlight-box,.schema,.study-grid')]){
       if(!inTheory(block)||block.matches('ul,ol')||block.id||block.querySelector('a,button,input,figure,table'))continue;
+      if([...block.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;
       const rows=labelledRows([...block.children]);
-      if(rows&&[...block.children].every(x=>x.matches('p,div')))tableFromRows(block,rows,tableLabels(block.previousElementSibling?.textContent));
+      if(rows&&[...block.children].every(x=>x.matches('p,div')))tableFromRows(block,rows,tableLabels(rows.map(x=>x.lead.textContent).join(' ')));
     }
     for(const dl of reading.querySelectorAll('.chronology dl')){
       if(!inTheory(dl))continue;
@@ -404,6 +406,12 @@ const academyReaderData = [{"s-person":["Человек и общество","so
     }
     for(const node of reading.querySelectorAll('p')){
       if(inTheory(node)&&node.firstElementChild?.matches('strong,b')&&/^Даты правления\s*:/i.test(node.firstElementChild.textContent))node.classList.add('study-reign');
+    }
+    for(const node of reading.querySelectorAll('p')){
+      if(!inTheory(node)||node.closest('details,.study-callout,.academy-note')||node.matches('.definition,.academy-formula'))continue;
+      if(subject==='math' && /^(Корень уравнения|Процент|Дробь|Пропорция|Функция|Среднее арифметическое|Вероятность|Периметр|Площадь|Объём|Модуль числа)\s*[—–]/i.test(node.textContent.trim())){
+        node.classList.add('definition');
+      }
     }
     const sets=[
       ['.definition','definition',''],
@@ -414,6 +422,7 @@ const academyReaderData = [{"s-person":["Человек и общество","so
       ['.source-box,blockquote','source',''],
       ['.chronology,.event-box','chronology',''],
       ['.highlight-box','note',''],
+      ['.reading-provenance','source',''],
       ['.academy-note:not(.academy-note--example):not(.academy-note--warning),.study-note,.schema-item,.root-card,.device-card','note','']
     ];
     for(const [selector,kind,label] of sets)for(const node of reading.querySelectorAll(selector)){
@@ -467,6 +476,17 @@ const academyReaderData = [{"s-person":["Человек и общество","so
         const notes=e('p','study-flow-detail','Вычитаем 5 из обеих частей, затем делим обе части на 3.');
         formula.after(notes);
       }
+      const discriminant=[...reading.querySelectorAll('p')].find(x=>x.textContent.includes('D < 0, действительных корней нет')&&x.textContent.includes('D = 0')&&x.textContent.includes('D > 0'));
+      if(discriminant){
+        const table=e('table','study-data-table study-comparison');table.setAttribute('aria-label','Число корней квадратного уравнения');
+        const head=table.createTHead().insertRow();
+        for(const t of ['Дискриминант','Действительные корни']){const c=e('th','',t);c.scope='col';head.append(c);}
+        const body=table.createTBody();
+        for(const row of [['D < 0','Нет'],['D = 0','Один: −b/(2a)'],['D > 0','Два: (−b ± √D)/(2a)']]){
+          const tr=body.insertRow();row.forEach((t,i)=>{const c=e(i?'td':'th','',t);if(!i)c.scope='row';tr.append(c);});
+        }
+        discriminant.after(table);
+      }
     }
     if(file==='english-7.html'){
       const para=[...reading.querySelectorAll('p')].find(x=>x.textContent.startsWith('Present Simple описывает привычку'));
@@ -475,7 +495,7 @@ const academyReaderData = [{"s-person":["Человек и общество","so
         const head=table.createTHead().insertRow();
         for(const t of ['Время','Употребление','Пример']){const c=e('th','',t);c.scope='col';head.append(c);}
         const body=table.createTBody();
-        for(const row of [['Present Simple','Привычка, факт, расписание','The pool closes at nine.'],['Present Continuous','Действие в процессе, временная ситуация','They are repairing the pool this week.']]){
+        for(const row of [['Present Simple','Привычка, факт, расписание','The pool closes at nine. — Бассейн закрывается в девять.'],['Present Continuous','Действие в процессе, временная ситуация','They are repairing the pool this week. — На этой неделе они ремонтируют бассейн.']]){
           const tr=body.insertRow();row.forEach((t,i)=>{const c=e(i?'td':'th','',t);if(!i)c.scope='row';tr.append(c);});
         }
         para.after(table);

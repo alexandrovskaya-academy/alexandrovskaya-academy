@@ -550,3 +550,28 @@ body.reader-v3.reader-study.base-dark,body.reader-v3.reader-study.catalog-dark,b
 .reader-v3.reader-study .reader-main .theory-content :is(.schema-item,.rule-card,.root-card,.device-card) {border-top:3px solid var(--study-strong);border-inline-start:1px solid var(--study-line)}
 .reader-v3.reader-study[data-theory-subject="math"] .reader-main .theory-content var {font-size:1.04em;color:var(--study-strong);font-weight:600}
 .reader-v3.reader-study .reader-main .theory-content :is(.date,.history-date,.term,.history-term) {font-weight:700;color:var(--study-strong)}
+
+/* Existing source witnesses and authored diagrams retain their content and disclosure. */
+.reader-v3.reader-study .reader-main .theory-content .witnesses {margin:1rem 0}
+.reader-v3.reader-study .reader-main .theory-content details.witness {
+  border:1px solid var(--study-line);border-radius:4px;background:var(--study-light);
+  padding:.55rem .8rem;margin:.5rem 0
+}
+.reader-v3.reader-study .reader-main .theory-content details.witness > summary {
+  color:var(--study-strong);font-weight:700;cursor:pointer
+}
+.reader-v3.reader-study .reader-main .theory-content details.witness[open] > summary {margin-bottom:.55rem}
+.reader-v3.reader-study .reader-main .theory-content .scheme {
+  margin:1.05rem 0;padding:.8rem;border:1px solid var(--study-line);background:var(--study-light);border-radius:5px
+}
+.reader-v3.reader-study .reader-main .theory-content .scheme .pair {
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.45rem
+}
+.reader-v3.reader-study .reader-main .theory-content .scheme .pair > :not(.arrow) {
+  background:var(--study-tint);color:var(--study-strong);border:1px solid var(--study-line);padding:.45rem .65rem;border-radius:4px
+}
+.reader-v3.reader-study .reader-main .theory-content .scheme .arrow {font-weight:700;color:var(--study-strong);font-size:1.35em}
+@media(max-width:49rem){
+  .reader-v3.reader-study .reader-main .theory-content .scheme .pair {flex-direction:column;align-items:stretch}
+  .reader-v3.reader-study .reader-main .theory-content .scheme .pair > .arrow {align-self:center;transform:rotate(90deg)}
+}
