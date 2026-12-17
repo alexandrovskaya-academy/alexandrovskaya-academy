@@ -105,13 +105,12 @@ const academyReaderData =[{"s-person":["Человек и общество","soc
       if(key.startsWith(home))menu.append(link(subject==='culture' ? home+'#era-'+(Number(key.slice(home.length))+1) : url,name));
     }
   } else if (gallery) {
-    grid=e('div','');side=e('aside','');reading=head.parentElement;
-    reading.before(grid);grid.append(side,reading);
-    const menu=q('.base-eras,.volume-nav',reading) || sectionMenu([...reading.querySelectorAll('.era')]);
-    // Place the catalogue navigation below the illustrated introduction.
-    grid.classList.add('reader-grid','history-catalog-layout');
+    reading=head.parentElement;
+    const catalogue=e('div','history-catalog-layout');
+    reading.before(catalogue);
+    catalogue.append(reading);
     reading.classList.add('reader-main');
-    side.remove();side=null;
+    const menu=q('.base-eras,.volume-nav',reading) || sectionMenu([...reading.querySelectorAll('.era')]);
     head.classList.add('history-catalog-hero');
     const navigation = e('div','history-catalog-navigation');
     const heading = e('h2','', 'Учебные материалы');

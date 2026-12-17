@@ -418,7 +418,7 @@ body.reader-v3 .site-header nav [hidden] {display:none}
 .reader-v3.reader-study[data-theory-subject="russian"] {--theory-accent:#8c263c}
 .reader-v3.reader-study.academy-history-base-lesson {--theory-accent:#21466c}
 .reader-v3.reader-study.academy-history-reading {--theory-accent:#87243c}
-.reader-v3.reader-study .reader-main .theory-content {font-size:clamp(1.09rem,1.65vw,1.21rem);line-height:1.55}
+.reader-v3.reader-study .reader-main .theory-content {font-size:1.225rem;line-height:1.65}
 .reader-v3.reader-study .reader-main .theory-content p {margin-block:.6em .85em}
 .reader-v3.reader-study .reader-main .theory-content h2 {margin-block:1.16em .4em}
 .reader-v3.reader-study .reader-main .theory-content h3 {margin-block:1.03em .38em}
@@ -444,7 +444,7 @@ body.reader-v3 .site-header nav [hidden] {display:none}
 .reader-v3.reader-study .reader-main .theory-content .reader-table tbody:last-child tr:last-child > * {border-bottom:0}
 .reader-v3.reader-study .reader-main .theory-content .reader-table thead th,
 .reader-v3.reader-study .reader-main .theory-content .reader-table tr:first-child > th:not([scope="row"]) {
-  background:var(--study-strong);color:var(--study-on-strong);font-weight:700;text-align:left;
+  background:var(--study-tint);color:var(--theory-ink);font-weight:700;text-align:left;
 }
 .reader-v3.reader-study .reader-main .theory-content .reader-table :is(thead th,tr:first-child > th:not([scope="row"])) :is(a,strong,b,span) {color:inherit}
 .reader-v3.reader-study .reader-main .theory-content .reader-table tbody th[scope="row"] {
@@ -461,7 +461,7 @@ body.reader-v3 .site-header nav [hidden] {display:none}
   border-radius:3px 5px 5px 3px;padding:.7rem 1rem;margin:1rem 0;box-shadow:none;
 }
 .reader-v3.reader-study .reader-main .theory-content .study-callout.study-definition {--box-bg:var(--study-tint)}
-.reader-v3.reader-study .reader-main .theory-content .study-callout.study-rule {--box-bg:var(--study-tint);border-top:1px solid var(--study-line);border-right:1px solid var(--study-line);border-bottom:1px solid var(--study-line)}
+.reader-v3.reader-study .reader-main .theory-content .study-callout.study-rule {--box-bg:var(--study-tint);border-inline-start-color:var(--study-strong)}
 .reader-v3.reader-study .reader-main .theory-content .study-callout.study-warning {--box-color:var(--study-warning);--box-bg:var(--study-warning-bg)}
 .reader-v3.reader-study .reader-main .theory-content .study-callout.study-example {--box-color:var(--study-example);--box-bg:var(--study-example-bg)}
 .reader-v3.reader-study .reader-main .theory-content .study-callout.study-source {--box-color:var(--study-source);--box-bg:var(--study-source-bg);font-style:italic}
@@ -588,6 +588,8 @@ body.reader-v3.reader-study.base-dark,body.reader-v3.reader-study.catalog-dark,b
 .reader-v3.reader-study .reader-main .theory-content .study-date-row dt {justify-self:start}
 @media(max-width:49rem){
   .reader-v3.reader-study .reader-main .theory-content .study-date-row {grid-template-columns:1fr}
+}
+
 /* History shares the warm paper and gilded borders of the History landing page. */
 body.reader-v3:is([data-theory-subject="history"],[data-theory-subject="culture"]):not(.base-dark) {
   --theory-bg:#fcf7ed;
@@ -625,10 +627,11 @@ body.reader-v3.base-dark {--history-cover:#243541}
   object-position:50% 35%;
 }
 
-body.reader-v3 .reader-grid.history-catalog-layout {
+body.reader-v3 .history-catalog-layout {
   display:block;
   width:100%;
   padding:0 0 3rem;
+  min-width:0;
 }
 .reader-v3 .history-catalog-layout > .reader-main {
   width:min(100%,var(--reader-max));
@@ -812,4 +815,33 @@ body.reader-v3.academy-theory-page.academy-history-pro .history-catalog-layout .
 }
 @media (max-width:44rem) {
   body.reader-v3 .history-catalog-layout .reader-main .history-catalog-hero::after {content:none}
+}
+
+/* Lesson pages use the reading grid. Catalogues have their own full-width flow. */
+.reader-v3.reader-study .reader-main .theory-header h1 {
+  font-size:clamp(2.5rem,3.3vw,2.75rem);
+  line-height:1.12;
+  margin-block:0 .4em;
+}
+.reader-v3.reader-study .reader-main .theory-content .study-callout {
+  border-inline-start-width:4px;
+  box-shadow:none;
+}
+.reader-v3.reader-study .reader-main .theory-content :is(.study-callout.study-takeaway,.study-callout.study-rule) {
+  border-block:0;
+  border-inline-end:0;
+}
+body.reader-v3.reader-study.academy-history-base-lesson {--study-strong:#21466c}
+body.reader-v3.reader-study.academy-history-reading {--study-strong:#87243c}
+body.reader-v3.reader-study:is(.academy-history-base-lesson,.academy-history-reading) .reader-main .theory-content :is(.study-source,.study-chronology) {
+  --box-color:var(--history-gold);
+  --box-bg:var(--theory-wash);
+}
+.reader-v3.reader-study .reader-main .theory-content :is(.study-flow,.scheme) {min-width:0}
+.reader-v3.reader-study .reader-main .theory-content :is(.historical-image,.theory-figure,.reader-table) {
+  max-width:100%;
+}
+@media (max-width:49rem) {
+  .reader-v3.reader-study .reader-main .theory-header h1 {font-size:clamp(1.8rem,7.6vw,2.3rem)}
+  .reader-v3.reader-study .reader-main .theory-content {font-size:1.125rem}
 }
