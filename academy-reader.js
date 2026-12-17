@@ -286,6 +286,209 @@ const academyReaderData = [{"s-person":["Человек и общество","so
     image.addEventListener('error',unavailable,{once:true});
     if(image.complete && !image.naturalWidth)unavailable();
   }
+  // Visual textbook components. Transform only explicit, structurally identifiable teaching material.
+  // Move original DOM nodes, preserving inline markup, links, descriptions and full source wording.
+  if (!catalog && reading && ['history-first-knyazya.html','social-fondovyi-rynok.html','lessons/topic-7.html'].includes(file)) {
+    page.classList.add('reader-study');
+    const roots=[...reading.querySelectorAll('.theory-content,.rule-overview')];
+    if(reading.matches('.theory-content')) roots.unshift(reading);
+    const inTheory=node=>roots.some(root=>root.contains(node));
+    const safeText=node=>!node.matches('[id],[role],[aria-label],[data-progress]') &&
+      !node.querySelector('input,button,select,textarea,details,figure,table,ul,ol,[id],[data-progress]');
+    function labelledRows(nodes) {
+      if(nodes.length<2 || nodes.length>24) return null;
+      const rows=nodes.map(node=>{
+        const lead=node.firstElementChild;
+        if(!safeText(node)||!lead?.matches('strong,b,.term,.history-term')||
+          !safeText(lead)||lead.textContent.trim().length>100) return null;
+        for(let initial=lead.previousSibling;initial;initial=initial.previousSibling)if(initial.textContent.trim())return null;
+        let remainder='';
+        for(let child=lead.nextSibling;child;child=child.nextSibling)remainder+=child.textContent;
+        if(!remainder.trim() || !(/[:–—]\s*$/.test(lead.textContent)||/^\s*[:–—]/.test(remainder)))return null;
+        return {node,lead};
+      });
+      return rows.every(Boolean)?rows:null;
+    }
+    function tableFromRows(container,rows,labels){
+      const table=e('table','study-data-table');
+      const heading=container.previousElementSibling;
+      const name=heading?.matches('h2,h3,h4')?heading.textContent.trim():'Классификация';
+      table.setAttribute('aria-label',name);
+      const thead=table.createTHead(), header=thead.insertRow();
+      for(const label of labels){const cell=e('th','',label);cell.scope='col';header.append(cell);}
+      const tbody=table.createTBody();
+      for(const {node,lead} of rows){
+        const tr=tbody.insertRow(), key=e('th','study-row-label'), value=tr.insertCell();
+        key.scope='row';tr.prepend(key);
+        // Keep the entire label and remainder, including any hyperlinks and emphasis.
+        for(const child of [...node.childNodes]){
+          if(child===lead)key.append(child);
+          else value.append(child);
+        }
+      }
+      container.replaceWith(table);
+      return table;
+    }
+    function tableLabels(heading=''){
+      if(/участник/i.test(heading))return ['Участник','Характеристика'];
+      if(/свойств/i.test(heading))return ['Свойство','Характеристика'];
+      if(/функци/i.test(heading))return ['Функция','Содержание'];
+      if(/причин|предпосыл/i.test(heading))return ['Предпосылка','Содержание'];
+      if(/вид|тип|классификац/i.test(heading))return ['Вид / критерий','Характеристика'];
+      return ['Понятие / признак','Пояснение'];
+    }
+    function labelBox(node,kind,label){
+      node.classList.add('study-callout','study-'+kind);
+      if(label && !node.firstElementChild?.matches('h2,h3,h4,.study-callout-label')){
+        const tag=e('span','study-callout-label',label);
+        node.prepend(tag);
+      }
+    }
+    function timeList(list){
+      const items=[...list.children];
+      if(items.length<2||!items.every(item=>{
+        const date=item.firstElementChild;
+        return item.matches('li')&&date?.matches('.date,.history-date')&&
+          !date.previousSibling?.textContent.trim()&&date.textContent.trim().length<=48;
+      }))return false;
+      list.classList.add('study-timeline');
+      for(const item of items)item.firstElementChild.classList.add('study-date');
+      return true;
+    }
+    function timelineBox(before,items,heading){
+      const box=e('section','study-callout study-chronology');
+      box.append(e('h3','study-callout-label',heading));
+      const dl=e('dl','study-date-list');
+      for(const [date,description] of items){
+        const row=e('div','study-date-row');row.append(e('dt','',date),e('dd','',description));dl.append(row);
+      }
+      box.append(dl);before.before(box);return box;
+    }
+    function flow(before,nodes,heading,detail){
+      const box=e('section','study-flow-box');
+      const h=e('h3','study-callout-label',heading);box.append(h);
+      const line=e('div','study-flow');
+      for(const [i,name] of nodes.entries()){
+        if(i){const arrow=e('span','study-arrow','→');arrow.setAttribute('aria-hidden','true');line.append(arrow);}
+        line.append(e('span','study-flow-node',name));
+      }
+      box.append(line);
+      if(detail)box.append(e('p','study-flow-detail',detail));
+      before.before(box);return box;
+    }
+    // Existing lists: dates remain chronological lists; paired labels become real semantic tables.
+    // Avoid converting numbered procedures, nested lists, or interactive material.
+    for(const list of [...reading.querySelectorAll('ul,ol')]){
+      if(list.matches('[start],[reversed]')||list.querySelector(':scope > li[value]'))continue;
+      if(!inTheory(list)||list.closest('nav,aside.reader-side,details,.reader-menu,.reader-inline-toc,.study-data-table')||!safeText(list.cloneNode(false)))continue;
+      if(subject==='history'&&timeList(list))continue;
+      const heading=list.previousElementSibling?.textContent.trim()||'';
+      if(/алгоритм|порядок действий|пошагов|как решить|шаги|последовательност/i.test(heading)){
+        if(list.tagName==='OL')list.classList.add('study-steps');
+        continue;
+      }
+      const explicit=list.matches('.study-grid,.study-list')||/участник|свойств|признак|функци|вид|тип|различ|классификац|предпосыл|причин/i.test(heading);
+      if(!explicit && subject!=='social' && subject!=='english' && subject!=='history')continue;
+      const rows=labelledRows([...list.children].filter(x=>x.matches('li')));
+      if(rows&&rows.length===list.children.length)tableFromRows(list,rows,tableLabels(heading));
+    }
+    for(const block of [...reading.querySelectorAll('.highlight-box,.schema,.study-grid')]){
+      if(!inTheory(block)||block.matches('ul,ol')||block.id||block.querySelector('a,button,input,figure,table'))continue;
+      const rows=labelledRows([...block.children]);
+      if(rows&&[...block.children].every(x=>x.matches('p,div')))tableFromRows(block,rows,tableLabels(block.previousElementSibling?.textContent));
+    }
+    for(const dl of reading.querySelectorAll('.chronology dl')){
+      if(!inTheory(dl))continue;
+      dl.classList.add('study-date-list');
+      for(const row of dl.children)if(row.querySelector('dt')&&row.querySelector('dd'))row.classList.add('study-date-row');
+    }
+    for(const node of reading.querySelectorAll('p')){
+      if(inTheory(node)&&node.firstElementChild?.matches('strong,b')&&/^Даты правления\s*:/i.test(node.firstElementChild.textContent))node.classList.add('study-reign');
+    }
+    const sets=[
+      ['.definition','definition',''],
+      ['.red-rule,.rule-card,.academy-note--rule','rule','Правило'],
+      ['.academy-note--example,.example-box,.context-example,.red-example,.inline-theory-example','example',''],
+      ['.warning-box,.academy-note--warning,.error-box,.mistake-box','warning','Типичная ошибка'],
+      ['.takeaway,.success-box','takeaway','Важно запомнить'],
+      ['.source-box,blockquote','source',''],
+      ['.chronology,.event-box','chronology',''],
+      ['.highlight-box','note',''],
+      ['.academy-note:not(.academy-note--example):not(.academy-note--warning),.study-note,.schema-item,.root-card,.device-card','note','']
+    ];
+    for(const [selector,kind,label] of sets)for(const node of reading.querySelectorAll(selector)){
+      if(inTheory(node)&&!node.classList.contains('study-callout'))labelBox(node,kind,label);
+    }
+    for(const formula of reading.querySelectorAll('.academy-formula')){
+      if(!inTheory(formula)||!formula.textContent.includes('→')||formula.querySelector('a,button,math,svg,[id]'))continue;
+      const pieces=formula.textContent.split('→').map(x=>x.trim());
+      if(pieces.length<2||pieces.length>8||pieces.some(x=>!x))continue;
+      // Preserve original variable markup by using ranges, not a reconstruction from plain text.
+      const orig=[...formula.childNodes];const groups=[[]];
+      for(const node of orig){
+        if(node.nodeType===3&&node.textContent.includes('→')){
+          const chunks=node.textContent.split('→');
+          for(const [i,chunk] of chunks.entries()){if(i)groups.push([]);if(chunk)groups.at(-1).push(document.createTextNode(chunk));}
+        }else groups.at(-1).push(node);
+      }
+      if(groups.length!==pieces.length)continue;
+      formula.replaceChildren();formula.classList.add('study-formula-flow');
+      groups.forEach((nodes,i)=>{
+        if(i)formula.append(e('span','study-arrow','→'));
+        const part=e('span','study-formula-node');part.append(...nodes);formula.append(part);
+      });
+    }
+    // Carefully chosen exemplars, explicitly derived from the existing lesson wording.
+    if(file==='social-fondovyi-rynok.html'){
+      const comparison=reading.querySelector('.inline-theory-example');
+      if(comparison&&comparison.textContent.includes('кредитором, а не совладельцем')){
+        const table=e('table','study-data-table study-comparison');
+        table.setAttribute('aria-label','Акция и облигация: сравнение');
+        const head=table.createTHead().insertRow();
+        for(const t of ['Ценная бумага','Вид','Положение инвестора']){const c=e('th','',t);c.scope='col';head.append(c);}
+        const body=table.createTBody();
+        for(const row of [['Акция','Долевая','Участник капитала компании'],['Облигация','Долговая','Кредитор компании']]){
+          const tr=body.insertRow();row.forEach((t,i)=>{const c=e(i?'td':'th','',t);if(!i)c.scope='row';tr.append(c);});
+        }
+        comparison.before(table);comparison.classList.remove('study-example');labelBox(comparison,'takeaway','Важно различать');
+      }
+    }
+    if(file==='history-first-knyazya.html'||file==='lessons/topic-7.html'){
+      const heading=[...reading.querySelectorAll('h2')].find(x=>/Олег Вещий|Два центра и династия/i.test(x.textContent));
+      const anchor=heading?.nextElementSibling;
+      if(anchor&&reading.textContent.includes('882')&&reading.textContent.includes('Киев')){
+        timelineBox(anchor,[['862','Призвание варягов'],['882','Утверждение Олега в Киеве']],'Хронология');
+        flow(anchor,['Новгород','Киев'],'Связь северного и южного центров','882 г. — летописная дата.');
+      }
+    }
+    if(file==='math-3.html'){
+      const formula=reading.querySelector('.study-formula-flow');
+      if(formula&&formula.textContent.replace(/\s/g,'')==='3x+5=20→3x=15→x=5'){
+        const notes=e('p','study-flow-detail','Вычитаем 5 из обеих частей, затем делим обе части на 3.');
+        formula.after(notes);
+      }
+    }
+    if(file==='english-7.html'){
+      const para=[...reading.querySelectorAll('p')].find(x=>x.textContent.startsWith('Present Simple описывает привычку'));
+      if(para){
+        const table=e('table','study-data-table study-comparison');table.setAttribute('aria-label','Present Simple и Present Continuous');
+        const head=table.createTHead().insertRow();
+        for(const t of ['Время','Употребление','Пример']){const c=e('th','',t);c.scope='col';head.append(c);}
+        const body=table.createTBody();
+        for(const row of [['Present Simple','Привычка, факт, расписание','The pool closes at nine.'],['Present Continuous','Действие в процессе, временная ситуация','They are repairing the pool this week.']]){
+          const tr=body.insertRow();row.forEach((t,i)=>{const c=e(i?'td':'th','',t);if(!i)c.scope='row';tr.append(c);});
+        }
+        para.after(table);
+      }
+    }
+    if(file==='russian-zadanie-11.html'){
+      const rule=[...reading.querySelectorAll('li')].find(x=>x.textContent.includes('выпадает ли гласная')&&x.textContent.includes('замочка'));
+      if(rule){
+        const anchor=rule.parentElement;
+        flow(anchor,['Измени форму слова','Проверь гласную','Выбери -ек- или -ик-'],'Суффиксы существительных','замочек — замочка; ключик — ключика.');
+      }
+    }
+  }
   // Keep the original table semantics and scroll only the wide region.
   q('.rule-overview')?.classList.add('theory-content');
   for(const table of page.querySelectorAll('.theory-content table')){
