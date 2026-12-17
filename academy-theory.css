@@ -955,3 +955,133 @@ body.reader-v3.reader-study-reference.academy-history-reading .theory-content .s
   --box-color:var(--study-strong);
   --box-bg:var(--theory-wash);
 }
+
+/* The visual blocks support the adjacent prose; the approved covers and catalogs are unchanged. */
+.reader-v3.reader-study {
+  --visual-border:color-mix(in srgb,var(--study-strong) 35%,var(--theory-rule));
+  --visual-band:color-mix(in srgb,var(--study-strong) 9%,var(--theory-paper));
+  --visual-key:color-mix(in srgb,var(--study-strong) 16%,var(--theory-paper));
+}
+.reader-v3.reader-study .reader-main .theory-content .reader-table:has(.study-visual-table) {
+  border-color:var(--visual-border);
+  overflow:auto;
+}
+.reader-v3.reader-study .reader-main .theory-content .study-visual-table caption {
+  caption-side:top;
+  padding:.55rem .75rem;
+  background:var(--visual-band);
+  color:var(--study-strong);
+  border-block-end:1px solid var(--visual-border);
+  text-align:start;
+  font:700 1rem/1.35 var(--theory-serif);
+}
+.reader-v3.reader-study .reader-main .theory-content .reader-table table.study-visual-table > thead > tr > th[scope="col"] {
+  color:var(--study-on-strong);
+  background:var(--study-strong);
+}
+.reader-v3.reader-study .reader-main .theory-content .reader-table .study-visual-table tbody th {
+  width:29%;
+  background:var(--visual-key);
+}
+.reader-v3.reader-study .reader-main .theory-content .reader-table .study-visual-table :is(th,td) {
+  overflow-wrap:break-word;
+  hyphens:auto;
+  border-color:var(--visual-border);
+}
+.reader-v3.reader-study .reader-main .theory-content .study-visual-flow {
+  padding:.65rem .8rem;
+  border:1px solid var(--visual-border);
+  border-radius:4px;
+  background:var(--theory-paper);
+}
+.reader-v3.reader-study .reader-main .theory-content .study-visual-flow .study-flow-node {
+  background:var(--visual-band);
+  overflow-wrap:anywhere;
+  font-size:.93em;
+  font-weight:600;
+}
+.reader-v3.reader-study .reader-main .theory-content .study-visual-flow .study-flow {
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:minmax(0,1fr);
+  align-items:stretch;
+  gap:.35rem;
+}
+.reader-v3.reader-study .reader-main .theory-content .study-visual-flow .study-arrow {
+  display:grid;
+  place-items:center;
+  font-size:1.2em;
+}
+.reader-v3.reader-study .reader-main .theory-content .study-visual-flow[data-steps="2"] .study-flow {
+  grid-template-columns:minmax(0,1fr) 1.65rem minmax(0,1fr);
+}
+.reader-v3.reader-study .reader-main .theory-content .study-visual-flow[data-steps="3"] .study-flow {
+  grid-template-columns:minmax(0,1fr) 1.55rem minmax(0,1fr) 1.55rem minmax(0,1fr);
+}
+.reader-v3.reader-study .reader-main .theory-content .study-visual-flow[data-steps="4"] .study-flow {
+  grid-template-columns:minmax(0,1fr) 1.4rem minmax(0,1fr) 1.4rem minmax(0,1fr) 1.4rem minmax(0,1fr);
+}
+.reader-v3.reader-study .reader-main .theory-content .study-visual-flow[data-steps="5"] .study-flow,
+.reader-v3.reader-study .reader-main .theory-content .study-visual-flow[data-steps="6"] .study-flow,
+.reader-v3.reader-study .reader-main .theory-content .study-visual-flow[data-steps="7"] .study-flow {
+  display:flex;
+  align-items:center;
+}
+body.reader-v3.reader-study .reader-main .theory-content .study-visual-timeline {
+  --box-color:var(--study-strong);
+  --box-bg:var(--visual-band);
+}
+.reader-v3.reader-study .reader-main .theory-content .study-visual-timeline .study-date-row {
+  border-color:var(--visual-border);
+}
+@media(min-width:50rem) {
+  .reader-v3.reader-study .reader-main .theory-content .study-visual-flow .study-flow-node {
+    display:grid;
+    place-items:center;
+    padding:.5rem;
+  }
+}
+@media(max-width:49rem) {
+  .reader-v3.reader-study .reader-main .theory-content .study-visual-flow[data-steps] .study-flow {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .reader-v3.reader-study .reader-main .theory-content .study-visual-flow .study-flow-node {padding:.43rem .62rem}
+  .reader-v3.reader-study .reader-main .theory-content .study-visual-flow .study-arrow {line-height:.75}
+  .reader-v3.reader-study .reader-main .theory-content .reader-table .study-visual-table :is(th,td) {padding:.42rem .46rem}
+  .reader-v3.reader-study .reader-main .theory-content .reader-table .study-visual-table tbody th {width:33%}
+  .reader-v3.reader-study .reader-main .theory-content .study-visual-table[data-columns="4"] {min-width:31rem}
+}
+
+/* The history exemplar keeps an unbroken panorama and a dated junction. */
+.reader-v3.reader-study-reference .reader-main .reader-cover.reader-cover-panorama {
+  max-width:none;
+  width:100%;
+}
+.reader-v3.reader-study-reference.academy-history-reading .reader-main .theory-content .study-chronology > .study-callout-label {
+  color:var(--study-strong);
+}
+.reader-v3.reader-study-reference .reader-main .theory-content .study-history-route .study-flow {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(2.4rem,9vw,5.75rem) minmax(0,1fr);
+  gap:0;
+  align-items:center;
+  max-width:32rem;
+  margin:1.55rem auto .5rem;
+}
+.reader-v3.reader-study-reference .reader-main .theory-content .study-history-route .study-arrow[data-date] {
+  position:relative;
+  transform:none;
+  text-align:center;
+}
+.reader-v3.reader-study-reference .reader-main .theory-content .study-history-route .study-arrow[data-date]::before {
+  content:attr(data-date);
+  position:absolute;
+  inset:auto 0 90%;
+  font:700 .75rem/1.1 var(--theory-serif);
+}
+.reader-v3.reader-study-reference .reader-main .theory-content .study-history-route .study-flow-node {
+  font-weight:600;
+  padding:.48rem .3rem;
+}
