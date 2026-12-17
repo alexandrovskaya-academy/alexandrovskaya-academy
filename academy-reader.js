@@ -8,6 +8,10 @@ const academyReaderData =[{"s-person":["Человек и общество","soc
   const root = new URL('./', src);
   const local = href => new URL(href, root).href;
   const file = decodeURIComponent(location.pathname.slice(root.pathname.length));
+  const lessonNames = {
+    'lessons/topic-7.html':'Первые русские князья',
+    'social-fondovyi-rynok.html':'Фондовый рынок'
+  };
   const q = (selector, el = page) => el?.querySelector(selector);
   const e = (tag, cls, label) => {
     const node = document.createElement(tag);
@@ -91,6 +95,20 @@ const academyReaderData =[{"s-person":["Человек и общество","soc
     bar.append(brand,nav);masthead.append(bar);page.prepend(masthead);
   }
   masthead.after(crumb);
+  if (lessonNames[file]) {
+    const originalTitle = title.textContent;
+    title.textContent = lessonNames[file];
+    page.classList.add('reader-study-reference');
+    const metadata=e('details','study-lesson-metadata');
+    metadata.append(e('summary','','Сведения о параграфе'),e('p','',originalTitle));
+    if(file==='lessons/topic-7.html'){
+      metadata.append(...head.querySelectorAll('.tag,.course-mapping'));
+    }
+    const paragraph=q('.theory-content');
+    paragraph?.append(metadata);
+    const back=q('.back',head);
+    if(back&&[...crumb.querySelectorAll('a')].some(item=>item.href===back.href))back.hidden=true;
+  }
 
   // The page stays functional without JavaScript; keep original nodes and handlers when arranging them.
   let grid, side, reading, originalToc;
@@ -187,7 +205,7 @@ const academyReaderData =[{"s-person":["Человек и общество","soc
       menu.append(e('div','reader-side-title',label),link(subject==='culture' ? sectionHref : group[1],group[0]));
       let currentLink;
       for(const [href,caption] of group[2]){
-        const a=link(href,caption); menu.append(a);
+        const a=link(href,lessonNames[href] || caption); menu.append(a);
         if(href===file){a.setAttribute('aria-current','page');currentLink=a;}
       }
       if (!currentLink && !catalog) {
@@ -218,7 +236,9 @@ const academyReaderData =[{"s-person":["Человек и общество","soc
 
   if(!catalog && reading && head) {
     if(subject==='social' || subject==='english' || subject==='math' || isPro) {
-      let art = artwork[file];
+      let art = file==='lessons/topic-7.html'
+        ? ['images/academy-hd/history-1.webp','Художественная реконструкция']
+        : artwork[file];
       const name=legacyCrumb?.lastElementChild?.getAttribute('href')?.split('#group-')?.[1];
       if (subject==='english' || subject==='math') {
         const options=subject==='english' ? ['english-1.webp','english-2.webp','english-4.webp','english-5.webp','english-6.webp'] : ['math-1.webp','math-2.webp','math-3.webp','math-4.webp','math-5.webp'];
@@ -231,10 +251,13 @@ const academyReaderData =[{"s-person":["Человек и общество","soc
         const figure=e('figure','reader-cover'+(isPro?' reader-cover-archive':''));
         const img=e('img');img.src=local(art[0]);img.alt='';img.decoding='async';figure.append(img);
         if(art[1])figure.append(e('figcaption','',art[1]));
+        if(file==='lessons/topic-7.html')figure.classList.add('reader-cover-panorama');
         const opening=subject==='social' && article?.firstElementChild?.matches('h2') ? article.firstElementChild.nextElementSibling : null;
         if(opening?.matches('.definition')){
           const double=e('div','reader-opening');
-          opening.before(double);double.append(figure,opening);
+          if(file==='social-fondovyi-rynok.html')article.firstElementChild.before(double);
+          else opening.before(double);
+          double.append(figure,opening);
         } else head.after(figure);
       }
     }
@@ -304,18 +327,19 @@ const academyReaderData =[{"s-person":["Человек и общество","soc
     const inTheory=node=>roots.some(root=>root.contains(node));
     const safeText=node=>!node.matches('[id],[role],[aria-label],[data-progress]') &&
       !node.querySelector('input,button,select,textarea,details,figure,table,ul,ol,[id],[data-progress]');
+    function labelledRow(node) {
+      const lead=node.firstElementChild;
+      if(!safeText(node)||!lead?.matches('strong,b,.term,.history-term')||
+        !safeText(lead)||lead.textContent.trim().length>100) return null;
+      for(let initial=lead.previousSibling;initial;initial=initial.previousSibling)if(initial.textContent.trim())return null;
+      let remainder='';
+      for(let child=lead.nextSibling;child;child=child.nextSibling)remainder+=child.textContent;
+      if(!remainder.trim() || !(/[:–—]\s*$/.test(lead.textContent)||/^\s*[:–—]/.test(remainder)))return null;
+      return {node,lead};
+    }
     function labelledRows(nodes) {
       if(nodes.length<2 || nodes.length>24) return null;
-      const rows=nodes.map(node=>{
-        const lead=node.firstElementChild;
-        if(!safeText(node)||!lead?.matches('strong,b,.term,.history-term')||
-          !safeText(lead)||lead.textContent.trim().length>100) return null;
-        for(let initial=lead.previousSibling;initial;initial=initial.previousSibling)if(initial.textContent.trim())return null;
-        let remainder='';
-        for(let child=lead.nextSibling;child;child=child.nextSibling)remainder+=child.textContent;
-        if(!remainder.trim() || !(/[:–—]\s*$/.test(lead.textContent)||/^\s*[:–—]/.test(remainder)))return null;
-        return {node,lead};
-      });
+      const rows=nodes.map(labelledRow);
       return rows.every(Boolean)?rows:null;
     }
     function tableFromRows(container,rows,labels){
@@ -354,15 +378,45 @@ const academyReaderData =[{"s-person":["Человек и общество","soc
         node.prepend(tag);
       }
     }
+    function summaryTable(before,name,labels,rows){
+      const table=e('table','study-data-table study-comparison');
+      table.setAttribute('aria-label',name);
+      const header=table.createTHead().insertRow();
+      for(const label of labels){
+        const cell=e('th','',label);
+        cell.scope='col';
+        header.append(cell);
+      }
+      const body=table.createTBody();
+      for(const [label,...values] of rows){
+        const row=body.insertRow();
+        const key=e('th','',label);
+        key.scope='row';
+        row.append(key,...values.map(value=>e('td','',value)));
+      }
+      before.before(table);
+      return table;
+    }
     function timeList(list){
       const items=[...list.children];
       if(items.length<2||!items.every(item=>{
         const date=item.firstElementChild;
         return item.matches('li')&&date?.matches('.date,.history-date')&&
-          !date.previousSibling?.textContent.trim()&&date.textContent.trim().length<=48;
+          [...item.childNodes].slice(0,[...item.childNodes].indexOf(date))
+            .every(node=>node.nodeType===3&&/^\s*(?:В\s*)?$/i.test(node.textContent))&&
+          date.textContent.trim().length<=48;
       }))return false;
       list.classList.add('study-timeline');
-      for(const item of items)item.firstElementChild.classList.add('study-date');
+      for(const item of items){
+        const date=item.firstElementChild;
+        date.classList.add('study-date');
+        const prefix=[];
+        while(item.firstChild!==date)prefix.push(item.removeChild(item.firstChild));
+        date.prepend(...prefix);
+        const description=e('span','study-timeline-text');
+        while(date.nextSibling)description.append(date.nextSibling);
+        item.append(description);
+      }
       return true;
     }
     function timelineBox(before,items,heading){
@@ -394,13 +448,41 @@ const academyReaderData =[{"s-person":["Человек и общество","soc
       if(subject==='history'&&timeList(list))continue;
       const heading=list.previousElementSibling?.textContent.trim()||'';
       if(/алгоритм|порядок действий|пошагов|как решить|шаги|последовательност/i.test(heading)){
-        if(list.tagName==='OL')list.classList.add('study-steps');
+        if(list.tagName==='OL'){
+          list.classList.add('study-steps');
+          const steps=[...list.children];
+          if(steps.length>=2&&steps.length<=4&&steps.every(step=>safeText(step)&&step.textContent.trim().length<=135)){
+            list.classList.add('study-steps-diagram');
+          }
+        }
         continue;
       }
       const explicit=list.matches('.study-grid,.study-list')||/участник|свойств|признак|функци|вид|тип|различ|классификац|предпосыл|причин/i.test(heading);
       if(!explicit && subject!=='social' && subject!=='english' && subject!=='history')continue;
       const rows=labelledRows([...list.children].filter(x=>x.matches('li')));
       if(rows&&rows.length===list.children.length)tableFromRows(list,rows,tableLabels(heading));
+    }
+    // Consecutive labelled paragraphs are another common way older lessons encode comparisons.
+    for(const parent of new Set(roots.flatMap(root=>[root,...root.querySelectorAll('section')]))){
+      if(parent.closest('details,.study-callout,.highlight-box'))continue;
+      let group=[];
+      function flush(){
+        const rows=labelledRows(group);
+        if(rows){
+          const first=group[0];
+          const heading=first.previousElementSibling?.textContent.trim() || '';
+          const container=e('div','');
+          first.before(container);
+          container.append(...group);
+          tableFromRows(container,rows,tableLabels(heading));
+        }
+        group=[];
+      }
+      for(const child of [...parent.children]){
+        if(child.matches('p:not([class]),p.study-pair')&&labelledRow(child))group.push(child);
+        else flush();
+      }
+      flush();
     }
     for(const block of [...reading.querySelectorAll('.highlight-box,.schema,.study-grid')]){
       if(!inTheory(block)||block.matches('ul,ol')||block.id||block.querySelector('a,button,input,figure,table'))continue;
@@ -459,24 +541,51 @@ const academyReaderData =[{"s-person":["Человек и общество","soc
     // Carefully chosen exemplars, explicitly derived from the existing lesson wording.
     if(file==='social-fondovyi-rynok.html'){
       const comparison=reading.querySelector('.inline-theory-example');
-      if(comparison&&comparison.textContent.includes('кредитором, а не совладельцем')){
-        const table=e('table','study-data-table study-comparison');
-        table.setAttribute('aria-label','Акция и облигация: сравнение');
-        const head=table.createTHead().insertRow();
-        for(const t of ['Ценная бумага','Вид','Положение инвестора']){const c=e('th','',t);c.scope='col';head.append(c);}
-        const body=table.createTBody();
-        for(const row of [['Акция','Долевая','Участник капитала компании'],['Облигация','Долговая','Кредитор компании']]){
-          const tr=body.insertRow();row.forEach((t,i)=>{const c=e(i?'td':'th','',t);if(!i)c.scope='row';tr.append(c);});
-        }
-        comparison.before(table);comparison.classList.remove('study-example');labelBox(comparison,'takeaway','Важно различать');
+      const nextSection=reading.querySelector('#security');
+      if(comparison&&nextSection){
+        const intro=reading.querySelector('#market');
+        intro?.after(e('p','','Через выпуск ценных бумаг эмитенты привлекают капитал, а инвесторы могут вложить средства и получить доход.'));
+        summaryTable(nextSection,'Акция и облигация: сравнение',['Ценная бумага','Характеристика'],[
+          ['Акция','Долевая бумага. Даёт право на долю в капитале компании.'],
+          ['Облигация','Долговая бумага. Закрепляет обязательство эмитента вернуть номинальную стоимость в срок и выплатить купоны.']
+        ]);
+        const takeaways=e('section','study-callout study-takeaway');
+        takeaways.append(e('h3','study-callout-label','Важно различать'));
+        const bookmark=reading.querySelector('#exam');
+        if(bookmark)takeaways.append(bookmark);
+        comparison.classList.remove('study-callout','study-example');
+        takeaways.append(comparison);
+        nextSection.before(takeaways);
       }
     }
-    if(file==='history-first-knyazya.html'||file==='lessons/topic-7.html'){
-      const heading=[...reading.querySelectorAll('h2')].find(x=>/Олег Вещий|Два центра и династия/i.test(x.textContent));
-      const anchor=heading?.nextElementSibling;
-      if(anchor&&reading.textContent.includes('882')&&reading.textContent.includes('Киев')){
-        timelineBox(anchor,[['862','Призвание варягов'],['882','Утверждение Олега в Киеве']],'Хронология');
-        flow(anchor,['Новгород','Киев'],'Связь северного и южного центров','882 г. — летописная дата.');
+    if(file==='lessons/topic-7.html'){
+      const first=reading.querySelector('#section-1');
+      const second=reading.querySelector('#section-2');
+      const third=reading.querySelector('#section-3');
+      const fourth=reading.querySelector('#section-4');
+      const witnesses=second?.querySelector('.witnesses');
+      const firstHeading=first?.querySelector('h2');
+      if(firstHeading){
+        firstHeading.before(e('h2','study-source-heading','Источники и летописная традиция'),
+          e('p','','Сведения о первых русских князьях сохранились в летописях. Даты и рассказы о походах сопоставляют с договорами и другими источниками.'));
+        timelineBox(firstHeading,[['862','Призвание варягов'],['882','Утверждение Олега в Киеве']],'Летописная хронология');
+        flow(firstHeading,['Новгород','Киев'],'Связь северного и южного центров','882 г. — летописная дата.');
+      }
+      if(witnesses){
+        summaryTable(witnesses,'Походы и договоры с Византией',['Год','Событие'],[
+          ['911','Договор с Византией устанавливает порядок отношений и разбора споров.'],
+          ['941','Поход Игоря на Константинополь.'],
+          ['944','Договор Игоря с Византией.']
+        ]);
+        flow(witnesses,['Объезд земель','Сбор дани','Вывоз товаров на внешние рынки'],'Как работало полюдье');
+      }
+      if(third&&fourth)flow(fourth,['Повторный сбор дани','Гибель Игоря','Упорядочение сбора при Ольге'],'От полюдья к новым правилам сбора дани');
+    }
+    if(file==='history-first-knyazya.html'){
+      const heading=[...reading.querySelectorAll('h2')].find(x=>x.textContent.trim()==='Олег Вещий');
+      if(heading){
+        timelineBox(heading,[['862','Призвание варягов'],['882','Захват Киева Олегом и перенос столицы']],'Летописная хронология');
+        flow(heading,['Новгород','Киев'],'Связь северного и южного центров','882 г. — летописная дата.');
       }
     }
     if(file==='math-3.html'){

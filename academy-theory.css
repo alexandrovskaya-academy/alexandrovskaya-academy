@@ -845,3 +845,113 @@ body.reader-v3.reader-study:is(.academy-history-base-lesson,.academy-history-rea
   .reader-v3.reader-study .reader-main .theory-header h1 {font-size:clamp(1.8rem,7.6vw,2.3rem)}
   .reader-v3.reader-study .reader-main .theory-content {font-size:1.125rem}
 }
+
+/* The approved chapter spread pairs a restrained contents column with the illustrated text. */
+.reader-v3.reader-study .reader-main .theory-header .study-original-title {
+  color:var(--theory-muted);
+  font-size:.94rem;
+  margin:.25rem 0 .65rem;
+}
+.reader-v3.reader-study .reader-main .reader-cover.reader-cover-panorama img {
+  width:100%;
+  max-height:16rem;
+  aspect-ratio:3.05;
+  object-fit:cover;
+  object-position:50% 46%;
+}
+.reader-v3.reader-study .reader-main .reader-cover.reader-cover-panorama figcaption {
+  margin-top:.3rem;
+  text-align:start;
+}
+.reader-v3.reader-study .reader-main .reader-opening {
+  grid-template-columns:minmax(0, .95fr) minmax(0, 1fr);
+  gap:1.15rem;
+}
+.reader-v3.reader-study .reader-main .reader-opening .reader-cover img {
+  max-height:14rem;
+  aspect-ratio:1.6;
+}
+.reader-v3.reader-study .reader-main .reader-opening .study-definition {margin:0}
+.reader-v3.reader-study .reader-main .theory-content .study-callout .inline-theory-example {
+  margin:0;
+  padding:0;
+  border:0;
+  background:none;
+  box-shadow:none;
+}
+.reader-v3.reader-study .reader-main .theory-content .study-comparison :is(th,td) {
+  padding:.52rem .7rem;
+}
+.reader-v3.reader-study .reader-main .theory-content .study-chronology {
+  background:var(--box-bg,var(--theory-wash));
+  border-inline-start-color:var(--box-color,var(--study-strong));
+}
+.reader-v3.reader-study.academy-history-reading .reader-main .theory-content .study-flow-node {
+  background:var(--study-light);
+  border-color:var(--study-line);
+}
+.reader-v3.reader-study .reader-main .theory-content .study-timeline > li {
+  display:grid;
+  grid-template-columns:minmax(5rem,9rem) minmax(0,1fr);
+  align-items:baseline;
+  gap:.55rem;
+}
+.reader-v3.reader-study .reader-main .theory-content .study-timeline > li .study-date {justify-self:start}
+@media(min-width:50rem) {
+  .reader-v3.reader-study .reader-main .theory-content .study-steps-diagram {
+    display:flex;
+    align-items:stretch;
+    gap:1.4rem;
+    padding:0;
+    margin-top:1.35rem;
+  }
+  .reader-v3.reader-study .reader-main .theory-content .study-steps-diagram > li {
+    flex:1 1 0;
+    min-width:0;
+    border:1px solid var(--study-line);
+    border-radius:.3rem;
+    padding:1.05rem .65rem .6rem;
+    text-align:center;
+  }
+  .reader-v3.reader-study .reader-main .theory-content .study-steps-diagram > li::before {
+    inset:-.8rem auto auto 50%;
+    transform:translateX(-50%);
+  }
+  .reader-v3.reader-study .reader-main .theory-content .study-steps-diagram > li:not(:last-child)::after {
+    content:"→";
+    position:absolute;
+    inset:50% -1.32rem auto auto;
+    transform:translateY(-50%);
+    color:var(--study-strong);
+  }
+}
+@media(max-width:43rem) {
+  .reader-v3.reader-study .reader-main .reader-opening {grid-template-columns:minmax(0,1fr);gap:.65rem}
+  .reader-v3.reader-study .reader-main .reader-opening .reader-cover img {max-height:12rem;aspect-ratio:2}
+  .reader-v3.reader-study .reader-main .theory-content .study-timeline > li {
+    grid-template-columns:minmax(0,1fr);
+    gap:.15rem;
+  }
+}
+.reader-v3.reader-study-reference .reader-main .theory-header {border:0;margin-bottom:.75rem}
+.reader-v3.reader-study-reference .reader-main :is(.theory-content,.chapter) > h2 {
+  margin-block:.85em .3em;
+}
+.reader-v3.reader-study-reference .reader-main .theory-content .study-source-heading {margin-top:.45em}
+.reader-v3.reader-study-reference .reader-main .study-lesson-metadata {
+  margin:1.2rem 0 .4rem;
+  color:var(--theory-muted);
+  font-size:.94rem;
+}
+.reader-v3.reader-study-reference .reader-main .theory-header .back[hidden] {display:none}
+body.reader-v3.reader-study-reference.academy-history-reading {
+  --theory-accent:#7d2032;
+  --theory-wash:#f5e5e0;
+}
+body.reader-v3.reader-study-reference.academy-history-reading .reader-side .reader-menu a[aria-current] {
+  border-inline-start-color:var(--study-strong);
+}
+body.reader-v3.reader-study-reference.academy-history-reading .theory-content .study-chronology {
+  --box-color:var(--study-strong);
+  --box-bg:var(--theory-wash);
+}
