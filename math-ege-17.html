@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>№17. Уравнения и проверка корней | Александровская академия</title><link rel="stylesheet" href="academy-course.css"><link rel="stylesheet" href="academy-theory.css?v=visual-20261217-3"><script defer src="academy-reader.js?v=math-ege-27"></script>
+<link rel="stylesheet" href="math-ege.css?v=1"></head>
+<body class="academy-course academy-theory-page math-ege-lesson" data-subject="math" data-theory-subject="math"><a class="skip" href="#main">К содержанию</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="index.html"><img src="images/academy-emblem.svg" width="39" height="39" alt=""><span>Александровская академия</span></a>
+<nav aria-label="Основное меню"><a href="index.html#library">Библиотека</a><a href="math.html">Математика</a><a href="math-exam.html#task-map">Задания ЕГЭ</a></nav>
+</div></header>
+<main id="main">
+<nav class="wrap academy-crumbs" aria-label="Хлебные крошки"><a href="math.html">Математика</a><span aria-hidden="true">›</span><a href="math-algebra.html" data-course-group="2">Алгебра</a></nav>
+<div class="wrap lesson-layout academy-reader"><aside class="lesson-aside"><nav class="toc" aria-label="Задания раздела"><h2>Алгебра</h2><a href="math-algebra.html#ege-tasks">К разделу</a><a href="math-exam.html#task-map">Карта №1–21</a><a href="math-ege-04.html" aria-label="№4. Подстановка в формулу"><span>№4</span><span class="math-tab-title">. Подстановка в формулу</span></a><a href="math-ege-16.html" aria-label="№16. Степени, корни и выражения"><span>№16</span><span class="math-tab-title">. Степени, корни и выражения</span></a><a href="math-ege-17.html" aria-current="page" aria-label="№17. Уравнения и проверка корней"><span>№17</span><span class="math-tab-title">. Уравнения и проверка корней</span></a><a href="math-ege-18.html" aria-label="№18. Сравнение чисел и неравенства"><span>№18</span><span class="math-tab-title">. Сравнение чисел и неравенства</span></a></nav></aside><div class="reading">
+<header class="theory-header"><h1>№17. Уравнения и проверка корней</h1></header><article class="article-content theory-content math-theory-article">
+<div class="math-route-card"><p><strong>Что проверяют:</strong> Выбрать способ решения, учесть ограничения и отобрать нужный корень.</p></div>
+<h2>Корень, ОДЗ и равносильность</h2>
+<p><strong>Уравнение</strong> — равенство с неизвестным. <strong>Корень</strong> — такое значение неизвестного, при котором обе части определены и равны. <strong>ОДЗ</strong> (область допустимых значений) — все значения, при которых исходные выражения имеют смысл.</p>
+<table><caption>Что проверять до и после преобразований</caption><thead><tr><th scope="col">Что видишь</th><th scope="col">Условие и действие</th></tr></thead><tbody>
+<tr><td>Дробь</td><td>Знаменатель не равен нулю. После умножения на общий знаменатель не возвращай исключённые значения.</td></tr>
+<tr><td>Квадратный корень</td><td>Подкоренное выражение неотрицательно. В равенстве √f(x) = g(x) правая часть тоже неотрицательна.</td></tr>
+<tr><td>Логарифм</td><td>Аргумент строго положителен; основание положительно и не равно 1.</td></tr>
+<tr><td>Деление на выражение с x</td><td>Отдельно проверь случай, когда делитель равен нулю, иначе можно потерять корень.</td></tr>
+<tr><td>Возведение в квадрат</td><td>Может добавить посторонний корень, потому что противоположные числа дают одинаковые квадраты. Проверь исходное равенство.</td></tr>
+</tbody></table>
+<h2>Выбери метод по виду уравнения</h2>
+<table><caption>Пять семейств уравнений</caption><thead><tr><th scope="col">Вид</th><th scope="col">Основной ход</th><th scope="col">Короткий пример</th></tr></thead><tbody>
+<tr><td>Линейное, квадратное и дробно-рациональное</td><td>Собери подобные; разложи квадратный трёхчлен на множители или найди дискриминант; дроби устрани на ОДЗ.</td><td>(x² − 9)/(x − 3) = 0. Кандидаты −3 и 3; 3 запрещено. Ответ: −3.</td></tr>
+<tr><td>Иррациональное</td><td>Оставь корень с одной стороны, учти знак другой стороны и возведи в квадрат.</td><td>√(2x + 1) = 5 ⇒ 2x + 1 = 25 ⇒ x = 12; проверка: √25 = 5.</td></tr>
+<tr><td>Показательное</td><td>Приведи обе части к одному основанию. Если a &gt; 0 и a ≠ 1, из a<sup>u</sup> = a<sup>v</sup> следует u = v.</td><td>3<sup>2x − 1</sup> = 27 = 3³ ⇒ x = 2.</td></tr>
+<tr><td>Логарифмическое</td><td>Перейди к степени: log<sub>a</sub>b = c ⇔ b = a<sup>c</sup> при допустимых a и b. Равные логарифмы с одним основанием имеют равные аргументы.</td><td>log<sub>2</sub>(x − 1) = 3 ⇒ x − 1 = 8 ⇒ x = 9.</td></tr>
+<tr><td>Тригонометрическое</td><td>Найди углы на единичной окружности; добавь периоды или отфильтруй углы по заданному отрезку.</td><td>На [0; 180°] уравнение cos x = 1/2 имеет корень 60°.</td></tr>
+</tbody></table>
+<p>Для ax² + bx + c = 0 при a ≠ 0 вычисли D = b² − 4ac. Если D &lt; 0, действительных корней нет; если D = 0, корень −b/(2a); если D &gt; 0, корни (−b ± √D)/(2a). Если получилось произведение, равное нулю, хотя бы один множитель равен нулю.</p>
+<p>Для тригонометрических уравнений в радианах: если sin α = b, семейства решений sin x = b имеют вид x = α + 2πk или x = π − α + 2πk; если cos α = b, решения cos x = b имеют вид x = ±α + 2πk. Для tg x = b возьми угол α с tg α = b и прибавляй πk; тангенс не определён там, где cos x = 0. Здесь k — любое целое. В градусах 2π соответствует 360°, π — 180°. Синус и косинус по модулю не превышают 1.</p>
+<h2>Порядок решения</h2>
+<ol class="math-steps"><li>Отметь ограничения ОДЗ.</li><li>Выбери метод по виду уравнения и найди кандидатов.</li><li>Проверь кандидатов в исходной записи. Для логарифмов проверяй каждый исходный аргумент, даже если формула логарифмов объединила их.</li><li>Выполни последнее требование: запиши единственный, больший, меньший или корень из указанного промежутка.</li></ol>
+<div class="academy-note academy-note--example"><h3>Посторонний корень после возведения в квадрат</h3><p>Решим √(x + 1) = x − 1. Нужно x ≥ 1: не только x + 1 ≥ 0, но и x − 1 ≥ 0. После возведения в квадрат x + 1 = x² − 2x + 1, значит x(x − 3) = 0. Кандидаты 0 и 3. Ноль не подходит: правая часть равна −1. При x = 3 получаем √4 = 2. <strong>Ответ: 3.</strong></p></div>
+<div class="academy-note academy-note--example"><h3>Разность логарифмов</h3><p>Решим log<sub>3</sub>(x + 2) − log<sub>3</sub>2 = log<sub>3</sub>4. При x &gt; −2 объединяем левую часть: log<sub>3</sub>((x + 2)/2) = log<sub>3</sub>4. Поэтому (x + 2)/2 = 4, x = 6. Ограничение соблюдено. <strong>Ответ: 6.</strong></p></div>
+<div class="academy-note academy-note--warning"><h3>Не теряй второй корень</h3><p>При x² = 16 кандидаты −4 и 4. При √16 получается только 4. Если задание просит больший корень, в бланк идёт 4, а не оба числа.</p></div><section id="systems"><h2>Система и совокупность: «и» или «или»</h2>
+<table><caption>Как собирать решения</caption><thead><tr><th scope="col">Запись</th><th scope="col">Что должно выполниться</th></tr></thead><tbody>
+<tr><th scope="row">Система</th><td>Все условия сразу. Для одной переменной берём пересечение решений; для двух — пары, которые подходят обоим уравнениям.</td></tr>
+<tr><th scope="row">Совокупность</th><td>Хватит хотя бы одного условия. Берём объединение решений.</td></tr>
+</tbody></table>
+<section class="academy-note academy-note--example"><h3>Разбор методом подстановки</h3><p>Если <var>x + y = 8</var> и <var>x − y = 2</var>, выразим <var>y = 8 − x</var>. Подставим: <var>x − (8 − x) = 2</var>, значит <var>x = 5</var>, <var>y = 3</var>. Пара (5; 3) выполняет оба условия. Можно быстрее сложить уравнения: <var>2x = 10</var>.</p></section></section>
+<p><small>Проверяемое умение сверено со <a href="https://fipi.ru/ege/demoversii-specifikacii-kodifikatory">спецификацией ФИПИ-2027</a>. Числа и сюжеты в разобранных примерах могут отличаться от экзаменационных.</small></p></article><nav class="nav-buttons" aria-label="Переход между номерами"><a class="nav-button" href="math-ege-16.html">← №16</a><a class="nav-button" href="math-exam.html#task-map">Все номера</a><a class="nav-button" href="math-ege-18.html">№18 →</a></nav></div></div>
+</main><footer class="site-footer"><div class="wrap"><a href="index.html#library">К библиотеке Академии</a><span>Знание — основа величия</span></div></footer>
+</body></html>
