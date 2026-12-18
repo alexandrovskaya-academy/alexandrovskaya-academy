@@ -1,0 +1,25 @@
+/* Theory panels for the History BASE course only. */
+.reader-v3 .theory-content .hbase-expansion { --hb-ink:#482c30; --hb-gold:#915a2c; --hb-line:#d8bfa2; --hb-paper:#f8eedc; }
+.reader-v3 .theory-content .hbase-expansion > section { margin-block:1.75rem; }
+.reader-v3 .theory-content .hbase-expansion table caption { background:#eee2ce; color:var(--hb-ink); padding:.65rem .8rem; text-align:left; font-weight:700; font-size:1.05rem; }
+.reader-v3 .theory-content .hbase-expansion table :is(td,th) { overflow-wrap:anywhere; }
+.reader-v3 .theory-content .hbase-expansion table tbody th { color:var(--hb-ink); font-weight:750; }
+.reader-v3 .theory-content .hbase-expansion ol.hbase-flow { counter-reset:hbase; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr)); gap:.55rem; margin:1.1rem 0 1.4rem; padding:0; list-style:none; }
+.reader-v3 .theory-content .hbase-expansion ol.hbase-flow > li { counter-increment:hbase; position:relative; margin:0; min-width:0; padding:.7rem .75rem .7rem 2.45rem; color:var(--hb-ink); background:var(--hb-paper); border:1px solid var(--hb-line); border-radius:.45rem; overflow-wrap:anywhere; }
+.reader-v3 .theory-content .hbase-expansion ol.hbase-flow > li::before { content:counter(hbase); position:absolute; inset:.66rem auto auto .63rem; background:var(--hb-gold); color:white; width:1.38rem; height:1.38rem; border-radius:50%; display:grid; place-items:center; font:700 .82rem/1 system-ui,sans-serif; }
+.reader-v3 .theory-content .hbase-expansion .hbase-sources { color:#5d4944; font-size:.9rem; }
+.reader-v3 .theory-content .hbase-expansion :is([id],h2,h3) { scroll-margin-block-start:5rem; }
+@media(max-width:560px) {
+  .reader-v3.academy-theory-page .theory-content .hbase-expansion .reader-table { display:block; min-width:0; width:100%; overflow-wrap:anywhere; }
+  .reader-v3.academy-theory-page .theory-content .hbase-expansion table caption { display:block; }
+  .reader-v3.academy-theory-page .theory-content .hbase-expansion .reader-table thead { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+  .reader-v3.academy-theory-page .theory-content .hbase-expansion .reader-table :is(tbody,tr,td,th) { display:block; width:auto; min-width:0; }
+  .reader-v3.academy-theory-page .theory-content .hbase-expansion .reader-table tbody tr { margin:.48rem 0; border:1px solid var(--hb-line); border-radius:.35rem; background:#fff9ed; }
+  .reader-v3.academy-theory-page .theory-content .hbase-expansion .reader-table tbody :is(td,th) { border:0; padding:.48rem .7rem; }
+  .reader-v3.academy-theory-page .theory-content .hbase-expansion .reader-table tbody :is(td,th)+td { border-top:1px solid #e8dac8; }
+  .reader-v3.academy-theory-page .theory-content .hbase-expansion .reader-table tbody th { border-radius:.3rem .3rem 0 0; background:#efe2cc; }
+  .reader-v3.academy-theory-page .theory-content .hbase-expansion .reader-table td[data-hb-label]::before { content:attr(data-hb-label); display:block; margin-bottom:.12rem; font-size:.91em; font-weight:700; color:var(--hb-ink); }
+}
+@media(max-width:560px) {
+  .reader-v3.academy-theory-page .theory-content .hbase-expansion .reader-table tbody tr > :is(th,td) { width:auto!important; max-width:none; min-width:0; }
+}
