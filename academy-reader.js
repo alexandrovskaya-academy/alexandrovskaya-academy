@@ -241,7 +241,8 @@ const academyReaderData =[{"s-person":["Человек и общество","soc
       let art = file==='lessons/topic-7.html'
         ? ['images/academy-hd/history-1.webp','Художественная реконструкция']
         : artwork[file];
-      const name=legacyCrumb?.lastElementChild?.getAttribute('href')?.split('#group-')?.[1];
+      const sectionLink=legacyCrumb?.lastElementChild;
+      const name=sectionLink?.dataset.courseGroup ?? sectionLink?.getAttribute('href')?.split('#group-')?.[1];
       if (subject==='english' || subject==='math') {
         const options=subject==='english' ? ['english-1.webp','english-2.webp','english-4.webp','english-5.webp','english-6.webp'] : ['math-1.webp','math-2.webp','math-3.webp','math-4.webp','math-5.webp'];
         const asset=options[Number(name)-1];
