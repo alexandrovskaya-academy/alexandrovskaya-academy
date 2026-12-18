@@ -21,6 +21,17 @@
 <section class="academy-note academy-note--example"><h3>Разборы: изменение цены и деление в отношении</h3><p>Цена 2 500 ₽ выросла на 12%, затем снизилась на 10% от новой цены. <var>2 500 · 1,12 · 0,90 = 2 520</var>. <strong>Ответ: 2520.</strong></p><p>84 заявки разделили между двумя группами в отношении 3:4. Одна доля — <var>84 : 7 = 12</var>; у второй группы <var>4 · 12 = 48</var> заявок. <strong>Ответ: 48.</strong></p></section>
 <section class="academy-note academy-note--warning"><h3>Проценты и процентные пункты</h3><p>Рост доли с 20% до 25% — это 5 процентных пунктов, но относительно прежних 20% рост составляет 25%. Увеличение и уменьшение на один и тот же процент обычно не отменяют друг друга.</p></section>
 <p>Если процент требуется подставить в готовую формулу, смотри <a href="math-ege-04.html">№4</a>. Для многошаговых текстовых моделей смотри <a href="math-ege-20.html">№20</a>.</p>
+<section id="reverse-percent">
+<h2>Задачи наоборот: как найти цену до скидки</h2>
+<p>Процент берётся от <strong>исходного</strong> значения. Если известен результат изменения, нужно не прибавлять или вычитать тот же процент, а делить результат на коэффициент изменения.</p>
+<table><caption>Сначала найди, где находятся 100%</caption><thead><tr><th scope="col">Что произошло</th><th scope="col">От исходного к результату</th><th scope="col">Обратный ход</th></tr></thead><tbody>
+<tr><th scope="row">Увеличили на p%</th><td>Умножили на 1 + p/100</td><td>Раздели результат на 1 + p/100</td></tr>
+<tr><th scope="row">Уменьшили на p%</th><td>Умножили на 1 − p/100</td><td>Раздели результат на 1 − p/100, если p &lt; 100</td></tr>
+<tr><th scope="row">Уменьшили на 100%</th><td>Получили ноль</td><td>По одному нулю исходное значение не восстановить</td></tr>
+</tbody></table>
+<section class="academy-note academy-note--example"><h3>Разбор: цена перед распродажей</h3><p>После скидки 35% настольная лампа стоит 1950 ₽. Эта цена составляет 65% от первоначальной. Схема: <strong>исходная цена → × 0,65 → 1950 ₽</strong>. Идём назад: 1950 : 0,65 = <strong>3000 ₽</strong>. Проверка: скидка 0,35 · 3000 = 1050 ₽; 3000 − 1050 = 1950 ₽.</p></section>
+<p><small>Дополнительное чтение: <a href="https://neofamily.ru/matematika-baza/smart-directory/201">процент от числа</a> и <a href="https://neofamily.ru/matematika-baza/smart-directory/202">округления в прикладных задачах</a> в справочнике NeoFamily.</small></p>
+</section>
 <p><small>Проверяемое умение сверено со <a href="https://fipi.ru/ege/demoversii-specifikacii-kodifikatory">спецификацией ФИПИ-2027</a>. Числа и сюжеты в разобранных примерах могут отличаться от экзаменационных.</small></p></article><nav class="nav-buttons" aria-label="Переход между номерами"><a class="nav-button" href="math-ege-14.html">← №14</a><a class="nav-button" href="math-exam.html#task-map">Все номера</a><a class="nav-button" href="math-ege-16.html">№16 →</a></nav></div></div>
 </main><footer class="site-footer"><div class="wrap"><a href="index.html#library">К библиотеке Академии</a><span>Знание — основа величия</span></div></footer>
 </body></html>
