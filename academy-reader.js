@@ -730,9 +730,9 @@ const academyReaderData =[{"s-person":["Человек и общество","soc
     if (fullSource) reading.append(fullSource);
   }
   if (isPro && page.matches('.academy-history-reading') && reading?.querySelector('.chapter.reading')) {
-    const proStyle=e('link');proStyle.rel='stylesheet';proStyle.href=local('history-pro-visuals.css');
+    const proStyle=e('link');proStyle.rel='stylesheet';proStyle.href=local('history-pro-visuals.css?v=sections-2');
     document.head.append(proStyle);
-    const proScript=e('script');proScript.src=local('history-pro-visuals.js');proScript.dataset.lesson=file;
+    const proScript=e('script');proScript.src=local('history-pro-visuals.js?v=sections-2');proScript.dataset.lesson=file;
     document.head.append(proScript);
   }
   function revealTopic(){

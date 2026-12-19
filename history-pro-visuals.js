@@ -53,7 +53,7 @@
     return pool.reduce((a,b)=>score(a)>=score(b)?a:b);
   }
   function panel(block, i) {
-    const id = 'pro-study-'+(i+1);
+    const id = 'pro-study-'+(typeof i === 'number' ? i+1 : i);
     const outer = make('section','pro-study pro-study--'+block.kind);
     outer.dataset.position = String(block.at);
     outer.setAttribute('aria-labelledby',id);
@@ -91,6 +91,93 @@
     }
     return outer;
   }
+  // The synthesis is the default reading. Keep the unabridged text attached to
+  // its original subsection, with existing headings, links, citations and artwork.
+  function structureReading(sections) {
+    const sourceSections = [...reading.querySelectorAll(':scope > section:not(.pro-study):not(.study-visual)')];
+    if (!Array.isArray(sections) || sections.length !== sourceSections.length) return;
+    if (sourceSections.some(section => !section.querySelector(':scope > h3'))) return;
+    const sourceDetails = [];
+    function details(label, cls) {
+      const out = make('details',cls);
+      out.append(make('summary','',label));
+      return out;
+    }
+    for (const [i, section] of sourceSections.entries()) {
+      const heading = section.querySelector(':scope > h3');
+      const data = sections[i];
+      if (!data.rows?.length) continue;
+      const title = normalize(heading.textContent);
+      const synthesis = panel({kind:'table',title:'Главное о теме',columns:['Тема или событие','Суть и значение'],rows:data.rows},'section-'+(i+1));
+      synthesis.classList.add('pro-section-table');
+      synthesis.removeAttribute('data-position');
+      synthesis.querySelector('.pro-study-kicker').textContent = 'Теория в таблице';
+      synthesis.querySelector('.pro-study-title').textContent = title;
+      synthesis.querySelector('.pro-study-title').classList.add('pro-visually-hidden');
+      const content = [...section.childNodes].filter(node => node !== heading);
+      const carried = content.filter(node => node.nodeType === Node.ELEMENT_NODE && node.matches('.pro-study--scheme,.pro-study--definitions'));
+      const full = details('Подробный текст и источники','pro-source');
+      const body = make('div','pro-source-body');
+      for (const node of content) {
+        if (!carried.includes(node)) body.append(node);
+      }
+      full.append(body);
+      sourceDetails.push(full);
+      section.append(synthesis);
+      if (data.lead) section.append(make('p','pro-section-key',data.lead));
+      section.append(...carried);
+      section.append(full);
+      section.classList.add('pro-structured-section');
+    }
+    // Earlier signposts remain available without repeating the full structured outline.
+    const host = reading.parentElement;
+    const older = [...host.children].filter(node => node !== reading && node.matches('section.chapter:not(.reading)'));
+    if (file === 'lessons/velikoe-pereselenie.html') {
+      const oldArticle = host.querySelector(':scope > article.theory-content');
+      if (oldArticle) older.push(oldArticle);
+    }
+    if (older.length) {
+      const extra = details('Вводный конспект и дополнительные материалы', 'pro-source pro-intro-source');
+      reading.append(extra);
+      extra.append(...older);
+    }
+    const bar = make('div','pro-edition-bar');
+    const copy = make('div','');
+    copy.append(make('strong','','Теория по подразделам'),make('p','','Ключевые факты сразу видны в таблицах. Полный текст и источники сохранены под каждым подразделом.'));
+    const toggle=make('button','pro-source-toggle','Развернуть подробный текст');
+    toggle.type='button';
+    const refresh = () => {
+      const allOpen = sourceDetails.every(d=>d.open);
+      toggle.textContent=allOpen?'Свернуть подробный текст':'Развернуть подробный текст';
+      toggle.setAttribute('aria-expanded',String(allOpen));
+    };
+    toggle.addEventListener('click',() => {
+      const next = !sourceDetails.every(d=>d.open);
+      sourceDetails.forEach(d=>{d.open=next;});
+      refresh();
+    });
+    sourceDetails.forEach(d=>d.addEventListener('toggle',refresh));
+    bar.append(copy,toggle);
+    reading.insertBefore(bar,reading.querySelector(':scope > h2')?.nextSibling ?? reading.firstChild);
+    refresh();
+    function revealAnchor(isInitial = false) {
+      if (!location.hash) return;
+      let id;
+      try { id=decodeURIComponent(location.hash.slice(1)); } catch { return; }
+      const target=document.getElementById(id);
+      if(!target) return;
+      let group=target.closest('.pro-source');
+      const wasHidden=group&&!group.open;
+      if(wasHidden) while(group){group.open=true;group=group.parentElement.closest('.pro-source');}
+      if(wasHidden || isInitial) requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+    }
+    window.addEventListener('hashchange',()=>revealAnchor());
+    revealAnchor(true);
+    let prePrint;
+    window.addEventListener('beforeprint',()=>{prePrint=sourceDetails.map(d=>d.open);sourceDetails.forEach(d=>{d.open=true;});});
+    window.addEventListener('afterprint',()=>{if(prePrint)sourceDetails.forEach((d,i)=>{d.open=prePrint[i];});});
+    reading.dataset.proEdition='structured';
+  }
   const route = /^lessons\/(?:topic-(\d+)|(v[234])-(\d+)|([a-z-]+))\.html$/.exec(file ?? '');
   if (!route) return;
   const aliases = {'velikoe-pereselenie':4,baptism:8,yaroslav:9};
@@ -99,22 +186,23 @@
     : aliases[route[4]];
   if (!Number.isInteger(index) || index<0 || index>110) return;
   const bucket = index<19?'a':index<38?'b':index<57?'c':index<76?'d':index<94?'e':'f';
-  fetch(new URL('history-pro-data-'+bucket+'.json', script.src))
-    .then(res => {if (!res.ok) throw new Error('Visual lesson material unavailable');return res.json();})
-    .then(contents => {
-      const blocks = contents[file];
-      if (!blocks?.length) return;
-      const available = positions();
-      if (!available.length) return;
-      for (const [i, block] of blocks.entries()) {
-        const match = choose(block, available);
-        if (!match) break;
-        available.splice(available.indexOf(match),1);
-        const box = panel(block,i);
-        box.dataset.sourcePosition = match.pos.toFixed(3);
-        match.node.after(box);
-      }
-      reading.dataset.proStudy = 'ready';
-    })
-    .catch(() => { /* Keep the original reading available without visual supplement. */ });
+  const load = name => fetch(new URL(name+'-'+bucket+'.json',script.src))
+    .then(res=>{if(!res.ok) throw new Error('Visual lesson material unavailable');return res.json();});
+  Promise.all([
+    load('history-pro-data').catch(()=>({})),
+    load('history-pro-sections').catch(()=>({}))
+  ]).then(([visuals,summaries]) => {
+    const blocks = visuals[file] ?? [];
+    const available = positions();
+    for (const [i, block] of blocks.entries()) {
+      const match = choose(block, available);
+      if (!match) break;
+      available.splice(available.indexOf(match),1);
+      const box = panel(block,i);
+      box.dataset.sourcePosition = match.pos.toFixed(3);
+      match.node.after(box);
+    }
+    structureReading(summaries[file]);
+    if(blocks.length) reading.dataset.proStudy='ready';
+  }).catch(() => { /* Keep the original reading available. */ });
 })();
