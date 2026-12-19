@@ -725,6 +725,16 @@ const academyReaderData =[{"s-person":["Человек и общество","soc
   }
   q('.reader-menu h2',side)?.classList.add('reader-side-title');
   page.classList.add('reader-v3');
+  if (file === 'lessons/velikoe-pereselenie.html' && reading) {
+    const fullSource=q(':scope > .chapter.reading');
+    if (fullSource) reading.append(fullSource);
+  }
+  if (isPro && page.matches('.academy-history-reading') && reading?.querySelector('.chapter.reading')) {
+    const proStyle=e('link');proStyle.rel='stylesheet';proStyle.href=local('history-pro-visuals.css');
+    document.head.append(proStyle);
+    const proScript=e('script');proScript.src=local('history-pro-visuals.js');proScript.dataset.lesson=file;
+    document.head.append(proScript);
+  }
   function revealTopic(){
     if(!side)return;
     const current=q('.reader-menu [aria-current]',side);
