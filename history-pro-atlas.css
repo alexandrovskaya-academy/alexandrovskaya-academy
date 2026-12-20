@@ -163,3 +163,141 @@ li:has(:checked) a { color: #315c4b }
 @media(prefers-reduced-motion:reduce) {
   .cover img,.cover:after { transition: none }
 }
+
+/* Illustrated chapter index */
+.illustrated {
+  --side: clamp(20px,3vw,34px);
+  --row-art: clamp(100px,15dvh,152px);
+  --row-gap: clamp(12px,1.4vw,22px);
+  width: min(94%, max(760px, 85dvh), 1000px);
+  max-height: 94dvh;
+  background: #fcf8ef;
+  scrollbar-width: thin;
+  scrollbar-color: #baab91 #f7f2e9;
+}
+.illustrated[open] { animation: chapter-in .2s ease-out }
+@keyframes chapter-in {
+  from { opacity: 0; transform: translateY(8px) }
+  to { opacity: 1; transform: translateY(0) }
+}
+.illustrated .dialog-head {
+  isolation: isolate;
+  min-height: clamp(158px,23dvh,280px);
+  padding: clamp(18px,2.4dvh,32px) var(--side);
+  border: none;
+  background: #fff9ee;
+}
+.panorama,.illustrated .dialog-head:before {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 79% center; z-index: -2;
+}
+.illustrated .dialog-head:before {
+  content: ''; z-index: -1;
+  background: linear-gradient(90deg, #fff9ee 2%, #fff9eef5 21%, #fff9eecc 33%, transparent 58%);
+}
+.illustrated .dialog-head > div { width: 54% }
+.illustrated .dialog-head small { font-size: clamp(13px,1.75dvh,19px); margin-bottom: .6em }
+.illustrated .dialog-head h2 {
+  text-wrap: balance; font-size: clamp(26px,3.55dvh,39px); line-height: 1.08;
+}
+#volume-1-chapter-2 .dialog-head h2 { font-size: clamp(38px,5.25dvh,57px) }
+#volume-1-chapter-1 .dialog-head h2 { font-size: clamp(23px,3.1dvh,33px) }
+.illustrated:not(#volume-1-chapter-2) .dialog-head:before {
+  background: linear-gradient(90deg, #fff9ee 3%, #fff9eef2 36%, #fff9eec9 50%, transparent 69%);
+}
+.illustrated .close { position: absolute; top: 16px; right: 16px; box-shadow: 0 0 0 1px #fff5 }
+.illustrated .close:hover { background: var(--wine) }
+.chapter-stats { margin-top: clamp(12px,2dvh,23px); font: clamp(14px,1.85dvh,19px)/1.3 Arial,sans-serif }
+.chapter-stats progress {
+  display:block; appearance: none; width: min(100%, 12em); border: none;
+  margin-top: 9px; height: 9px; border-radius: 12px; overflow: hidden;
+  color: #22623f; background: #d7c7a6;
+}
+.chapter-stats progress::-webkit-progress-bar { background: #d7c7a6 }
+.chapter-stats progress::-webkit-progress-value { background: #22623f; border-radius: 12px }
+.chapter-stats progress::-moz-progress-bar { background: #22623f; border-radius: 12px }
+.illustrated ul { padding: 6px var(--side) 12px; counter-reset: lesson }
+.illustrated li {
+  position: relative; gap: 0; min-height: 0; counter-increment: lesson;
+  border-color: #dbcaa9; isolation: isolate;
+}
+.illustrated li a {
+  min-width: 0; color: var(--ink); gap: var(--row-gap);
+  font-size: clamp(17px,2.18dvh,23px); line-height: 1.18;
+  padding: clamp(7px,1dvh,13px) 0;
+}
+.illustrated li a:before {
+  content: counter(lesson,decimal-leading-zero);
+  min-width: 1.4em; font-weight: normal; font-size: 1.12em; color: #916023;
+  text-align: center; font-variant-numeric: tabular-nums;
+}
+.illustrated li a span { overflow-wrap: anywhere; padding-right: 48px; text-wrap: pretty }
+.illustrated li a:after { margin-left: auto; margin-right: 3px; width: 1.16em }
+.illustrated li img { width: var(--row-art); height: calc(var(--row-art) * .51); border-radius: 8px }
+.illustrated li input {
+  position: absolute; right: 40px; margin: 0; z-index: 1;
+  width: 24px; height: 24px; accent-color: #235d36;
+}
+.illustrated li input:before { content:''; position: absolute; inset: -8px }
+.illustrated li:has([aria-current]) a { color: var(--wine) }
+.illustrated li:has([aria-current]):before {
+  content: ''; position: absolute; left: calc(5px - var(--side)); top: 20%;
+  height: min(60%,46px); width: 13px;
+  background: linear-gradient(90deg,#7a1d24,#a3443c,#771b24);
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);
+}
+.illustrated li:after {
+  content: ''; position: absolute; z-index: -1;
+  inset: 0 calc(-1 * var(--side)); pointer-events: none;
+  background: linear-gradient(90deg,#fff1ce,#fff9e9,#ffefc6);
+  opacity: 0; transition: opacity .16s;
+}
+.illustrated li:focus-within:after { opacity: 1 }
+@media(hover:hover) { .illustrated li:hover:after { opacity: 1 } }
+@media(min-width:741px) and (max-width:980px) {
+  .illustrated .dialog-head { min-height: min(23dvh,26vw) }
+  #volume-1-chapter-2 .dialog-head h2 { font-size: min(5.25dvh,5.6vw) }
+}
+@media(max-width:740px) {
+  .illustrated { --side: 17px; --row-gap: 11px; --row-art: 19vw }
+  .illustrated li a { font-size: 16px; padding: 12px 0 }
+  .illustrated li a:after { display:none }
+  .illustrated li input { right: 0; width: 21px; height: 21px }
+  .illustrated li a span { padding-right: 32px }
+  .illustrated li:has([aria-current]):before { width: 8px; left: -13px; height: 32px }
+  .illustrated .dialog-head { min-height: 170px }
+  .illustrated .dialog-head > div { width: 64% }
+  .illustrated .dialog-head h2,#volume-1-chapter-1 .dialog-head h2 { font-size: 21px }
+  #volume-1-chapter-2 .dialog-head h2 { font-size: clamp(24px,6.6vw,36px) }
+  .illustrated .dialog-head small { font-size: 12px }
+  .chapter-stats { font-size: 14px; margin-top: 12px }
+  .chapter-stats progress { width: 126px; height: 6px }
+  .illustrated .close { top: 10px; right: 10px; width: 36px; height: 36px }
+}
+@media(max-width:540px) {
+  .illustrated { --side: 14px; --row-gap: 10px; width: 96%; max-height: 95dvh }
+  .illustrated .dialog-head { position: relative; min-height: 156px }
+  .illustrated .dialog-head > div { width: 72% }
+  #volume-1-chapter-3 .dialog-head > div { width: 63% }
+  .illustrated .panorama { object-position: 75% center }
+  #volume-1-chapter-3 .panorama { object-position: 71% center }
+  #volume-1-chapter-2 .panorama { object-position: 46% center }
+  .illustrated .dialog-head:before,.illustrated:not(#volume-1-chapter-2) .dialog-head:before {
+    background: linear-gradient(90deg,#fff9ee 1%,#fff9eef2 34%,#fff9eec4 56%,transparent 80%);
+  }
+  .illustrated li a { position:relative; font-size: clamp(14px,4vw,17px); min-height: 76px }
+  .illustrated li a:before {
+    position:absolute; left: 0; top: calc(50% - 25px); font-size: 12px;
+    background: var(--ink); color: #ffe3a2; border-radius: 6px 0;
+    padding: 2px 3px;
+  }
+  .illustrated li img { height: 50px; border-radius: 6px }
+  .illustrated li:has([aria-current]):before { width: 7px; left: -11px }
+}
+@media(max-height:650px) {
+  .illustrated .dialog-head { position:relative; min-height: 144px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .illustrated[open] { animation:none }
+  .illustrated li:after { transition:none }
+}

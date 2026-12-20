@@ -7,6 +7,7 @@ const topics = [...document.querySelectorAll('li input')];
 const panel = document.querySelector('#progress-panel');
 const progressKey = 'history_pro_progress';
 const lastKey = 'history_pro_last_lesson';
+const illustratedChapters = document.querySelectorAll('dialog.illustrated');
 
 function read(key) {
   try { return localStorage.getItem(key); } catch { return null; }
@@ -19,6 +20,16 @@ function updateStats() {
   const count = topics.filter(box => box.checked).length;
   document.querySelector('#stats').textContent = count + ' из ' + topics.length + ' тем';
   document.querySelector('.track span').style.width = (100 * count / topics.length) + '%';
+  for (const chapter of illustratedChapters) {
+    const total = chapter.querySelectorAll('li input').length;
+    const completed = chapter.querySelectorAll('li input:checked').length;
+    const progress = chapter.querySelector('progress');
+    progress.max = total;
+    progress.value = completed;
+    const label = 'Изучено ' + completed + ' из ' + total + ' тем';
+    const stats = chapter.querySelector('.chapter-stats span');
+    if (stats.textContent !== label) stats.textContent = label;
+  }
 }
 function saveProgress() {
   write(progressKey, JSON.stringify(topics.filter(box => box.checked).map(box => box.value)));
@@ -26,6 +37,10 @@ function saveProgress() {
 }
 function updateResume() {
   const recent = read(lastKey);
+  for (const link of document.querySelectorAll('.illustrated li a')) {
+    if (link.getAttribute('href') === recent) link.setAttribute('aria-current', 'step');
+    else link.removeAttribute('aria-current');
+  }
   const target = lessons.find(a => a.getAttribute('href') === recent)
     || topics.find(box => !box.checked)?.nextElementSibling || lessons[0];
   resume.setAttribute('href', target.getAttribute('href'));
@@ -52,7 +67,10 @@ document.querySelector('#reset').addEventListener('click', () => {
   panel.close();
 });
 for (const link of [resume, ...lessons]) {
-  const remember = () => write(lastKey, link.getAttribute('href'));
+  const remember = () => {
+    write(lastKey, link.getAttribute('href'));
+    updateResume();
+  };
   link.addEventListener('click', remember);
   link.addEventListener('auxclick', e => { if (e.button === 1) remember(); });
 }
