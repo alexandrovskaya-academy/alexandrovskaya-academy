@@ -302,8 +302,95 @@ li:has(:checked) a { color: #315c4b }
   .illustrated li:after { transition:none }
 }
 
-.illustrated.extended .panorama{width:63%;left:auto;right:0;object-position:center 31%}
-.illustrated.extended .dialog-head:before{background:linear-gradient(90deg,#fff9ee 38%,#fff9eee8 47%,#fff9eeaa 57%,transparent 78%)}
-.illustrated.extended .dialog-head>div{width:59%}
-.illustrated.extended .dialog-head h2{font-size:clamp(22px,3.8dvh,36px);line-height:1.08}
-@media(max-width:700px){.illustrated.extended .dialog-head>div{width:72%}.illustrated.extended .dialog-head h2{font-size:clamp(18px,4.7vw,23px)}.illustrated.extended .dialog-head:before{background:linear-gradient(90deg,#fff9ee 38%,#fff9eef2 54%,#fff9eec7 70%,transparent 96%)}}
+/* Contents panels only, chapters 4–24. The covers and lesson pages use separate artwork. */
+.illustrated.extended {
+  --side: clamp(20px, 2.5vw, 36px);
+  --row-art: clamp(114px, 16dvh, 174px);
+  --row-gap: clamp(14px, 1.55vw, 23px);
+  --paper: #fff9ee;
+  --ink: #091a2a;
+  --wine: #7c1c22;
+  background: var(--paper);
+  color: var(--ink);
+  width: min(94%, max(790px, 90dvh), 1060px);
+  border-radius: 18px;
+}
+.illustrated.extended .dialog-head {
+  min-height: clamp(186px, 24.5dvh, 295px);
+  padding: clamp(17px, 2.5dvh, 32px) var(--side);
+}
+.illustrated.extended .panorama {
+  left: auto; right: 0; width: 70%; object-position: 14% 48%;
+}
+.illustrated.extended:not(#volume-1-chapter-2) .dialog-head:before {
+  background: linear-gradient(90deg, #fff9ee 30%, #fff9eef5 35%, #fff9eec7 43%, #fff9ee54 53%, transparent 62%);
+}
+.illustrated.extended .dialog-head > div {width: 53%}
+.illustrated.extended .dialog-head small {font-size:clamp(14px,1.9dvh,21px);line-height:1.15;letter-spacing:.085em}
+.illustrated.extended .dialog-head h2 {font-size:clamp(28px,3.8dvh,41px);line-height:1.08;letter-spacing:-.02em}
+.illustrated.extended.short .dialog-head h2 {font-size:clamp(32px,4.6dvh,49px)}
+.illustrated.extended.lengthy .dialog-head h2 {font-size:clamp(24px,3dvh,34px)}
+.illustrated.extended .chapter-stats {font-size:clamp(15px,1.88dvh,21px);margin-top:1em}
+.illustrated.extended progress {height: .6em; width: min(100%,12.6em);background:#d6c6a9}
+.illustrated.extended .close {top:14px;right:16px}
+.illustrated.extended ul {padding-block: 7px 17px}
+.illustrated.extended li a {font-size:clamp(18px,2.4dvh,26px); line-height:1.14; padding:clamp(7px,.92dvh,13px) 0}
+.illustrated.extended li img {height:calc(var(--row-art) * .49);border-radius:8px;object-position:center 42%}
+.illustrated.extended li a:before {color:#93662a;flex:none;font-weight:600;min-width:1.37em}
+.illustrated.extended li a:after {margin-right:5px;width:1.12em}
+.illustrated.extended li a span {padding-right:clamp(55px,6dvh,70px)}
+.illustrated.extended li input {right:clamp(47px,5.4dvh,64px);width:clamp(26px,3.1dvh,32px);height:auto;aspect-ratio:1;appearance:none;border:1.5px solid var(--ink);border-radius:6px;background:#fffdf866;display:grid;place-items:center}
+.illustrated.extended li input:checked {background:#15552a;border-color:#15552a}
+.illustrated.extended li input:checked:after {content:"";width:48%;height:24%;border:solid white;border-width:0 0 3px 3px;transform:translateY(-13%) rotate(-45deg)}
+.illustrated.extended li:has([aria-current]):before {width:12px;left:calc(7px - var(--side));height:58%;max-height:53px}
+@media (max-width: 860px) {
+  .illustrated.extended{--row-art:17.2vw;--row-gap:1.7vw;--side:2.6vw}
+  .illustrated.extended li a {font-size:clamp(16px,2.4vw,20px)}
+  .illustrated.extended .dialog-head h2 {font-size:clamp(23px,3.6vw,31px)}
+  .illustrated.extended.lengthy .dialog-head h2 {font-size:clamp(21px,3.22vw,28px)}
+  .illustrated.extended.short .dialog-head h2 {font-size:clamp(26px,4.6vw,37px)}
+  .illustrated.extended .dialog-head>div {width:57%}
+  .illustrated.extended .dialog-head {min-height:180px}
+}
+@media(max-width:740px) {
+  .illustrated.extended .dialog-head {position:relative;min-height:158px}
+  .illustrated.extended li a:after {display:block;width:17px;margin-right:0}
+  .illustrated.extended li input {width:22px;right:32px}
+  .illustrated.extended li a span {padding-right:42px}
+  .illustrated.extended .panorama {width:73%;object-position:24% center}
+  .illustrated.extended:not(#volume-1-chapter-2) .dialog-head:before {
+    background:linear-gradient(90deg,#fff9ee 28%,#fff9eee8 40%,#fff9eec2 52%,transparent 73%)
+  }
+  .illustrated.extended .chapter-stats {font-size:14px;margin-top:12px}
+}
+@media(max-width:540px) {
+  .illustrated.extended {width:96%; --side:14px; --row-art:clamp(74px,22vw,112px); --row-gap:10px;border-radius:13px}
+  .illustrated.extended .dialog-head>div {width:70%}
+  .illustrated.extended .dialog-head small{font-size:12px}
+  .illustrated.extended .dialog-head h2{font-size:clamp(20px,5.4vw,27px)}
+  .illustrated.extended.lengthy .dialog-head h2{font-size:clamp(18px,4.8vw,22px)}
+  .illustrated.extended .dialog-head {padding-block:20px;min-height:158px}
+  .illustrated.extended .panorama {width:77%;object-position:24% 50%}
+  .illustrated.extended:not(#volume-1-chapter-2) .dialog-head:before {background:linear-gradient(90deg,#fff9ee 23%,#fff9eee8 40%,#fff9eeca 57%,transparent 82%)}
+  .illustrated.extended li a {font-size:clamp(14px,3.95vw,18px);padding-block:11px;line-height:1.18}
+  .illustrated.extended li a:before {top:calc(50% - 26px);min-width:1.7em;font-size:12px;color:#ffe4a8}
+  .illustrated.extended li a:after {display:none}
+  .illustrated.extended li a span {padding-right:32px}
+  .illustrated.extended li img {height:52px;border-radius:6px}
+  .illustrated.extended li input {right:0;width:22px;border-radius:5px}
+  .illustrated.extended li:has([aria-current]):before {left:-11px;width:7px;top:calc(50% - 17px);height:34px}
+  .illustrated.extended .close {top:9px;right:9px;width:34px;height:34px}
+  .illustrated.extended progress {width:123px}
+}
+@media (forced-colors:active){.illustrated.extended li input{appearance:auto}}
+/* Keep off-centre subjects visible when the panorama is cropped. */
+#volume-2-chapter-3 .panorama,
+#volume-4-chapter-2 .panorama,
+#volume-4-chapter-5 .panorama {object-position:90% center}
+@media (max-width:540px) {
+  .illustrated.extended .panorama {object-position:left center}
+  #volume-1-chapter-5 .panorama,
+  #volume-2-chapter-4 .panorama,
+  #volume-3-chapter-4 .panorama,
+  #volume-4-chapter-1 .panorama {object-position:37% center}
+}
