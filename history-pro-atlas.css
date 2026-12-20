@@ -1,0 +1,165 @@
+/* History PRO gallery. All dimensions scale with the available page width. */
+:root {
+  --ink: #071e2b;
+  --paper: #f7f2e9;
+  --gold: #f1cf86;
+  --wine: #76201b;
+  --line: #ded5c4;
+  --gap: clamp(16px,1.3vw,26px);
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box }
+body,h1,h2,ul { margin: 0 }
+a,button { text-decoration: none; color: inherit }
+button,select { font: inherit; cursor: pointer }
+button { border: 0; background: none; padding: 0 }
+a:focus-visible,button:focus-visible,.picker:focus-within,input:focus-visible {
+  outline: 3px solid #c8933a; outline-offset: 4px;
+}
+.wrap { width: min(93.4%,1740px); margin: auto }
+header { background: var(--ink); color: var(--paper) }
+.top,.brand,.progress,.resume,.intro,footer,.dialog-head,li,li a {
+  display: flex; align-items: center;
+}
+.top { min-height: clamp(70px,4.78vw,92px); gap: clamp(16px,1.9vw,36px) }
+.brand { font-size: clamp(21px,1.85vw,34px); font-weight: bold; margin-right: auto }
+.brand svg { width: clamp(55px,4.4vw,82px); color: var(--gold); margin-right: 1.15vw }
+.brand span { border-left: 1px solid #cbc2af; padding-left: 1.65vw }
+.progress { gap: 1.8vw; font-size: clamp(16px,1.21vw,22px); min-height: 44px }
+.progress:hover,.resume:hover { color: var(--gold) }
+.track { width: 12.4vw; max-width: 236px; height: 6px; border-radius: 8px; overflow: hidden; background: #44505d }
+.track span { display: block; width: 0; height: 100%; background: var(--gold) }
+.resume {
+  border: 1.5px solid var(--gold); border-radius: 7px; color: #ffebbf;
+  padding: .5em .9em; gap: .55em; position: relative; margin-left: 1.9vw;
+  font-size: clamp(17px,1.31vw,24px); min-height: 44px;
+}
+.resume:before { content: ''; position:absolute; left: -1.9vw; height: 72%; border-left: 1px solid #c6baaa }
+.resume svg { width: .84em }
+.resume:after,.cover:after,li a:after {
+  content: ''; flex: none; width: 1em; height: .75em; background: currentColor;
+  clip-path: polygon(0 45%, 84% 45%, 55% 7%, 62% 0, 100% 50%, 62% 100%, 55% 93%, 84% 55%, 0 55%);
+}
+.intro { justify-content: space-between; align-items: flex-end; gap: 1em;
+  margin: clamp(28px,2vw,40px) .85% clamp(32px,2.7vw,50px);
+}
+.subject,small {
+  display: inline-block; font-weight: bold; text-transform: uppercase; letter-spacing: .24em;
+  color: var(--wine); font-size: clamp(15px,1.38vw,26px); margin-bottom: .29em;
+}
+h1 { font-size: clamp(42px,4.25vw,80px); line-height: 1.04; letter-spacing: -.025em; text-wrap: balance }
+.picker {
+  flex: none; display:flex; align-items:center; justify-content: space-between;
+  background: var(--ink); color: var(--paper); position: relative;
+  font-size: clamp(19px,1.59vw,30px); padding: .53em 1em; min-width: 9.2em; border-radius: 9px;
+}
+.picker:after { content: ''; border: solid currentColor; border-width: 0 2px 2px 0;
+  width: .53em; height: .53em; transform: translateY(-18%) rotate(45deg);
+}
+.picker select { opacity: 0; position: absolute; inset: 0; width: 100%; height: 100%; font-size: clamp(16px,1.2vw,22px) }
+.grid:not([hidden]) { display: grid; gap: var(--gap); grid-template-columns: repeat(3,minmax(0,1fr)) }
+article { container-type: inline-size }
+.cover {
+  display: flex; align-items: flex-end; position: relative; isolation: isolate;
+  aspect-ratio:  .785; color: #fffaf0; background: var(--ink);
+  overflow: hidden; border-radius: 2.3cqw; padding: 6.3cqw; gap: 3cqw;
+}
+.cover img,.cover:before { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2 }
+.cover img { object-fit: cover; object-position: center top; transition: transform .45s }
+.cover:before {
+  content: ''; z-index: -1;
+  background: radial-gradient(ellipse 42% 32% at 0 0,#071724ae,transparent),
+              linear-gradient(0deg,#061d2a 3%,#061d2af0 12%,#06182770 31%,transparent 51%);
+}
+.cover:has(.long):before {
+  background: radial-gradient(ellipse 42% 32% at 0 0,#071724ae,transparent),
+              linear-gradient(0deg,#061d2a 4%,#061d2aef 16%,#07192999 32%,transparent 55%);
+}
+.number {
+  position: absolute; top: 3.8cqw; left: 5.7cqw; font-size: 7.3cqw;
+  color: #ffdf97; text-shadow: 0 1px 5px #23190fbb;
+}
+.cover h2 {
+  font-size: 8.35cqw; font-weight: 400; -webkit-text-stroke: .022em; line-height: 1.055; text-wrap: balance; letter-spacing: -.018em;
+  text-shadow: 0 2px 6px #0009; overflow-wrap: anywhere;
+}
+.cover h2.long { font-size: 7.55cqw; line-height: 1.04 }
+.cover h2 span { white-space: nowrap }
+.cover:after { font-size: 6.3cqw; margin: 0 0 .22em auto; transition: transform .25s }
+@media(hover:hover) {
+  .cover:hover img { transform: scale(1.045) }
+  .cover:hover:after { transform: translateX(10%); color: var(--gold) }
+  .resume:hover { background:#ffffff0d }
+}
+footer { margin-top: 40px; padding: 36px 0; gap: 24px; flex-wrap: wrap; font-size: 16px }
+footer span { color: #665c50; margin-left: auto }
+footer a:hover,.subject:hover { text-decoration: underline }
+html:has(dialog[open]) { overflow: hidden }
+dialog {
+  width: min(730px,94%); max-width: none; max-height: 86dvh; padding: 0;
+  color: var(--ink); background: var(--paper); border: none; border-radius: 14px;
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #031320b8 }
+.dialog-head { position: sticky; top: 0; z-index: 1; background: var(--paper);
+  padding: 24px 28px; gap: 16px; justify-content: space-between; border-bottom: 1px solid var(--line) }
+.dialog-head small { font-size: 13px; letter-spacing: .12em; margin-bottom: .5em }
+.dialog-head h2 { font-size: clamp(22px,3vw,31px); line-height: 1.12 }
+.close { width: 42px; height: 42px; flex: none; border-radius: 50%; background: var(--ink); color: var(--paper); font: 28px/1 Arial,sans-serif }
+ul { padding: 0 28px; list-style: none }
+li { gap: 15px; min-height: 70px }
+li + li { border-top: 1px solid var(--line) }
+li a { flex: 1; padding: 14px 0; gap: 18px; font-size: 20px; font-weight: bold }
+li img { object-fit: cover; border-radius: 4px; flex: none }
+li a:after { margin-left:auto }
+li a:hover { color: var(--wine) }
+li input { width: 22px; height: 22px; margin: 0; cursor: pointer; accent-color: #315c4b; flex: none }
+li:has(:checked) a { color: #315c4b }
+#progress-panel { width: min(470px,93%); padding-bottom: 24px }
+#progress-panel p { margin: 24px 28px; font: 17px/1.5 Arial,sans-serif }
+#reset { color: var(--wine); text-decoration: underline; margin: 0 28px; font-size: 17px }
+@media(max-width:1050px) {
+  .grid:not([hidden]) { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .track { width: 8vw }
+  .top { gap: 1.5vw }
+}
+@media(max-width:850px) {
+  .top { display:grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 8px 0 10px }
+  .brand { grid-column: span 2; font-size: clamp(18px,4.7vw,24px); margin-bottom: 4px }
+  .brand svg { width: 48px; margin-right: 12px }
+  .brand span { padding-left: 12px }
+  .progress { gap: 10px; font-size: 15px }
+  .track { flex: 1; max-width: 110px }
+  .resume { font-size: 15px; margin: 0; padding: .45em .65em; min-height: 40px }
+  .resume:before,.resume:after { display:none }
+  .intro { flex-direction: column; align-items: flex-start; margin: 26px 0 22px; position: relative; gap: 0 }
+  .subject { font-size: clamp(12px,3vw,16px); margin: 11px 0 20px; letter-spacing: .17em }
+  .picker { position: absolute; right: 0; top:0; font-size: 16px; min-width: 7.6em; padding: .55em .75em }
+  h1 { font-size: clamp(24px,7vw,46px) }
+  footer { gap: 14px; font-size: 15px }
+  footer span { margin-left: 0 }
+}
+@media(max-width:610px) {
+  .wrap { width: 91.5% }
+  .grid:not([hidden]) { grid-template-columns: 1fr }
+  .dialog-head { padding: 18px 16px }
+  ul { padding: 0 16px }
+  li { gap: 12px }
+  li a { font-size: 17px; gap: 10px }
+  li a:after { display: none }
+  li img { width: 49px; height: 44px }
+}
+@media(max-width:380px) {
+  .track { display:none }
+  .progress,.resume { font-size:14px }
+  .brand { font-size:16px }
+  .subject { letter-spacing: .1em }
+}
+@media(max-height:500px) {
+  .dialog-head { position: static }
+}
+@media(prefers-reduced-motion:reduce) {
+  .cover img,.cover:after { transition: none }
+}
