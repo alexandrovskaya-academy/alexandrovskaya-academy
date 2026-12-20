@@ -301,3 +301,9 @@ li:has(:checked) a { color: #315c4b }
   .illustrated[open] { animation:none }
   .illustrated li:after { transition:none }
 }
+
+.illustrated.extended .panorama{width:63%;left:auto;right:0;object-position:center 31%}
+.illustrated.extended .dialog-head:before{background:linear-gradient(90deg,#fff9ee 38%,#fff9eee8 47%,#fff9eeaa 57%,transparent 78%)}
+.illustrated.extended .dialog-head>div{width:59%}
+.illustrated.extended .dialog-head h2{font-size:clamp(22px,3.8dvh,36px);line-height:1.08}
+@media(max-width:700px){.illustrated.extended .dialog-head>div{width:72%}.illustrated.extended .dialog-head h2{font-size:clamp(18px,4.7vw,23px)}.illustrated.extended .dialog-head:before{background:linear-gradient(90deg,#fff9ee 38%,#fff9eef2 54%,#fff9eec7 70%,transparent 96%)}}
